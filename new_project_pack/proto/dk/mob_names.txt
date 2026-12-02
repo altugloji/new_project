@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Sulten brun bjørn
 5208	Tiger
 5209	Hvid tiger
+5735	Vantebølle
+5736	Istapskytte
+5737	Hueplyndrer
+5738	Tophat-sværdkæmper
+5739	Gaveæske-djævel
+5740	Sukkerstok-ent
+5741	Iskølle-knuser
+5742	Stjernekrone-enten
+5743	Frostkrone-kolossen
+5744	Frostklokkekongen
 6001	Glødende flamme ånd
 6002	Glødende flamme tiger
 6003	Glødende flamme
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Sung Ma Invasions Portal
 8645	Sung Ma Invasions Portal
 8646	Sung Ma Invasions Portal
+8888	Julekuglens Metin
+8889	Gavernes Metin
+8890	Slikkets Metin
+8891	Den røde gaves Metin
+8892	Den gyldne gaves Metin
 9001	Våben-handelsmand
 9002	Rustnings-handelsmand
 9003	Handelsdame
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Vind Kraft Blomst
 9106	Jord Kraft Blomst
 9107	Mørk Kraft Blomst
+9720	Fangehullets vagt
+9721	Belønningskisten
+9722	Klokketårnet
+9723	Det frosne klokketårn
 10001	Område_Yayang 4002 8995
 10002	Område_Yongan 4503 9050
 10003	Område_Bokjung 1118 2161

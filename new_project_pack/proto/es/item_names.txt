@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Flor elemental
 33032	Prisma del despertar (Q)
 33033	Cofre dorado del zodíaco
+33106	Campana de Plata
+33107	Reinicio de Tiempo
+33108	Regalo de Navidad
+33109	Chocolate Caliente
+33110	Elixir de Escarcha
 35000	Hierbas Medicinales+
 35001	Hígado de un Tigre+
 35002	Rosa amarilla

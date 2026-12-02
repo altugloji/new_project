@@ -72,6 +72,13 @@ class CLuckyDraw : public singleton<CLuckyDraw>
 		bool	RequestReward(LPCHARACTER pCh);
 		bool	IsLuckyDrawActivated();
 
+#ifdef GIFT_SYSTEM
+		// cekilis bitince kazananin odullerini hediye kutusuna (player_gift) yazar; claim-first, dupe olusmaz
+		bool	SendWinnerReward(uint8_t place, DWORD winnerPID);
+		// odulu hediye kutusuna gonderilmis, BU core'da cevrimici kazananlari bilgilendirir
+		void	NotifyWinners();
+#endif
+
 };
 
 #endif // ENABLE_LUCKY_DRAW

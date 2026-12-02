@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Fiore elementale.
 33032	Prisma del risveglio (Q)
 33033	Baule Zodiaco dorato
+33106	Campana d'Argento
+33107	Azzeramento Tempo
+33108	Regalo di Natale
+33109	Cioccolata Calda
+33110	Elisir del Gelo
 35000	Erbe Medicinali+
 35001	Fegato di una Tigre+
 35002	Rosa gialla

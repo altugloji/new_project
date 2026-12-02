@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Hungriger Braunbär
 5208	Tiger
 5209	Weißer Tiger
+5735	Fäustling-Schläger
+5736	Eiszapfen-Schütze
+5737	Mützen-Plünderer
+5738	Zylinder-Schwertkämpfer
+5739	Geschenkbox-Unhold
+5740	Zuckerstangen-Treant
+5741	Eiskeulen-Zermalmer
+5742	Sternenkronen-Treant
+5743	Frostkronen-Koloss
+5744	Frostglockenkönig
 6001	Glut-Flammengeist
 6002	Glut-Flammentiger
 6003	Glut-Flamme
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	SungMa-Invasionsportal
 8645	SungMa-Invasionsportal
 8646	SungMa-Invasionsportal
+8888	Metin der Baumkugel
+8889	Metin der Geschenke
+8890	Metin der Süßigkeiten
+8891	Metin d. roten Geschenks
+8892	Metin d. gold. Geschenks
 9001	Waffenhändler
 9002	Rüstungshändler
 9003	Gemischtwarenhändlerin
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Wind-Machtblüte
 9106	Erd-Machtblüte
 9107	Dunkel-Machtblüte
+9720	Dungeon-Wächter
+9721	Belohnungstruhe
+9722	Glockenturm
+9723	Gefrorener Glockenturm
 10001	Gebiet_Jayang 4002 8995
 10002	Gebiet_Yongan 4503 9050
 10003	Gebiet_Bokjung 1118 2161

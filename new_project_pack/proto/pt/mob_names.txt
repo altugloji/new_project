@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Urso Castanho Feroz
 5208	Tigre
 5209	Tigre Branco
+5735	Brutamontes de Mitenes
+5736	Atirador de Pingentes
+5737	Saqueador de Gorro
+5738	Espadachim de Cartola
+5739	Demónio do Presente
+5740	Ent Bengala Doce
+5741	Esmagador Maça de Gelo
+5742	Ent Coroa de Estrelas
+5743	Behemoth Coroa de Gelo
+5744	Rei do Sino Gelado
 6001	Fantasma de Brasas
 6002	Tigre de Brasas
 6003	Chama de Brasas
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Portal Invasão Sung Ma
 8645	Portal Invasão Sung Ma
 8646	Portal Invasão Sung Ma
+8888	Metin da Bola de Natal
+8889	Metin dos Presentes
+8890	Metin dos Doces
+8891	Metin Presente Vermelho
+8892	Metin Presente Dourado
 9001	Vendedor de Armas
 9002	Vendedor de Armaduras
 9003	Loja Geral
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Flor do Poder do Vento
 9106	Flor do Poder da Terra
 9107	Flor do Poder das Trevas
+9720	Guardião da Masmorra
+9721	Baú de Recompensa
+9722	Campanário
+9723	Campanário Gelado
 10001	Área_Yayang 4002 8995
 10002	Área_Yongan 4503 9050
 10003	Área_Bokjung 1118 2161

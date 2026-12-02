@@ -134,7 +134,7 @@ unsigned int g_uiSpamReloadCycle = 60 * 10;
 
 bool		g_bCheckMultiHack = true;
 
-int			g_iSpamBlockMaxLevel = 10;
+int			g_iSpamBlockMaxLevel = 0;	// 0 = seviye siniri yok, herkes spam_db kontrolunden gecer (CONFIG: spam_block_max_level)
 
 void		LoadStateUserCount();
 void		LoadValidCRCList();

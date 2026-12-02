@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Kvìt elementu
 33032	Hranol oživení (Q)
 33033	Zlatá truhla Zvìrokruhu
+33106	Støíbrný zvonek
+33107	Reset èasu
+33108	Vánoèní dárek
+33109	Horká èokoláda
+33110	Mrazivý elixír
 35000	Léèivé byliny+
 35001	Tygøí játra+
 35002	Žlutá rùže

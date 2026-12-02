@@ -12575,5 +12575,10 @@
 30408	ETC	icon/item/30402.tga
 30409	ETC	icon/item/30402.tga
 30410	ETC	icon/item/30402.tga
+33106	ETC	icon/item/ch2026_d_ticket.tga
+33107	ETC	icon/item/ch2026_d_timereset.tga
+33108	ETC	icon/item/ch2026_d_reward.tga
+33109	ETC	icon/item/ch2026_d_item1.tga
+33110	ETC	icon/item/ch2026_d_item2.tga
 39063	ETC	icon/item/39063.tga
 39064	ETC	icon/item/39064.tga

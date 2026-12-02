@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Éhes barnamedve
 5208	Tigris
 5209	Fehér tigris
+5735	Kesztyûs verõlegény
+5736	Jégcsap-lövész
+5737	Sapkás fosztogató
+5738	Cilinderes kardforgató
+5739	Ajándékdoboz-ördög
+5740	Cukorpálca-ent
+5741	Jégbuzogányos zúzó
+5742	Csillagkoronás ent
+5743	Fagykoronás behemót
+5744	Fagyharang-király
 6001	Parázs-lángszellem
 6002	Parázs-lángtigris
 6003	Parázs-láng
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Sung Ma inváziós portál
 8645	Sung Ma inváziós portál
 8646	Sung Ma inváziós portál
+8888	Gömbdísz metinje
+8889	Ajándékok metinje
+8890	Édességek metinje
+8891	Piros ajándék metinje
+8892	Arany ajándék metinje
 9001	Fegyverkereskedõ
 9002	Fegyverzet-kereskedõ
 9003	Vegyeskereskedõ Eladónõ
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Szél erõvirág
 9106	Föld erõvirág
 9107	Sötétség erõvirág
+9720	Kazamata õre
+9721	Jutalomláda
+9722	Harangtorony
+9723	Befagyott harangtorony
 10001	Yayang_Terület 4002 8995
 10002	Yongan_terület 4503 9050
 10003	Bokjung_ter. 1118 2161

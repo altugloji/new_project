@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	El evento está cerrado actualmente.
 LUCKYDRAW_TIME_HEADER	Tiempo restante
 LUCKYDRAW_YANG_NEEDED	Yang requerido:
 LUCKYDRAW_WINNER_TICKETS	%s (%s boletos)
+FROST_TITLE	Efecto de Escarcha
+FROST_LEVEL	Efecto de Escarcha: %d/%d
+FROST_DAMAGE	Tu daño: -%d%%
+FROST_VISUAL	Cuanto más alto, menos daño haces. Rompe regalos, toca la campana o bebe un Elixir de Escarcha.
+CAST_BAR_FROST_SHOT	Disparo de Escarcha

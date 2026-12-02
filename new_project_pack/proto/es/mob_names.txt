@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Oso pardo hambriento
 5208	Tigre
 5209	Tigre blanco
+5735	Matón de Manoplas
+5736	Tirador de Carámbanos
+5737	Saqueador con Gorro
+5738	Espadachín de Chistera
+5739	Demonio Caja de Regalo
+5740	Ent Bastón de Caramelo
+5741	Machacador Maza Helada
+5742	Ent Corona de Estrellas
+5743	Behemot Corona Helada
+5744	Rey de la Campana Helada
 6001	Fantasma llamaascua
 6002	Tigre llamaascua
 6003	Llamaascua
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Portal invasión Sung Ma
 8645	Portal invasión Sung Ma
 8646	Portal invasión Sung Ma
+8888	Metin de la Bola
+8889	Metin de los Regalos
+8890	Metin de los Dulces
+8891	Metin del Regalo Rojo
+8892	Metin del Regalo Dorado
 9001	Vendedor Tienda de Armas
 9002	Vendedor Tienda Armadura
 9003	Tienda General
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Flor poderosa: viento
 9106	Flor poderosa: tierra
 9107	Flor poderosa: oscuridad
+9720	Guardián de la Mazmorra
+9721	Cofre de Recompensa
+9722	Campanario
+9723	Campanario Helado
 10001	Área_Jayang 4002 8995
 10002	Area_Youngan 4503 9050
 10003	Area_Bokjung 1118 2161

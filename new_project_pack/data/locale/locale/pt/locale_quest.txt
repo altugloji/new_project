@@ -13448,3 +13448,154 @@
 90311	Item necessário
 90312	Não tens Yang suficiente contigo.
 90313	Parabéns! O teu cavalo subiu de nível.
+229001	Gruta dos Sinos de Inverno
+229002	GM: Gruta dos Sinos de Inverno
+229003	Receber Chocolate Quente
+229004	%d seg
+229005	%d min
+229006	%d min %d seg
+229007	%d h
+229008	%d h %d min
+229009	A masmorra está em manutenção.[ENTER]Aguarda até um GM anunciar a reabertura.[ENTER]
+229010	Para pedires acesso à masmorra tens de[ENTER]estar no mapa correto.[ENTER]
+229011	Mapa correto: %s.[ENTER]
+229012	Para pedires acesso à masmorra[ENTER]tens de sair do grupo.[ENTER]
+229013	Para pedires acesso à masmorra[ENTER]tens de ser o líder do grupo.[ENTER]
+229014	Para pedires acesso à masmorra, todos os membros[ENTER]têm de estar online e perto de mim.[ENTER]
+229015	Para pedires acesso à masmorra, o grupo[ENTER]precisa de pelo menos %d membros.[ENTER]
+229016	Para pedires acesso à masmorra[ENTER]tens de fazer parte de um grupo.[ENTER]
+229017	Estado da masmorra:
+229018	- As entradas estão fechadas.[ENTER]
+229019	- As entradas estão abertas.[ENTER]
+229020	A masmorra foi fechada.[ENTER]
+229021	A masmorra foi aberta.[ENTER]
+229022	Os tempos de espera do teu grupo[ENTER]foram reiniciados.[ENTER]
+229023	O tempo de espera foi reiniciado.[ENTER]
+229024	Nível mínimo: %d, nível máximo: %d
+229025	Após uma troca tens de esperar 10 segundos
+229026	Cada membro precisa de %dx %s
+229027	Precisas de %dx %s
+229028	Requisitos:
+229029	1. Sem restrições.[ENTER]
+229030	[ENTER]O grupo cumpre todos os requisitos.[ENTER]
+229031	[ENTER]Estes membros não cumprem os requisitos:
+229032	[ENTER]Cumpres todos os requisitos.[ENTER]
+229033	[ENTER]Não cumpres os seguintes requisitos:
+229034	[Aviso de masmorra]: %s e o seu grupo entraram em `%s`.
+229035	[Aviso de masmorra] %s entrou em `%s`.
+229036	[Aviso de masmorra] %s entrou em `%s` a solo.
+229037	Estes membros completaram a masmorra há[ENTER]pouco tempo e têm de esperar mais:[ENTER]
+229038	Completaste a masmorra há pouco tempo.[ENTER]Tens de esperar mais um pouco.[ENTER]
+229039	Tempo restante: %s.[ENTER]
+229040	Não posso usar isto fora da masmorra.
+229041	Aqui não há Efeito de Geada, isto não serve de nada.
+229042	Não tens Efeito de Geada, o teu dano já está no máximo.
+229043	Aqueces-te: o Efeito de Geada desapareceu, o teu dano voltou ao máximo!
+229044	Aqueces-te: Efeito de Geada reduzido, o teu dano aumenta. (Efeito de Geada: %d)
+229045	Presente vermelho: Efeito de Geada -%d, o teu dano aumenta! (Efeito de Geada: %d)
+229046	Presente dourado com sorte: Efeito de Geada -%d, o teu dano aumenta! (Efeito de Geada: %d)
+229047	<Masmorra> %s teve sorte com um presente dourado, Efeito de Geada reduzido!
+229048	Carvão no presente dourado: Efeito de Geada +%d, o teu dano desce! (Efeito de Geada: %d)
+229049	<Masmorra> %s encontrou carvão num presente dourado, Efeito de Geada aumentado!
+229050	<Masmorra> Presentes não destruídos a tempo e congelados: %d! Efeito de Geada de todos +%d, o vosso dano desce.
+229051	Já tens Chocolate Quente suficiente.[ENTER]Bebe-o primeiro na gruta.[ENTER]
+229052	O chocolate ainda está a aquecer.
+229053	Volta daqui a %s.[ENTER]
+229054	Toma, aqui tens %d caneca(s) de Chocolate Quente.
+229055	Cada caneca protege o teu grupo de um[ENTER]Disparo de Geada do %s.[ENTER]
+229056	Guarda-o para o Disparo de Geada do %s.
+229057	De momento não há nada de que te protegeres.
+229058	O grupo já está protegido.
+229059	<Masmorra> %s bebeu o Chocolate Quente e protegeu o grupo do Disparo de Geada!
+229060	<Masmorra> Começa em %s. Preparem-se.
+229061	<Masmorra> O jogador '%s' voltou à masmorra.
+229062	É bom ter-te de volta.
+229063	Esta instância vai fechar em breve! Apanha o teu saque, depressa!
+229064	Tempo restante: %s.
+229065	<Masmorra> O jogador '%s' não cumpria todos os requisitos e foi expulso da masmorra.
+229066	Instância da masmorra não encontrada.
+229067	O teletransporte vai levar-te para fora da masmorra.
+229068	Têm %s para completar a masmorra.
+229069	<Masmorra> A gruta está a congelar: o Efeito de Geada sobe com o tempo e reduz o vosso dano. Destruam os presentes para o baixar!
+229070	<Masmorra> Fase 1: As Cavernas Geladas
+229071	<Masmorra> Matem todos os monstros para avançar.
+229072	<Masmorra> Terminem em menos de %s para desbloquear o andar bónus!
+229073	<Masmorra> O sino está pronto para tocar de novo!
+229074	<Masmorra> Desta vez foram lentos demais para o andar bónus. Terminem a masmorra na mesma!
+229075	<Masmorra> Caíram presentes! Destruir um baixa o teu Efeito de Geada. Se ficarem lá muito tempo, o de todos sobe.
+229076	<Masmorra> Monstros restantes: %d
+229077	<Masmorra> Apareceram %d x %s!
+229078	<Masmorra> Fase 2: Destruam-nos a todos para recuperar os fragmentos do coração do sino.
+229079	<Masmorra> O %s está coberto de gelo! Recebe menos %d%% de dano.
+229080	<Masmorra> O %s espalha presentes roubados por todo o lado!
+229081	<Masmorra> Sopro Gélido! Efeito de Geada de todos +%d, o vosso dano desce. Os guardas avançam!
+229082	<Masmorra> Fragmento do coração do sino recuperado (%d/%d).
+229083	<Masmorra> O %s desperta junto ao penhasco!
+229084	<Masmorra> Fase 3: Derrotem o guardião da descida.
+229085	<Masmorra> O caminho para baixo abre-se em %d segundos!
+229086	<Masmorra> O sino está inteiro outra vez! Só uma pedra guarda o caminho: adivinhem ou toquem o sino.
+229087	<Masmorra> Andar 2: A Plataforma dos Sinos de Inverno
+229088	<Masmorra> Fase 1: Encontrem e destruam a pedra certa.
+229089	<Masmorra> Uma pedra errada sobe o Efeito de Geada de todos em +%d e chama os guardas.
+229090	<Masmorra> Pedra errada! Efeito de Geada de todos +%d, o vosso dano desce. Os guardas despertam!
+229091	<Masmorra> A pedra certa! O %s desperta!
+229092	<Masmorra> Fase 2: Derrotem o %s.
+229093	O sino ainda está a tremer. Pronto em %s.
+229094	<Masmorra> %s tocou o sino. O eco aponta para a pedra certa!
+229095	<Masmorra> %s tocou o sino! A carapaça de gelo estilhaça-se, mas o %s fica em fúria!
+229096	<Masmorra> %s tocou o sino! O Efeito de Geada de todos voltou a zero, o vosso dano está no máximo... mas o toque acorda os bonecos de neve!
+229097	O sino está completamente congelado. Não voltará a tocar.
+229098	<Masmorra> O %s abana os ramos. Caem presentes por todo o lado!
+229099	<Masmorra> O %s chama as suas raízes! Fica imune até todas morrerem!
+229100	<Masmorra> As raízes desapareceram! O %s está vulnerável outra vez!
+229101	<Masmorra> O %s chama o seu exército!
+229102	<Masmorra> O %s esconde-se numa carapaça de gelo! Toquem o sino para a estilhaçar!
+229103	<Masmorra> O %s congelou o sino! Já não pode ser tocado e o Efeito de Geada vai subir muito mais depressa!
+229104	<Masmorra> O sino dobra... o %s desperta!
+229105	<Masmorra> O %s aparece em %s.
+229106	<Masmorra> O %s apareceu!
+229107	<Masmorra> Fase 3: Derrotem o %s.
+229108	<Masmorra> Cuidado com o Disparo de Geada dele! Bebam um Chocolate Quente enquanto ele o prepara para proteger o grupo.
+229109	<Masmorra> O %s prepara um Disparo de Geada! Bebam um Chocolate Quente!
+229110	<Masmorra> O Disparo de Geada desfaz-se contra o calor. O grupo está protegido!
+229111	<Masmorra> O Disparo de Geada atinge o grupo! A vossa velocidade de movimento e de ataque cai muito durante algum tempo!
+229112	[Masmorra] %s e o seu grupo completaram `%s` em %s.
+229113	[Masmorra] %s completou `%s` a solo em %s.
+229114	[Masmorra] %s completou `%s` em %s.
+229115	<Masmorra> Nenhum de vocês poderá voltar a entrar nesta masmorra durante %s.
+229116	<Masmorra> Não poderás voltar a entrar nesta masmorra durante %s.
+229117	<Masmorra> O %s caiu! O coração do sino está livre!
+229118	<Masmorra> Cliquem no %s para receber a recompensa!
+229119	<Masmorra> Foram rápidos o suficiente! Abram o andar bónus no %s.
+229120	<Masmorra> Serão teletransportados para fora em %s.
+229121	O %s caiu.
+229122	O que queres fazer?[ENTER]
+229123	Receber a minha recompensa
+229124	Entrar no andar bónus
+229125	Sair da masmorra
+229126	Fechar
+229127	Já recebeste a tua recompensa.
+229128	<Masmorra> %s abriu o andar bónus! Destruam todas as pedras em %s!
+229129	<Masmorra> Pedras bónus destruídas: %d/%d.
+229130	<Masmorra> Todas as pedras bónus destruídas! Serão teletransportados para fora em %s.
+229131	<Masmorra> O tempo bónus terminou.
+229132	<Masmorra> O jogador '%s' saiu da masmorra.
+229133	Olá, %s.
+229134	Abrir a masmorra
+229135	Fechar a masmorra
+229136	Reiniciar o tempo de espera
+229137	Nada, por agora
+229138	Só para ti ou para todo o teu grupo?[ENTER]
+229139	Para todo o meu grupo
+229140	Para mim
+229141	Mudei de ideias
+229142	Queres entrar na masmorra?[ENTER]
+229143	Sim, claro
+229144	Não, agora não
+229145	Não posso usar isto dentro da masmorra.
+229146	Já podes entrar na masmorra.
+229147	O tempo de espera foi reiniciado com sucesso.
+229148	<Masmorra> Tempo restante: %s.
+229149	<Masmorra> O tempo acabou. Serão teletransportados para fora da masmorra.
+229150	<Masmorra> Estão a ser teletransportados para fora da masmorra.
+229151	<Masmorra> O Efeito de Geada aumenta! (Efeito de Geada: %d/%d) O teu dano: -%d%%

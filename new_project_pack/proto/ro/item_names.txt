@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Floare elementalã
 33032	Prisma Reînvierii (Task)
 33033	Cufãr Zodiac Aur
+33106	Clopoþel de Argint
+33107	Resetare Timp
+33108	Cadou de Crãciun
+33109	Ciocolatã Caldã
+33110	Elixirul Gerului
 35000	Ierburi medicinale+
 35001	Ficatul unui tigru+
 35002	Trandafir Galben

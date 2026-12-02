@@ -3455,6 +3455,11 @@
 33031	Elementblüte	Blumenförmiger Edelstein zur Verbesserung deiner Elementtalismane
 33032	Prisma des Erwachens (Q)	Erweckt dich oder einen Mitspieler im Zodiak-Tempel wieder zum Leben.
 33033	Goldene Zodiaktruhe	Geheimnisvolle Truhe, die Zodiakwaffen, -ausrüstung oder -bänder beinhalten kann.
+33106	Silberglocke	Eine silberne Glocke, die den Weg in die Winterglocken-Grotte öffnet.
+33107	Zeit-Rücksetzung	Setzt die Wartezeit der Winterglocken-Grotte zurück.
+33108	Weihnachtsgeschenk	Ein Geschenk aus der Winterglocken-Grotte.
+33109	Heiße Schokolade	Ein Becher heiße Schokolade, der in der Winterglocken-Grotte verwendet wird.
+33110	Frostelixier	Ein Trank, der in der Winterglocken-Grotte eine Frost-Stufe entfernt.
 34067	Roter Jiangshi+	Der gefrorene Geist möchte bis in alle Ewigkeit dein unheimlicher Begleiter sein.
 34068	Blauer Jiangshi+	Der gefrorene Geist möchte bis in alle Ewigkeit dein unheimlicher Begleiter sein.
 34069	Jiangshi	

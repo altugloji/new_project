@@ -1214,8 +1214,23 @@ bool GetGift(LPCHARACTER ch, DWORD id, bool all=false)
 				continue;
 			}
 
+			// Sure soketi 0 olan satir = sistem odulu (LuckyDraw, etkinlik vb.; sure henuz baslamamis):
+			// CreateItem'in yazdigi sure korunur, yoksa item kutudan alinir alinmaz suresi dolar.
+			// Pazardan donen sureli itemin sure soketi her zaman doludur -> bu yol onlari etkilemez.
+			int iTimeSocket = -1;
+			const int iUniqueSocket = (item->GetType() == ITEM_UNIQUE) ? (int)ITEM_SOCKET_UNIQUE_REMAIN_TIME : -1;
+			for (int l = 0; l < ITEM_LIMIT_MAX_NUM; ++l)
+			{
+				if (item->GetLimitType(l) == LIMIT_REAL_TIME || item->GetLimitType(l) == LIMIT_TIMER_BASED_ON_WEAR)
+					iTimeSocket = 0;
+			}
+
 			for (BYTE i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
+			{
+				if ((i == iTimeSocket || i == iUniqueSocket) && socket[i] == 0)
+					continue;
 				item->SetSocket(i, socket[i], false);
+			}
 
 			item->ClearAttribute();
 			for (BYTE i = 0; i < ITEM_ATTRIBUTE_MAX_NUM; i++)

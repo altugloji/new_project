@@ -55,6 +55,9 @@
 #ifdef ENABLE_LUCKY_DRAW
 	#include "LuckyDraw.h"
 #endif
+#ifdef ENABLE_GM_DECOY
+	#include "gm_decoy.h"
+#endif
 
 #ifdef ENABLE_WOLFMAN_CHARACTER
 
@@ -834,6 +837,11 @@ void CInputLogin::Entergame(LPDESC d, const char * data) const
 		ch->ChatPacket(CHAT_TYPE_COMMAND, "lucky_draw_state 1");
 		ch->ChatPacket(CHAT_TYPE_COMMAND, "lucky_draw_promo");
 	}
+#endif
+
+#ifdef ENABLE_GM_DECOY
+	// GM dedektoru yemi: bu oyuncu icin sahte-GM zamanlayicisini kur (GM ise gorunumunu kaydet)
+	GMDecoy_OnEnterGame(ch);
 #endif
 
 	_send_bonus_info(ch);

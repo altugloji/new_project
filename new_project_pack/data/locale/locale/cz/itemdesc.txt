@@ -3455,6 +3455,11 @@
 33031	Kvìt elementu	Kamenný drahokam pro vylepšení tvých talismanù elementù.
 33032	Hranol oživení (Q)	Oživí tebe nebo jiného hráèe v Chrámu Zvìrokruhu.
 33033	Zlatá truhla Zvìrokruhu	Tajemná truhla, která mùže obsahovat zbranì Zvìrokruhu, výbavu nebo šerpy.
+33106	Støíbrný zvonek	Støíbrný zvonek, který otevírá cestu do Jeskynì zimních zvonù.
+33107	Reset èasu	Vynuluje èekací dobu Jeskynì zimních zvonù.
+33108	Vánoèní dárek	Dárek získaný v Jeskyni zimních zvonù.
+33109	Horká èokoláda	Hrnek horké èokolády, který se používá v Jeskyni zimních zvonù.
+33110	Mrazivý elixír	Lektvar, který v Jeskyni zimních zvonù odstraní jeden stupeò Mrazu.
 34067		
 34068		
 34069		

@@ -1,0 +1,20 @@
+ScriptType               MotionData
+
+MotionFileName           "D:\ymir work\monster2\plechito_christmas2026\plechi_ch2026_monster2\attack00.GR2"
+MotionDuration           1.166667
+Accumulation             0.00	0.00	0.00
+
+Group MotionEventData
+{
+    MotionEventDataCount     1
+    Group Event00
+    {
+        MotionEventType      6
+        StartingTime         1.005362
+        
+        AttachingEnable      1
+        AttachingBoneName    "bip001 l hand"
+        FlyFileName       "d:/ymir work/effect/plechito/monster/christmas2026/monster2_attack.msf"
+        FlyPosition       0.000000 0.000000 0.000000
+    }
+}

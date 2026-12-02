@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	Az event jelenleg zárva van.
 LUCKYDRAW_TIME_HEADER	Hátralévõ idõ
 LUCKYDRAW_YANG_NEEDED	Szükséges Yang:
 LUCKYDRAW_WINNER_TICKETS	%s (%s jegy)
+FROST_TITLE	Fagyhatás
+FROST_LEVEL	Fagyhatás: %d/%d
+FROST_DAMAGE	A sebzésed: -%d%%
+FROST_VISUAL	Minél nagyobb, annál kisebb a sebzésed. Pusztíts el ajándékot, kongasd meg a harangot vagy igyál Fagyelixírt.
+CAST_BAR_FROST_SHOT	Fagylövés

@@ -13448,3 +13448,154 @@
 90311	Required item
 90312	You do not have enough Yang.
 90313	Congratulations! Your horse leveled up.
+229001	Winterbells Grotto
+229002	GM: Winterbells Grotto
+229003	Get a Hot Chocolate
+229004	%d sec
+229005	%d min
+229006	%d min %d sec
+229007	%d h
+229008	%d h %d min
+229009	The dungeon is currently in maintenance.[ENTER]Wait for a GM to announce its re-opening.[ENTER]
+229010	To request access to the dungeon you must[ENTER]be inside the correct map.[ENTER]
+229011	Correct map: %s.[ENTER]
+229012	To request access to the dungeon[ENTER]you must leave the group.[ENTER]
+229013	To request access to the dungeon[ENTER]you must be the leader of the group.[ENTER]
+229014	To request access to the dungeon[ENTER]every member has to be online and close to me.[ENTER]
+229015	To request access to the dungeon[ENTER]the group needs at least %d members.[ENTER]
+229016	To request access to the dungeon[ENTER]you must be part of a group.[ENTER]
+229017	Dungeon state:
+229018	- The entrances are closed.[ENTER]
+229019	- The entrances are open.[ENTER]
+229020	The dungeon has been closed.[ENTER]
+229021	The dungeon has been opened.[ENTER]
+229022	Your party's entrance timers have been reset.[ENTER]
+229023	The entrance timer has been reset.[ENTER]
+229024	Minimum level: %d, Maximum level: %d
+229025	If you just traded, you gotta wait 10 seconds
+229026	Every member needs %dx %s
+229027	You need %dx %s
+229028	Requisites:
+229029	1. No restrictions.[ENTER]
+229030	[ENTER]The group meets all the requirements.[ENTER]
+229031	[ENTER]The following members don't meet the requirements:
+229032	[ENTER]You meet all the requirements.[ENTER]
+229033	[ENTER]You don't meet the following requirements:
+229034	[Dungeon Notice]: %s and their party entered the `%s`.
+229035	[Dungeon Notice] %s entered the `%s`.
+229036	[Dungeon Notice] %s entered the `%s` alone.
+229037	The following members recently completed[ENTER]the dungeon; they'll need to wait longer:[ENTER]
+229038	You've recently completed the dungeon.[ENTER]You'll need to wait longer.[ENTER]
+229039	Time remaining: %s.[ENTER]
+229040	I can't use this outside the dungeon.
+229041	There is no Frost Effect here, this has no use.
+229042	You have no Frost Effect, your damage is already full.
+229043	You warm up: the Frost Effect is gone, your damage is full again!
+229044	You warm up: Frost Effect reduced, your damage goes up. (Frost Effect: %d)
+229045	Red gift: Frost Effect -%d, your damage goes up! (Frost Effect: %d)
+229046	Lucky golden gift: Frost Effect -%d, your damage goes up! (Frost Effect: %d)
+229047	<Dungeon> %s got lucky with a golden gift, Frost Effect reduced!
+229048	Coal in the golden gift: Frost Effect +%d, your damage goes down! (Frost Effect: %d)
+229049	<Dungeon> %s found coal in a golden gift, Frost Effect increased!
+229050	<Dungeon> %d gift(s) were not destroyed in time and froze! Everyone's Frost Effect +%d, your damage goes down.
+229051	You already have enough Hot Chocolate.[ENTER]Drink it in the grotto first.[ENTER]
+229052	The chocolate is still warming up.
+229053	Come back in %s.[ENTER]
+229054	Here, take %d cup(s) of Hot Chocolate.
+229055	Each cup protects your party from one Frost Shot of the %s.[ENTER]
+229056	Save it for the Frost Shot of the %s.
+229057	There is nothing to protect against right now.
+229058	The party is already protected.
+229059	<Dungeon> %s drank the Hot Chocolate and protected the party against the Frost Shot!
+229060	<Dungeon> Starting in %s. Get ready.
+229061	<Dungeon> The player '%s' has rejoined the dungeon.
+229062	Welcome back.
+229063	This instance will close soon! Pick up your item drops, quick!
+229064	Time remaining: %s.
+229065	<Dungeon> The player '%s' didn't meet all the requisites. Kicked out of the dungeon.
+229066	Dungeon Instance not found.
+229067	You'll be teleported outside the dungeon.
+229068	You got %s of time to complete the dungeon.
+229069	<Dungeon> The grotto is freezing: the Frost Effect builds up over time and lowers your damage. Destroy the gifts to reduce it!
+229070	<Dungeon> Stage 1: The Frozen Caves
+229071	<Dungeon> Kill all the monsters to proceed.
+229072	<Dungeon> Finish within %s to unlock the bonus floor!
+229073	<Dungeon> The bell is ready to ring again!
+229074	<Dungeon> Too slow for the bonus floor this time. Finish the dungeon anyway!
+229075	<Dungeon> Gifts have fallen! Destroying one lowers your Frost Effect. If they lie there too long, everyone's goes up.
+229076	<Dungeon> Remaining monsters: %d
+229077	<Dungeon> %d %s have appeared!
+229078	<Dungeon> Stage 2: Destroy them all to recover the shards of the bell's heart.
+229079	<Dungeon> The %s is covered in ice! It takes %d%% less damage.
+229080	<Dungeon> %s scatters stolen gifts around!
+229081	<Dungeon> Icy Breath! Everyone's Frost Effect +%d, your damage goes down. The guards rush in!
+229082	<Dungeon> Shard of the bell's heart recovered (%d/%d).
+229083	<Dungeon> %s awakens at the cliff!
+229084	<Dungeon> Stage 3: Defeat the guardian of the descent.
+229085	<Dungeon> The way down opens in %d seconds!
+229086	<Dungeon> The bell is whole again! Only one stone guards the way - guess, or ring the bell.
+229087	<Dungeon> Floor 2: The Winterbells Platform
+229088	<Dungeon> Stage 1: Find and destroy the right stone.
+229089	<Dungeon> A wrong stone raises everyone's Frost Effect by +%d and calls the guards.
+229090	<Dungeon> Wrong stone! Everyone's Frost Effect +%d, your damage goes down. The guards awaken!
+229091	<Dungeon> The right stone! %s awakens!
+229092	<Dungeon> Stage 2: Defeat the %s.
+229093	The bell is still trembling. Ready in %s.
+229094	<Dungeon> %s rang the bell. Its echo points to the right stone!
+229095	<Dungeon> %s rang the bell! The ice shell shatters, but the %s is enraged!
+229096	<Dungeon> %s rang the bell! Everyone's Frost Effect is reset, your damage is full... but the chime wakes the snowmen!
+229097	The bell is frozen solid. It won't ring again.
+229098	<Dungeon> %s shakes its branches. Gifts fall everywhere!
+229099	<Dungeon> %s calls its roots! It is immune until they are all dead!
+229100	<Dungeon> The roots are gone! %s is vulnerable again!
+229101	<Dungeon> The %s calls his army!
+229102	<Dungeon> The %s hides in an ice shell! Ring the bell to shatter it!
+229103	<Dungeon> The %s froze the bell! It can't be rung anymore and the Frost Effect will build up much faster!
+229104	<Dungeon> The bell tolls... the %s awakens!
+229105	<Dungeon> %s appears in %s.
+229106	<Dungeon> %s has appeared!
+229107	<Dungeon> Stage 3: Defeat the %s.
+229108	<Dungeon> Beware of his Frost Shot! Drink a Hot Chocolate while he casts it to protect the party.
+229109	<Dungeon> The %s gathers a Frost Shot! Drink a Hot Chocolate!
+229110	<Dungeon> The Frost Shot shatters against the warmth. The party is protected!
+229111	<Dungeon> The Frost Shot hits the party! Your movement and attack speed drop sharply for a while!
+229112	[Dungeon] %s and their party have completed `%s` in %s.
+229113	[Dungeon] %s has completed `%s` alone in %s.
+229114	[Dungeon] %s has completed `%s` in %s.
+229115	<Dungeon> You'll all be unable to re-enter this dungeon for %s.
+229116	<Dungeon> You'll be unable to re-enter this dungeon for %s.
+229117	<Dungeon> The %s has fallen! The bell's heart is free!
+229118	<Dungeon> Click the %s to get your reward!
+229119	<Dungeon> You were fast enough! Open the bonus floor at the %s.
+229120	<Dungeon> You'll be teleported out in %s.
+229121	The %s has fallen.
+229122	What do you want to do?[ENTER]
+229123	Take my reward
+229124	Enter the bonus floor
+229125	Leave the dungeon
+229126	Close
+229127	You already got your reward.
+229128	<Dungeon> %s opened the bonus floor! Destroy all the stones in %s!
+229129	<Dungeon> Bonus stones destroyed: %d/%d.
+229130	<Dungeon> All bonus stones destroyed! You'll be teleported out in %s.
+229131	<Dungeon> The bonus time is over.
+229132	<Dungeon> The player '%s' has left the dungeon.
+229133	Hello, %s.
+229134	Unlock the dungeon
+229135	Lock the dungeon
+229136	Reset the cooldown timer
+229137	Nothing, thanks
+229138	To you alone or to your whole party?[ENTER]
+229139	To my whole party
+229140	To me
+229141	I changed my mind
+229142	Do you want to enter the dungeon?[ENTER]
+229143	Yes, sure
+229144	No, thanks
+229145	I can't use this while inside the dungeon.
+229146	You can already enter the dungeon.
+229147	The cooldown timer has been reset successfully.
+229148	<Dungeon> Time remaining: %s.
+229149	<Dungeon> Time expired. You'll be teleported out of the dungeon.
+229150	<Dungeon> You are getting teleported out of the dungeon.
+229151	<Dungeon> Frost Effect increased! (Frost Effect: %d/%d) Your damage: -%d%%

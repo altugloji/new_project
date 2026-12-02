@@ -3455,6 +3455,11 @@
 33031	Element Çiçeði	Element týlsýmlarýný geliþtiren çiçek þeklindeki deðerli taþ.
 33032	Dirilme Prizmasý (Q)	Seni veya Zodyak tapýnaðýndaki bir oyuncuyu diriltir.
 33033	Altýn Zodyak Sandýðý	Zodyak silahlarý, ekipmanlarý veya bantlarý içerebilen gizemli sandýk.
+33106	Gümüþ Çan	Kýþ Çanlarý Maðarasý'na giden yolu açan gümüþ bir çan.
+33107	Süre Sýfýrlama	Kýþ Çanlarý Maðarasý'nýn giriþ bekleme süresini sýfýrlar.
+33108	Yýlbaþý Hediyesi	Kýþ Çanlarý Maðarasý'ndan kazanýlmýþ bir hediye.
+33109	Sýcak Çikolata	Kýþ Çanlarý Maðarasý'nda kullanýlan bir kupa sýcak çikolata.
+33110	Don Ýksiri	Kýþ Çanlarý Maðarasý'nýn içinde bir don yükünü gideren iksir.
 34067		
 34068		
 34069		

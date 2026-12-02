@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Elemental Bloom
 33032	Prism of Revival (Q)
 33033	Golden Zodiac Chest
+33106	Silver bell
+33107	Time reset
+33108	Christmas gift
+33109	Hot Chocolate
+33110	Frost elixir
 35000	Medicinal Herbs+
 35001	Tiger Liver+
 35002	Yellow Rose

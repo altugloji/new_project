@@ -29,16 +29,64 @@ namespace
 {
 	// GERCEK tas vnum'u (client pack'te VAR): bot hem vnum hem "tas mi" (bType) kontrolu
 	// yaptigi icin phantom onun whitelist'ine denk gelmeli -> gercek vnum + bType=STONE sart.
-	// Gizleme YOK (bkz. dwAffectFlag notu): phantom pakette gercek bir tastan ayirt edilemez,
-	// bedeli insan oyuncunun da onu gormesidir. SADECE katile unicast edilir; client src'ye
+	// Gizleme: c_bPhantomInvisible (bkz. dwAffectFlag notu). false iken phantom pakette
+	// gercek bir tastan ayirt edilemez ama insan oyuncu da onu gorur; true iken insan
+	// goremez/vuramaz ama bit wire'da gorunur. SADECE katile unicast edilir; client src'ye
 	// DOKUNULMAZ. Birden fazla gercek metin vnum'u eklenebilir (dizi genisletilir).
 	// 8007 (metinstone_07, mob_proto seviye 35) 2026-09-29'da eklendi. Tuzak YALNIZ bu
 	// listedeki bir tas kesilince tetiklenir ve phantom kesilen tasla AYNI vnum'u tasir.
-	const DWORD c_adwPhantomStoneVnums[] = { 8003, 8007 };
+	//
+	// iMaxKillerLevel: phantom SADECE bu seviye ve altindaki katilde uretilir (0 = sinir yok).
+	// 8003/8007: 35 (2026-09-29 karari; FP yuzeyi ve gorsel artik dar kalsin).
+	// 8009/8013/8014/8025/8026/8027/8028 (mob_proto seviye 45..90) 2026-11-24'te eklendi,
+	// kullanici karari: SINIR YOK - bu taslari kesen her seviyeden oyuncu test edilir.
+	// NOT: 8028 eklendigi tarihte pack mob_proto.txt'de yoktu; server mob_proto'sunda da
+	// yoksa hic kesilemeyecegi icin etkisizdir (zarari yok).
+	// 8002/8006 (mob_proto seviye 10/30) 2026-11-24'te eklendi: ayni seviye bandindaki
+	// 8003/8007 ile ayni sinir (35).
+	struct SPhantomStoneDef
+	{
+		DWORD	dwVnum;
+		int		iMaxKillerLevel;	// 0 = sinir yok
+	};
+
+	const SPhantomStoneDef c_aPhantomStones[] =
+	{
+		{ 8002, 35 },
+		{ 8003, 35 },
+		{ 8006, 35 },
+		{ 8007, 35 },
+		{ 8009, 0 },
+		{ 8013, 0 },
+		{ 8014, 0 },
+		{ 8025, 0 },
+		{ 8026, 0 },
+		{ 8027, 0 },
+		{ 8028, 0 },
+	};
+	const int c_iPhantomStoneCount = (int) (sizeof(c_aPhantomStones) / sizeof(c_aPhantomStones[0]));
+
+	const SPhantomStoneDef* FindPhantomStoneDef(DWORD dwVnum)
+	{
+		for (int i = 0; i < c_iPhantomStoneCount; ++i)
+			if (c_aPhantomStones[i].dwVnum == dwVnum)
+				return &c_aPhantomStones[i];
+		return NULL;
+	}
+
+	// Katilin seviyesi bu tas icin test kapsaminda mi? (listede olmayan vnum = kapsam disi)
+	bool IsPhantomLevelAllowed(DWORD dwVnum, int iLevel)
+	{
+		const SPhantomStoneDef* pDef = FindPhantomStoneDef(dwVnum);
+		if (!pDef)
+			return false;
+		return pDef->iMaxKillerLevel == 0 || iLevel <= pDef->iMaxKillerLevel;
+	}
 
 	// Tar-pit omru: tas OLMEZ. Vuruldukca yasar; vurus kesilince kisa sure sonra silinir.
-	const int c_iFirstExpireSec    = 10;   // HIC saldirilmazsa tam bu surede kaybolur (mesru
-	                                       // oyuncu tasi en fazla 10sn gorur, sonra silinir)
+	const int c_iFirstExpireSec    = 30;   // HIC saldirilmazsa tam bu surede kaybolur (mesru
+	                                       // oyuncu tasi en fazla 30sn gorur, sonra silinir)
+	                                       // 2026-11-24: 10 -> 30 (kullanici karari)
 	const int c_iPollSec           = 5;    // yasarken expire-eventi yeniden kurma araligi
 	const int c_iIdleRemoveSec     = 10;   // son etkilesimden beri bu kadar gecerse "birakildi" -> sil
 	const int c_iHardMaxSec        = 600;  // mutlak tavan: surekli vurulsa bile 10 dk sonra biter (sonsuz-omur sigortasi)
@@ -49,9 +97,11 @@ namespace
 	// tabana oturur, bot "can azalmiyor" deyip birakir ve tespit hic tetiklenmez.
 	const int c_iSustainLogSec     = 75;
 
-	// Hedef kitle: phantom SADECE bu seviye ve altindaki karakterlerde uretilir.
-	// Ust seviyeler hic test edilmez -> FP yuzeyi ve gorsel artik cok daralir.
-	const int c_iMaxTargetLevel    = 35;	// 2026-09-29: 16->35 (8007/a3-b3 bolgesini kapsasin)
+	// Phantom'u insan oyuncudan gizle (AFF_INVISIBILITY biti). 2026-11-25: true (kullanici karari).
+	const bool c_bPhantomInvisible = true;
+
+	// Hedef kitle seviye siniri artik TAS BAZLI: bkz. c_aPhantomStones[].iMaxKillerLevel
+	// (2026-11-24; onceki global c_iMaxTargetLevel = 35 sabiti kaldirildi).
 
 	// Emniyet: vnum yanlislikla client-pack'e girerse kitlesel ban'i onleyen saatlik tavan.
 	const int c_iMaxBansPerHour    = 20;
@@ -86,9 +136,18 @@ namespace
 	const DWORD c_dwAttackerStatTtlMs = 1800000;	// 30 dk
 
 	// Yerlesim: melee suprumesi 300, splash 1000 birim (client analizi) -> disinda kaliyoruz.
-	// Stok client zaten instance etmez; bu bant sadece inandiricilik + savunma derinligi.
+	// Ust sinir 2026-11-25'te 3500 -> 4000: sabit dar bant botun "dist" olcutune yariyordu;
+	// artik gorus alaninin (VIEW_RANGE 5000) icinde genis bir halkada rastgele nokta.
 	const int c_iSpawnDistMin      = 1500;
-	const int c_iSpawnDistMax      = 3500;
+	const int c_iSpawnDistMax      = 4000;
+
+	// Dogum gecikmesi (2026-11-25): phantom tas OLUR OLMEZ degil, bu aralikta rastgele bir
+	// sure sonra dogar. Gerekce: clientless bot (kysbot) paneli phantom'u
+	// "FAKE METIN IGNORED ... dt=0.00s dist=1984u" diye eliyordu; dt = kendi kestigi tasin
+	// olumunden beri gecen sure. Gercek regen dogumlari oyuncunun kesimiyle eszamanli olmaz.
+	// Zincir halkalari da ayni gecikmeyle dogar (eskiden DEL ile ayni anda ADD gidiyordu).
+	const int c_iSpawnDelayMinSec  = 5;
+	const int c_iSpawnDelayMaxSec  = 40;
 
 	struct SPhantomStone
 	{
@@ -109,13 +168,17 @@ namespace
 		int		iChainCount;	// bu phantom kacinci zincir halkasi (dongu tavani)
 		bool	bFlagged;		// surekli-saldiri esigi asildi, log dusuldu (tekrar log/ban yok)
 		bool	bExpired;		// silindi, grace penceresinde
+		bool	bSlotReleased;	// sahibinin canli-phantom sayaci birakildi (cift birakma olmasin)
+		BYTE	bMovSpeed;		// kesilen GERCEK tasin paket hizlari (zincir halkasi da ayni degeri tasir)
+		BYTE	bAttSpeed;
 
 		SPhantomStone()
 			: dwVID(0), dwVnum(0), lMapIndex(0), x(0), y(0),
 			  dwSpawnTime(0), dwKillerPID(0), dwAttackerPID(0), iHpPct(c_iHpStartPct),
 			  dwFirstHitMs(0), dwLastHitMs(0), dwHitCount(0), dwActiveMs(0), dwLastAttackMs(0),
 			  iLastSentHpPct(c_iHpStartPct), iChainCount(0),
-			  bFlagged(false), bExpired(false)
+			  bFlagged(false), bExpired(false), bSlotReleased(false),
+			  bMovSpeed(100), bAttSpeed(100)
 		{
 		}
 	};
@@ -130,18 +193,20 @@ namespace
 		int		iLive;			// su an canli phantom sayisi
 		int		iChain;			// zincir halkasi sayaci
 		bool	bFlagged;		// esik asildi + loglandi (tekrar log/ban yok)
+		bool	bPending;		// gecikmeli dogum zamanlandi, henuz dogmadi (ikincisi zamanlanmaz)
 
-		SAttackerStat() : dwActiveMs(0), dwLastSeenMs(0), iLive(0), iChain(0), bFlagged(false) {}
+		SAttackerStat() : dwActiveMs(0), dwLastSeenMs(0), iLive(0), iChain(0), bFlagged(false), bPending(false) {}
 	};
 
 	std::map<DWORD, SAttackerStat> s_mapAttackers;		// PID -> saldirgan durumu
 	std::map<DWORD, SPhantomStone> s_mapPhantoms;		// phantom VID -> kayit
 
 	// Phantom silinirken sahibinin canli-phantom sayacini birak.
-	void ReleasePhantomSlot(const SPhantomStone& rPh)
+	void ReleasePhantomSlot(SPhantomStone& rPh)
 	{
-		if (rPh.dwKillerPID == 0)
+		if (rPh.dwKillerPID == 0 || rPh.bSlotReleased)
 			return;
+		rPh.bSlotReleased = true;
 		std::map<DWORD, SAttackerStat>::iterator itA = s_mapAttackers.find(rPh.dwKillerPID);
 		if (itA != s_mapAttackers.end() && itA->second.iLive > 0)
 			--itA->second.iLive;
@@ -281,7 +346,8 @@ namespace
 	}
 
 	// Ileri bildirim: zincir (dongu) spawn'i expire event'inden cagriliyor.
-	void SpawnPhantomNear(LPCHARACTER pkKiller, int iChainCount, DWORD dwPreferVnum);
+	void SpawnPhantomNear(LPCHARACTER pkKiller, int iChainCount, DWORD dwPreferVnum, BYTE bMovSpeed, BYTE bAttSpeed);
+	void SchedulePhantomSpawn(LPCHARACTER pkKiller, int iChainCount, DWORD dwVnum, BYTE bMovSpeed, BYTE bAttSpeed);
 	bool IsPhantomStoneVnum(DWORD dwVnum);
 
 	// Saldiri GERCEKTEN surerken saniyede bir HP% guncellemesi yollar (gercek server da
@@ -365,7 +431,7 @@ namespace
 		if (!info->bGraceDone)
 		{
 			// Hic etkilesim yoksa ilk kontrolde (c_iFirstExpireSec) KESIN sil: boylece mesru
-			// oyuncunun gordugu isim/efekt artigi tam 10sn ile sinirli kalir (zamanlama
+			// oyuncunun gordugu isim/efekt artigi tam 30sn ile sinirli kalir (zamanlama
 			// jitter'ina bagli degil). Vurulduysa tar-pit: son vurustan c_iIdleRemoveSec gecene dek yasar.
 			const bool bRecentlyHit = (rPh.dwLastHitMs != 0) &&
 				((dwNow - rPh.dwLastHitMs) < (DWORD)(c_iIdleRemoveSec * 1000));
@@ -386,6 +452,9 @@ namespace
 			// Artik vurulmuyor (ya da tavan asildi): katile DEL gonder, grace'e gec
 			rPh.bExpired = true;
 			SendPhantomDeleteToKiller(rPh);
+			// Yuva DEL aninda birakilir (eskiden grace sonunda birakiliyordu: silinmis phantom
+			// 30 sn daha "canli" sayiliyor, o surede ne zincir ne de yeni kesim phantom uretebiliyordu).
+			ReleasePhantomSlot(rPh);
 
 			// DONGU (kullanici karari): saldirmis olan biri birakirsa hemen yeni bir
 			// phantom ver ki bot bos kalmasin. Kacak zinciri onlemek icin tavanli.
@@ -393,6 +462,8 @@ namespace
 			const DWORD dwChainPID = bUnderHardCap ? rPh.dwAttackerPID : 0;
 			const int   iNextChain = rPh.iChainCount + 1;
 			const DWORD dwChainVnum = rPh.dwVnum;	// zincir halkasi ayni vnum'la devam eder
+			const BYTE  bChainMov = rPh.bMovSpeed;
+			const BYTE  bChainAtt = rPh.bAttSpeed;
 
 			info->bGraceDone = true;
 
@@ -402,11 +473,11 @@ namespace
 				LPCHARACTER chAtk = CHARACTER_MANAGER::instance().FindByPID(dwChainPID);
 				if (chAtk && chAtk->GetDesc() && !chAtk->IsDead() &&
 					chAtk->GetGMLevel() <= GM_PLAYER &&
-					chAtk->GetLevel() <= c_iMaxTargetLevel &&
+					IsPhantomLevelAllowed(dwChainVnum, chAtk->GetLevel()) &&
 					!chAtk->GetDungeon() &&
 					chAtk->GetMapIndex() < 10000)
 				{
-					SpawnPhantomNear(chAtk, iNextChain, dwChainVnum);
+					SchedulePhantomSpawn(chAtk, iNextChain, dwChainVnum, bChainMov, bChainAtt);
 				}
 			}
 
@@ -420,22 +491,18 @@ namespace
 
 	bool IsPhantomStoneVnum(DWORD dwVnum)
 	{
-		const int iVnumCount = (int) (sizeof(c_adwPhantomStoneVnums) / sizeof(c_adwPhantomStoneVnums[0]));
-		for (int i = 0; i < iVnumCount; ++i)
-			if (c_adwPhantomStoneVnums[i] == dwVnum)
-				return true;
-		return false;
+		return FindPhantomStoneDef(dwVnum) != NULL;
 	}
 
-	void SpawnPhantomNear(LPCHARACTER pkKiller, int iChainCount, DWORD dwPreferVnum)
+	void SpawnPhantomNear(LPCHARACTER pkKiller, int iChainCount, DWORD dwPreferVnum, BYTE bMovSpeed, BYTE bAttSpeed)
 	{
 		if (!pkKiller->GetDesc())
 			return;	// unicast icin desc sart (cagiran zaten kontrol ediyor; savunma amacli)
 
-		// Yurunebilir kare ara (8 deneme); bulunamazsa bu testi sessizce iptal et
+		// Yurunebilir kare ara (12 deneme); bulunamazsa bu testi sessizce iptal et
 		long x = 0, y = 0;
 		bool bFound = false;
-		for (int i = 0; i < 8; ++i)
+		for (int i = 0; i < 12; ++i)
 		{
 			const float fAngle = (float) number(0, 359) * 3.14159265f / 180.0f;
 			const int iDist = number(c_iSpawnDistMin, c_iSpawnDistMax);
@@ -474,25 +541,29 @@ namespace
 		// EDILEMEZ (monoton, asla tekrar kullanilmaz -> carpisma yok, out-of-band imza yok).
 		// Kayit edilmez; hook zaten Find'dan once yakalar, Find null doner.
 		const DWORD dwVID = CHARACTER_MANAGER::instance().AllocVID();
-		const int iVnumCount = (int) (sizeof(c_adwPhantomStoneVnums) / sizeof(c_adwPhantomStoneVnums[0]));
 		// Phantom = kesilen tasla AYNI vnum (cagiran listede oldugunu garanti eder);
 		// savunma amacli: listede degilse rastgele bir liste uyesi.
 		DWORD dwVnum = IsPhantomStoneVnum(dwPreferVnum)
 			? dwPreferVnum
-			: c_adwPhantomStoneVnums[number(0, iVnumCount - 1)];
+			: c_aPhantomStones[number(0, c_iPhantomStoneCount - 1)].dwVnum;
 
 		TPacketGCCharacterAdd pack;
 		memset(&pack, 0, sizeof(pack));
 		pack.header = HEADER_GC_CHARACTER_ADD;
 		pack.dwVID = dwVID;
-		pack.angle = 0.0f;
+		// Gercek tas: SpawnMob / SpawnMobRandomPosition yonu number(0, 360) ile kurar.
+		// (Eskiden hep 0.0 gidiyordu = sabit, ayirt edilebilir alan.)
+		pack.angle = (float) number(0, 360);
 		pack.x = x;
 		pack.y = y;
 		pack.z = 0;
 		pack.bType = CHAR_TYPE_STONE;	// bot "tas mi" (bType) diye de baktigi icin STONE kalir
 		pack.wRaceNum = dwVnum;
-		pack.bMovingSpeed = 100;
-		pack.bAttackSpeed = 100;
+		// Hizlar: kesilen GERCEK tasin EncodeInsertPacket'te gonderdigi degerler
+		// (GetLimitPoint; 8003 icin 121/115). Eskiden sabit 100/100 gidiyordu.
+		pack.bMovingSpeed = bMovSpeed;
+		pack.bAttackSpeed = bAttSpeed;
+		// Gercek regen dogumu Show(..., bShowSpawnMotion=false) ile yapilir -> durum bayragi 0.
 		pack.bStateFlag = 0;
 		// AFFECT BAYRAKLARI BOS = TAM NORMAL TAS (kullanici karari 2026-09-12).
 		// Onceki surumde AFF_INVISIBILITY (0x02) set ediliyordu; iki nedenle kaldirildi:
@@ -504,8 +575,19 @@ namespace
 		// Sonuc: phantom artik pakette gercek bir 8003 tasindan AYIRT EDILEMEZ.
 		// BEDELI: insan oyuncu da onu normal tas gibi GORUR -> enforce'u ancak gozlem
 		// log'u temiz cikarsa ac (bkz. phantom_trap.log).
-		pack.dwAffectFlag[0] = 0;
-		pack.dwAffectFlag[1] = 0;
+		//
+		// 2026-11-25 (kullanici karari): GORUNMEZLIK GERI ACILDI (c_bPhantomInvisible).
+		// Gerekce: seviye siniri 8009..8028 icin kaldirildi ve ilk-expire 10->30sn oldu;
+		// gorunur phantom'a mesru oyuncunun yuruyup vurma ihtimali (= enforce'ta yanlis ban)
+		// kabul edilemez hale geldi. Bit acikken stok client tasi cizmez/tiklatmaz
+		// (InstanceBase.cpp IsInvisibility / pick / render kontrolleri), yani esigi asan
+		// kesin stok-disi clienttir. Yukaridaki iki bedel (wire'da ayirt edilebilirlik +
+		// STONE_SMOKE2 dumani) bilerek kabul edildi; geri almak icin sabiti false yap.
+		TAffectFlag afPhantom;
+		if (c_bPhantomInvisible)
+			afPhantom.Set(AFF_INVISIBILITY);
+		pack.dwAffectFlag[0] = afPhantom.bits[0];
+		pack.dwAffectFlag[1] = afPhantom.bits[1];
 #ifdef OFFLINE_SHOP
 		pack.byIsMyShop = 0;
 #endif
@@ -526,13 +608,15 @@ namespace
 		ph.dwSpawnTime = get_dword_time();
 		ph.dwKillerPID = pkKiller->GetPlayerID();
 		ph.iChainCount = iChainCount;
+		ph.bMovSpeed = bMovSpeed;
+		ph.bAttSpeed = bAttSpeed;
 		s_mapPhantoms[dwVID] = ph;
 
 		++rStat.iLive;
 		rStat.iChain = iChainCount;
 		rStat.dwLastSeenMs = get_dword_time();
 
-		// Ilk expire: hic saldirilmazsa 10sn sonra kaybolur. Saldirilirsa tar-pit
+		// Ilk expire: hic saldirilmazsa 30sn sonra kaybolur. Saldirilirsa tar-pit
 		// yeniden-kurma ile (c_iPollSec) yasamaya devam eder (bkz. phantom_expire_event).
 		phantom_expire_info* einfo = AllocEventInfo<phantom_expire_info>();
 		einfo->dwVID = dwVID;
@@ -542,6 +626,73 @@ namespace
 		if (test_server)
 			PhantomTrapLog("SPAWN vid=%u vnum=%u map=%ld x=%ld y=%ld pid=%u player=%s",
 				dwVID, dwVnum, ph.lMapIndex, x, y, ph.dwKillerPID, pkKiller->GetName());
+	}
+
+	EVENTINFO(phantom_spawn_info)
+	{
+		DWORD	dwPID;
+		DWORD	dwVnum;
+		long	lMapIndex;
+		int		iChainCount;
+		BYTE	bMovSpeed;
+		BYTE	bAttSpeed;
+
+		phantom_spawn_info() : dwPID(0), dwVnum(0), lMapIndex(0), iChainCount(0), bMovSpeed(100), bAttSpeed(100) {}
+	};
+
+	// Gecikmeli dogum. Karakter isaretcisi TUTULMAZ (PID ile aranir): bekleme sirasinda
+	// cikis/warp olursa sarkan isaretci olmaz. Kosullar dogum aninda YENIDEN dogrulanir.
+	EVENTFUNC(phantom_spawn_event)
+	{
+		phantom_spawn_info* info = dynamic_cast<phantom_spawn_info*>(event->info);
+		if (info == NULL)
+			return 0;
+
+		std::map<DWORD, SAttackerStat>::iterator itA = s_mapAttackers.find(info->dwPID);
+		if (itA != s_mapAttackers.end())
+			itA->second.bPending = false;
+
+		if (!g_bPhantomTrap)
+			return 0;
+
+		LPCHARACTER ch = CHARACTER_MANAGER::instance().FindByPID(info->dwPID);
+		if (!ch || !ch->GetDesc() || !ch->GetDesc()->IsPhase(PHASE_GAME) || ch->IsDead())
+			return 0;
+
+		if (ch->GetGMLevel() > GM_PLAYER || ch->GetDungeon() || ch->GetMapIndex() >= 10000)
+			return 0;
+
+		// bekleme sirasinda harita degistiyse (yeni haritada o tas turu olmayabilir) vazgec
+		if (ch->GetMapIndex() != info->lMapIndex)
+			return 0;
+
+		if (!IsPhantomLevelAllowed(info->dwVnum, ch->GetLevel()))
+			return 0;
+
+		SpawnPhantomNear(ch, info->iChainCount, info->dwVnum, info->bMovSpeed, info->bAttSpeed);
+		return 0;
+	}
+
+	// Oyuncu icin rastgele gecikmeli bir phantom dogumu zamanlar. Zaten bekleyen bir dogumu
+	// ya da canli phantom'u varsa zamanlamaz (oyuncu basina ayni anda en fazla bir tane).
+	void SchedulePhantomSpawn(LPCHARACTER pkKiller, int iChainCount, DWORD dwVnum, BYTE bMovSpeed, BYTE bAttSpeed)
+	{
+		SAttackerStat& rStat = s_mapAttackers[pkKiller->GetPlayerID()];
+		rStat.dwLastSeenMs = get_dword_time();
+
+		if (rStat.bPending || rStat.iLive >= c_iMaxLivePerPlayer)
+			return;
+
+		rStat.bPending = true;
+
+		phantom_spawn_info* info = AllocEventInfo<phantom_spawn_info>();
+		info->dwPID = pkKiller->GetPlayerID();
+		info->dwVnum = dwVnum;
+		info->lMapIndex = pkKiller->GetMapIndex();
+		info->iChainCount = iChainCount;
+		info->bMovSpeed = bMovSpeed;
+		info->bAttSpeed = bAttSpeed;
+		event_create(phantom_spawn_event, info, PASSES_PER_SEC(number(c_iSpawnDelayMinSec, c_iSpawnDelayMaxSec)));
 	}
 
 }
@@ -557,23 +708,24 @@ void PhantomTrap_OnStoneKilled(LPCHARACTER pkStone, LPCHARACTER pkKiller)
 	if (pkKiller->GetGMLevel() > GM_PLAYER)
 		return;		// GM'ler test edilmez
 
-	if (pkKiller->GetLevel() > c_iMaxTargetLevel)
-		return;		// kullanici karari: yalniz 35 ve alti seviyeler test edilir
-
 	if (pkKiller->GetDungeon())
 		return;		// zindan icinde habersiz tas belirmesi inandirici degil
 
 	if (pkKiller->GetMapIndex() >= 10000)
 		return;		// ozel/instance harita kopyalari
 
-	// Kullanici karari (2026-09-29): YALNIZ listedeki taslar (8003/8007) kesilince tetiklenir;
-	// diger taslarda phantom uretilmez. Phantom kesilen tasla ayni vnum'dur.
-	if (!IsPhantomStoneVnum(pkStone->GetRaceNum()))
+	// Kullanici karari (2026-09-29): YALNIZ listedeki taslar (c_aPhantomStones) kesilince
+	// tetiklenir; diger taslarda phantom uretilmez. Phantom kesilen tasla ayni vnum'dur.
+	// Seviye siniri tas bazlidir (8003/8007: 35 ve alti; 8009..8028: sinir yok).
+	if (!IsPhantomLevelAllowed(pkStone->GetRaceNum(), pkKiller->GetLevel()))
 		return;
 
-	// Olasilik/cooldown/gecikme YOK - listedeki her tas kesiminde aninda %100 test.
+	// Listedeki her tas kesimi bir phantom ZAMANLAR (olasilik/cooldown yok), ama dogum
+	// aninda degil c_iSpawnDelayMinSec..MaxSec sonra olur (bkz. sabitlerdeki gerekce).
+	// Paket hizlari, az once olen gercek tasin gonderdigi degerlerden kopyalanir.
 	// Phantom yalniz katile unicast edilir (bkz. SpawnPhantomNear).
-	SpawnPhantomNear(pkKiller, 0, pkStone->GetRaceNum());
+	SchedulePhantomSpawn(pkKiller, 0, pkStone->GetRaceNum(),
+		(BYTE) pkStone->GetLimitPoint(POINT_MOV_SPEED), (BYTE) pkStone->GetLimitPoint(POINT_ATT_SPEED));
 }
 
 bool PhantomTrap_CheckHit(LPCHARACTER ch, DWORD dwVID, const char* c_pszPacket)

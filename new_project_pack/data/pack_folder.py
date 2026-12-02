@@ -72,16 +72,19 @@ def move_pack_outputs(folder_name):
 
 
 def pack_folder(folder_path):
-    if not BAT_FILE.exists():
-        return f"[HATA] PackMakerLite_p.bat bulunamadı: {BAT_FILE}"
+    # PackMakerLite_p.bat her klasörden sonra "pause" ile tuş bekliyor; o yüzden
+    # bat yerine onun çalıştırdığı komut doğrudan çağrılıyor.
+    packer = shutil.which("PackMakerLite")
+    if not packer:
+        return "[HATA] PackMakerLite.exe bulunamadı (PATH / System32)."
 
     print(f"\n[PACK] {folder_path.name} paketleniyor...")
 
     try:
         subprocess.run(
-            f'"{BAT_FILE}" "{folder_path}" nopause',
+            [packer, "--nolog", "--parallel", "-p", folder_path.name],
             cwd=str(BASE_DIR),
-            shell=True,
+            stdin=subprocess.DEVNULL,
             check=True
         )
 

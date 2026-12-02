@@ -13448,3 +13448,154 @@
 90311	Nødvendigt item
 90312	Du har ikke nok Yang på dig.
 90313	Tillykke! Din hest steg i niveau.
+229001	Vinterklokkernes Grotte
+229002	GM: Vinterklokkernes Grotte
+229003	Hent varm kakao
+229004	%d sek
+229005	%d min
+229006	%d min %d sek
+229007	%d t
+229008	%d t %d min
+229009	Fangehullet er under vedligeholdelse lige nu.[ENTER]Vent til en GM annoncerer genåbningen.[ENTER]
+229010	For at bede om adgang til fangehullet[ENTER]skal du være på det rigtige kort.[ENTER]
+229011	Rigtigt kort: %s.[ENTER]
+229012	For at bede om adgang til fangehullet[ENTER]skal du forlade gruppen.[ENTER]
+229013	For at bede om adgang til fangehullet[ENTER]skal du være gruppelederen.[ENTER]
+229014	For at bede om adgang til fangehullet skal alle[ENTER]medlemmer være online og tæt på mig.[ENTER]
+229015	For at bede om adgang til fangehullet skal[ENTER]gruppen have mindst %d medlemmer.[ENTER]
+229016	For at bede om adgang til fangehullet[ENTER]skal du være med i en gruppe.[ENTER]
+229017	Fangehullets status:
+229018	- Indgangene er lukket.[ENTER]
+229019	- Indgangene er åbne.[ENTER]
+229020	Fangehullet er blevet lukket.[ENTER]
+229021	Fangehullet er blevet åbnet.[ENTER]
+229022	Din gruppes ventetider[ENTER]er blevet nulstillet.[ENTER]
+229023	Ventetiden er blevet nulstillet.[ENTER]
+229024	Min. level: %d, maks. level: %d
+229025	Efter en handel skal du vente 10 sekunder
+229026	Hvert medlem skal have %dx %s
+229027	Du skal have %dx %s
+229028	Krav:
+229029	1. Ingen begrænsninger.[ENTER]
+229030	[ENTER]Gruppen opfylder alle krav.[ENTER]
+229031	[ENTER]Disse medlemmer opfylder ikke kravene:
+229032	[ENTER]Du opfylder alle krav.[ENTER]
+229033	[ENTER]Du opfylder ikke følgende krav:
+229034	[Fangehulsbesked]: Gruppen anført af %s er gået ind i `%s`.
+229035	[Fangehulsbesked] %s er gået ind i `%s`.
+229036	[Fangehulsbesked] %s er gået alene ind i `%s`.
+229037	Disse medlemmer har for nylig gennemført[ENTER]fangehullet og må vente lidt endnu:[ENTER]
+229038	Du har for nylig gennemført fangehullet.[ENTER]Du må vente lidt endnu.[ENTER]
+229039	Tid tilbage: %s.[ENTER]
+229040	Jeg kan ikke bruge den uden for fangehullet.
+229041	Her er ingen Frosteffekt, det nytter ikke noget.
+229042	Du har ingen Frosteffekt, din skade er allerede fuld.
+229043	Du får varmen: Frosteffekten er væk, din skade er fuld igen!
+229044	Du får varmen: Frosteffekt sænket, din skade stiger. (Frosteffekt: %d)
+229045	Rød gave: Frosteffekt -%d, din skade stiger! (Frosteffekt: %d)
+229046	Heldig gylden gave: Frosteffekt -%d, din skade stiger! (Frosteffekt: %d)
+229047	<Fangehul> %s var heldig med en gylden gave, Frosteffekt sænket!
+229048	Kul i den gyldne gave: Frosteffekt +%d, din skade falder! (Frosteffekt: %d)
+229049	<Fangehul> %s fandt kul i en gylden gave, Frosteffekt øget!
+229050	<Fangehul> Gaver, der ikke blev ødelagt i tide og frøs til: %d! Alles Frosteffekt +%d, jeres skade falder.
+229051	Du har allerede varm kakao nok.[ENTER]Drik den først i grotten.[ENTER]
+229052	Kakaoen er stadig ved at blive varm.
+229053	Kom tilbage om %s.[ENTER]
+229054	Her, tag %d krus varm kakao.
+229055	Hvert krus beskytter din gruppe mod ét[ENTER]Frostskud fra %s.[ENTER]
+229056	Gem den til Frostskuddet fra %s.
+229057	Der er ikke noget at beskytte sig mod lige nu.
+229058	Gruppen er allerede beskyttet.
+229059	<Fangehul> %s drak den varme kakao og beskyttede gruppen mod Frostskuddet!
+229060	<Fangehul> Starter om %s. Gør jer klar.
+229061	<Fangehul> Spilleren '%s' er vendt tilbage til fangehullet.
+229062	Velkommen tilbage.
+229063	Denne instans lukker snart! Saml dit bytte op i en fart!
+229064	Tid tilbage: %s.
+229065	<Fangehul> Spilleren '%s' opfyldte ikke alle krav og blev smidt ud af fangehullet.
+229066	Fangehulsinstansen blev ikke fundet.
+229067	Du bliver teleporteret ud af fangehullet.
+229068	I har %s til at gennemføre fangehullet.
+229069	<Fangehul> Grotten fryser til: Frosteffekten stiger med tiden og sænker jeres skade. Ødelæg gaverne for at sænke den!
+229070	<Fangehul> Fase 1: De frosne huler
+229071	<Fangehul> Dræb alle monstre for at komme videre.
+229072	<Fangehul> Bliv færdige inden for %s for at låse bonusetagen op!
+229073	<Fangehul> Klokken er klar til at ringe igen!
+229074	<Fangehul> For langsomt til bonusetagen denne gang. Gennemfør fangehullet alligevel!
+229075	<Fangehul> Der er faldet gaver ned! Den, der ødelægger en, sænker sin Frosteffekt. Ligger de for længe, stiger alles.
+229076	<Fangehul> Resterende monstre: %d
+229077	<Fangehul> %d x %s er dukket op!
+229078	<Fangehul> Fase 2: Ødelæg dem alle for at få skårene af klokkens hjerte tilbage.
+229079	<Fangehul> %s er dækket af is! Tager %d%% mindre skade.
+229080	<Fangehul> %s spreder stjålne gaver rundt omkring!
+229081	<Fangehul> Iskoldt åndedrag! Alles Frosteffekt +%d, jeres skade falder. Vagterne stormer ind!
+229082	<Fangehul> Skår af klokkens hjerte hentet tilbage (%d/%d).
+229083	<Fangehul> %s vågner ved klippen!
+229084	<Fangehul> Fase 3: Besejr nedstigningens vogter.
+229085	<Fangehul> Vejen ned åbner om %d sekunder!
+229086	<Fangehul> Klokken er hel igen! Kun én sten vogter vejen - gæt, eller ring med klokken.
+229087	<Fangehul> Etage 2: Vinterklokkernes Platform
+229088	<Fangehul> Fase 1: Find og ødelæg den rigtige sten.
+229089	<Fangehul> En forkert sten øger alles Frosteffekt med +%d og tilkalder vagterne.
+229090	<Fangehul> Forkert sten! Alles Frosteffekt +%d, jeres skade falder. Vagterne vågner!
+229091	<Fangehul> Den rigtige sten! %s vågner!
+229092	<Fangehul> Fase 2: Besejr %s.
+229093	Klokken dirrer stadig. Klar om %s.
+229094	<Fangehul> %s ringede med klokken. Ekkoet peger på den rigtige sten!
+229095	<Fangehul> %s ringede med klokken! Isskallen splintres, men %s er rasende!
+229096	<Fangehul> %s ringede med klokken! Alles Frosteffekt er nulstillet, jeres skade er fuld... men klangen vækker snemændene!
+229097	Klokken er frosset helt til. Den ringer ikke igen.
+229098	<Fangehul> %s ryster sine grene. Der falder gaver overalt!
+229099	<Fangehul> %s kalder på sine rødder! Immun, indtil de alle er døde!
+229100	<Fangehul> Rødderne er væk! %s er sårbar igen!
+229101	<Fangehul> %s kalder på sin hær!
+229102	<Fangehul> %s gemmer sig i en isskal! Ring med klokken for at knuse den!
+229103	<Fangehul> %s har frosset klokken fast! Den kan ikke ringe mere, og Frosteffekten stiger nu meget hurtigere!
+229104	<Fangehul> Klokken slår... %s vågner!
+229105	<Fangehul> %s dukker op om %s.
+229106	<Fangehul> %s er dukket op!
+229107	<Fangehul> Fase 3: Besejr %s.
+229108	<Fangehul> Pas på hans Frostskud! Drik en varm kakao, mens han lader det op, for at beskytte gruppen.
+229109	<Fangehul> %s samler et Frostskud! Drik en varm kakao!
+229110	<Fangehul> Frostskuddet splintres mod varmen. Gruppen er beskyttet!
+229111	<Fangehul> Frostskuddet rammer gruppen! Jeres bevægelses- og angrebshastighed falder kraftigt et stykke tid!
+229112	[Fangehul] Gruppen anført af %s har gennemført `%s` på %s.
+229113	[Fangehul] %s har gennemført `%s` alene på %s.
+229114	[Fangehul] %s har gennemført `%s` på %s.
+229115	<Fangehul> Ingen af jer kan gå ind i dette fangehul igen i %s.
+229116	<Fangehul> Du kan ikke gå ind i dette fangehul igen i %s.
+229117	<Fangehul> %s er faldet! Klokkens hjerte er frit!
+229118	<Fangehul> Klik på %s for at få jeres belønning!
+229119	<Fangehul> I var hurtige nok! Åbn bonusetagen ved %s.
+229120	<Fangehul> I bliver teleporteret ud om %s.
+229121	%s er faldet.
+229122	Hvad vil du gøre?[ENTER]
+229123	Tag min belønning
+229124	Gå ind på bonusetagen
+229125	Forlad fangehullet
+229126	Luk
+229127	Du har allerede fået din belønning.
+229128	<Fangehul> %s åbnede bonusetagen! Ødelæg alle stenene inden for %s!
+229129	<Fangehul> Ødelagte bonussten: %d/%d.
+229130	<Fangehul> Alle bonussten er ødelagt! I bliver teleporteret ud om %s.
+229131	<Fangehul> Bonustiden er slut.
+229132	<Fangehul> Spilleren '%s' har forladt fangehullet.
+229133	Hej, %s.
+229134	Åbn fangehullet
+229135	Luk fangehullet
+229136	Nulstil ventetiden
+229137	Ingenting, tak
+229138	Kun for dig eller for hele din gruppe?[ENTER]
+229139	For hele min gruppe
+229140	For mig
+229141	Jeg har ombestemt mig
+229142	Vil du gå ind i fangehullet?[ENTER]
+229143	Ja, selvfølgelig
+229144	Nej, tak
+229145	Jeg kan ikke bruge den inde i fangehullet.
+229146	Du kan allerede gå ind i fangehullet.
+229147	Ventetiden er blevet nulstillet.
+229148	<Fangehul> Tid tilbage: %s.
+229149	<Fangehul> Tiden er udløbet. I bliver teleporteret ud af fangehullet.
+229150	<Fangehul> I bliver teleporteret ud af fangehullet.
+229151	<Fangehul> Frosteffekten stiger! (Frosteffekt: %d/%d) Din skade: -%d%%

@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	Event je momentálnì zavøený.
 LUCKYDRAW_TIME_HEADER	Zbývající èas
 LUCKYDRAW_YANG_NEEDED	Potøebný Yang:
 LUCKYDRAW_WINNER_TICKETS	%s (%s lístkù)
+FROST_TITLE	Efekt mrazu
+FROST_LEVEL	Efekt mrazu: %d/%d
+FROST_DAMAGE	Tvé poškození: -%d%%
+FROST_VISUAL	Èím je vyšší, tím menší poškození dáváš. Zniè dárek, zazvoò na zvon nebo vypij Mrazivý elixír.
+CAST_BAR_FROST_SHOT	Mrazivá støela

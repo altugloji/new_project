@@ -13448,3 +13448,154 @@
 90311	Benötigtes Item
 90312	Du hast nicht genug Yang bei dir.
 90313	Glückwunsch! Dein Pferd ist eine Stufe aufgestiegen.
+229001	Winterglocken-Grotte
+229002	GM: Winterglocken-Grotte
+229003	Heiße Schokolade holen
+229004	%d Sek
+229005	%d Min
+229006	%d Min %d Sek
+229007	%d Std
+229008	%d Std %d Min
+229009	Der Dungeon wird gerade gewartet.[ENTER]Warte, bis ein GM die Wiedereröffnung ankündigt.[ENTER]
+229010	Um Zutritt zum Dungeon zu erbitten, musst[ENTER]du dich auf der richtigen Karte befinden.[ENTER]
+229011	Richtige Karte: %s.[ENTER]
+229012	Um Zutritt zum Dungeon zu erbitten,[ENTER]musst du die Gruppe verlassen.[ENTER]
+229013	Um Zutritt zum Dungeon zu erbitten,[ENTER]musst du der Gruppenanführer sein.[ENTER]
+229014	Um Zutritt zum Dungeon zu erbitten, müssen alle[ENTER]Mitglieder online und in meiner Nähe sein.[ENTER]
+229015	Um Zutritt zum Dungeon zu erbitten, braucht[ENTER]die Gruppe mindestens %d Mitglieder.[ENTER]
+229016	Um Zutritt zum Dungeon zu erbitten,[ENTER]musst du in einer Gruppe sein.[ENTER]
+229017	Status des Dungeons:
+229018	- Die Eingänge sind geschlossen.[ENTER]
+229019	- Die Eingänge sind geöffnet.[ENTER]
+229020	Der Dungeon wurde geschlossen.[ENTER]
+229021	Der Dungeon wurde geöffnet.[ENTER]
+229022	Die Wartezeiten deiner Gruppe[ENTER]wurden zurückgesetzt.[ENTER]
+229023	Die Wartezeit wurde zurückgesetzt.[ENTER]
+229024	Mindestlevel: %d, Höchstlevel: %d
+229025	Nach einem Handel musst du 10 Sekunden warten
+229026	Jedes Mitglied braucht %dx %s
+229027	Du brauchst %dx %s
+229028	Voraussetzungen:
+229029	1. Keine Einschränkungen.[ENTER]
+229030	[ENTER]Die Gruppe erfüllt alle Voraussetzungen.[ENTER]
+229031	[ENTER]Nicht erfüllt von diesen Mitgliedern:
+229032	[ENTER]Du erfüllst alle Voraussetzungen.[ENTER]
+229033	[ENTER]Du erfüllst diese Voraussetzungen nicht:
+229034	[Dungeon-Hinweis]: Die Gruppe von %s hat `%s` betreten.
+229035	[Dungeon-Hinweis] %s hat `%s` betreten.
+229036	[Dungeon-Hinweis] %s hat `%s` allein betreten.
+229037	Diese Mitglieder haben den Dungeon vor Kurzem[ENTER]abgeschlossen und müssen noch warten:[ENTER]
+229038	Du hast den Dungeon vor Kurzem abgeschlossen.[ENTER]Du musst noch warten.[ENTER]
+229039	Verbleibende Zeit: %s.[ENTER]
+229040	Das kann ich außerhalb des Dungeons nicht benutzen.
+229041	Hier gibt es keinen Frost-Effekt, das bringt nichts.
+229042	Du hast keinen Frost-Effekt, dein Schaden ist schon voll.
+229043	Dir wird warm: Der Frost-Effekt ist weg, dein Schaden ist wieder voll!
+229044	Dir wird warm: Frost-Effekt gesenkt, dein Schaden steigt. (Frost-Effekt: %d)
+229045	Rotes Geschenk: Frost-Effekt -%d, dein Schaden steigt! (Frost-Effekt: %d)
+229046	Glückliches goldenes Geschenk: Frost-Effekt -%d, dein Schaden steigt! (Frost-Effekt: %d)
+229047	<Dungeon> %s hatte Glück mit einem goldenen Geschenk, Frost-Effekt gesenkt!
+229048	Kohle im goldenen Geschenk: Frost-Effekt +%d, dein Schaden sinkt! (Frost-Effekt: %d)
+229049	<Dungeon> %s hat Kohle in einem goldenen Geschenk gefunden, Frost-Effekt erhöht!
+229050	<Dungeon> %d Geschenk(e) nicht rechtzeitig zerstört und eingefroren! Frost-Effekt aller +%d, euer Schaden sinkt.
+229051	Du hast schon genug Heiße Schokolade.[ENTER]Trink sie erst einmal in der Grotte.[ENTER]
+229052	Die Schokolade wird noch erwärmt.
+229053	Komm in %s wieder.[ENTER]
+229054	Hier, nimm %d Becher Heiße Schokolade.
+229055	Jeder Becher schützt deine Gruppe vor einem[ENTER]Frostschuss, den der %s abfeuert.[ENTER]
+229056	Heb ihn auf, bis der %s seinen Frostschuss vorbereitet.
+229057	Im Moment gibt es nichts, wovor du dich schützen müsstest.
+229058	Die Gruppe ist bereits geschützt.
+229059	<Dungeon> %s hat die Heiße Schokolade getrunken und die Gruppe vor dem Frostschuss geschützt!
+229060	<Dungeon> Start in %s. Macht euch bereit.
+229061	<Dungeon> Der Spieler '%s' ist in den Dungeon zurückgekehrt.
+229062	Willkommen zurück.
+229063	Diese Instanz wird bald geschlossen! Sammle schnell deine Beute ein!
+229064	Verbleibende Zeit: %s.
+229065	<Dungeon> Der Spieler '%s' erfüllte nicht alle Voraussetzungen und wurde aus dem Dungeon entfernt.
+229066	Dungeon-Instanz nicht gefunden.
+229067	Du wirst aus dem Dungeon teleportiert.
+229068	Ihr habt %s Zeit, um den Dungeon abzuschließen.
+229069	<Dungeon> Die Grotte gefriert: Der Frost-Effekt steigt mit der Zeit und senkt euren Schaden. Zerstört die Geschenke, um ihn zu senken!
+229070	<Dungeon> Phase 1: Die gefrorenen Höhlen
+229071	<Dungeon> Tötet alle Monster, um weiterzukommen.
+229072	<Dungeon> Schließt innerhalb von %s ab, um die Bonus-Ebene freizuschalten!
+229073	<Dungeon> Die Glocke kann wieder geläutet werden!
+229074	<Dungeon> Diesmal zu langsam für die Bonus-Ebene. Schließt den Dungeon trotzdem ab!
+229075	<Dungeon> Geschenke sind gefallen! Wer eins zerstört, senkt seinen Frost-Effekt. Bleiben sie zu lange liegen, steigt er bei allen.
+229076	<Dungeon> Verbleibende Monster: %d
+229077	<Dungeon> %d x %s sind erschienen!
+229078	<Dungeon> Phase 2: Zerstört sie alle, um die Splitter des Glockenherzens zurückzuholen.
+229079	<Dungeon> Der %s ist von Eis überzogen! Er erleidet %d%% weniger Schaden.
+229080	<Dungeon> Der %s verstreut gestohlene Geschenke!
+229081	<Dungeon> Eisiger Atem! Frost-Effekt aller +%d, euer Schaden sinkt. Die Wachen stürmen herbei!
+229082	<Dungeon> Splitter des Glockenherzens zurückgeholt (%d/%d).
+229083	<Dungeon> Der %s erwacht an der Klippe!
+229084	<Dungeon> Phase 3: Besiegt den Wächter des Abstiegs.
+229085	<Dungeon> Der Weg nach unten öffnet sich in %d Sekunden!
+229086	<Dungeon> Die Glocke ist wieder ganz! Nur ein Stein bewacht den Weg - ratet oder läutet die Glocke.
+229087	<Dungeon> Ebene 2: Die Winterglocken-Plattform
+229088	<Dungeon> Phase 1: Findet und zerstört den richtigen Stein.
+229089	<Dungeon> Ein falscher Stein erhöht den Frost-Effekt aller um +%d und ruft die Wachen.
+229090	<Dungeon> Falscher Stein! Frost-Effekt aller +%d, euer Schaden sinkt. Die Wachen erwachen!
+229091	<Dungeon> Der richtige Stein! Der %s erwacht!
+229092	<Dungeon> Phase 2: Besiegt den %s.
+229093	Die Glocke bebt noch. Bereit in %s.
+229094	<Dungeon> %s hat die Glocke geläutet. Ihr Echo zeigt auf den richtigen Stein!
+229095	<Dungeon> %s hat die Glocke geläutet! Der Eispanzer zerspringt, doch der %s ist außer sich vor Wut!
+229096	<Dungeon> %s hat die Glocke geläutet! Der Frost-Effekt aller ist zurückgesetzt, euer Schaden ist voll... aber der Klang weckt die Schneemänner!
+229097	Die Glocke ist festgefroren. Sie wird nicht mehr läuten.
+229098	<Dungeon> Der %s schüttelt seine Äste. Überall fallen Geschenke!
+229099	<Dungeon> Der %s ruft seine Wurzeln! Er ist immun, bis sie alle tot sind!
+229100	<Dungeon> Die Wurzeln sind fort! Der %s ist wieder verwundbar!
+229101	<Dungeon> Der %s ruft seine Armee!
+229102	<Dungeon> Der %s verbirgt sich in einem Eispanzer! Läutet die Glocke, um ihn zu zerschmettern!
+229103	<Dungeon> Der %s hat die Glocke eingefroren! Sie lässt sich nicht mehr läuten und der Frost-Effekt steigt jetzt viel schneller!
+229104	<Dungeon> Die Glocke schlägt... der %s erwacht!
+229105	<Dungeon> Der %s erscheint in %s.
+229106	<Dungeon> Der %s ist erschienen!
+229107	<Dungeon> Phase 3: Besiegt den %s.
+229108	<Dungeon> Hütet euch vor seinem Frostschuss! Trinkt eine Heiße Schokolade, während er ihn vorbereitet, um die Gruppe zu schützen.
+229109	<Dungeon> Der %s sammelt einen Frostschuss! Trinkt eine Heiße Schokolade!
+229110	<Dungeon> Der Frostschuss zerschellt an der Wärme. Die Gruppe ist geschützt!
+229111	<Dungeon> Der Frostschuss trifft die Gruppe! Euer Lauf- und Angriffstempo sinkt eine Weile stark!
+229112	[Dungeon] Die Gruppe von %s hat `%s` in %s abgeschlossen.
+229113	[Dungeon] %s hat `%s` allein in %s abgeschlossen.
+229114	[Dungeon] %s hat `%s` in %s abgeschlossen.
+229115	<Dungeon> Ihr alle könnt diesen Dungeon %s lang nicht erneut betreten.
+229116	<Dungeon> Du kannst diesen Dungeon %s lang nicht erneut betreten.
+229117	<Dungeon> Der %s ist gefallen! Das Herz der Glocke ist frei!
+229118	<Dungeon> Klickt auf die %s, um eure Belohnung zu erhalten!
+229119	<Dungeon> Ihr wart schnell genug! Öffnet die Bonus-Ebene an der %s.
+229120	<Dungeon> Ihr werdet in %s hinausteleportiert.
+229121	Der %s ist gefallen.
+229122	Was möchtest du tun?[ENTER]
+229123	Belohnung nehmen
+229124	Bonus-Ebene betreten
+229125	Dungeon verlassen
+229126	Schließen
+229127	Du hast deine Belohnung bereits erhalten.
+229128	<Dungeon> %s hat die Bonus-Ebene geöffnet! Zerstört alle Steine innerhalb von %s!
+229129	<Dungeon> Zerstörte Bonussteine: %d/%d.
+229130	<Dungeon> Alle Bonussteine zerstört! Ihr werdet in %s hinausteleportiert.
+229131	<Dungeon> Die Bonuszeit ist vorbei.
+229132	<Dungeon> Der Spieler '%s' hat den Dungeon verlassen.
+229133	Hallo, %s.
+229134	Dungeon öffnen
+229135	Dungeon schließen
+229136	Wartezeit zurücksetzen
+229137	Nichts, danke
+229138	Nur für dich oder für deine ganze Gruppe?[ENTER]
+229139	Für meine ganze Gruppe
+229140	Für mich
+229141	Ich habe es mir anders überlegt
+229142	Möchtest du den Dungeon betreten?[ENTER]
+229143	Ja, klar
+229144	Nein, danke
+229145	Das kann ich im Dungeon nicht benutzen.
+229146	Du kannst den Dungeon bereits betreten.
+229147	Die Wartezeit wurde erfolgreich zurückgesetzt.
+229148	<Dungeon> Verbleibende Zeit: %s.
+229149	<Dungeon> Die Zeit ist abgelaufen. Ihr werdet aus dem Dungeon teleportiert.
+229150	<Dungeon> Ihr werdet aus dem Dungeon teleportiert.
+229151	<Dungeon> Frost-Effekt gestiegen! (Frost-Effekt: %d/%d) Dein Schaden: -%d%%

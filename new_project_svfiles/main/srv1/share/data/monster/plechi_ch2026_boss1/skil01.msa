@@ -1,0 +1,77 @@
+ScriptType               MotionData
+
+MotionFileName           "d:/ymir work/monster2/plechito_christmas2026/plechi_ch2026_boss1/skil01.gr2"
+MotionDuration           2.066667
+Accumulation           0.00	0.00	0.00
+
+Group MotionEventData
+{
+    MotionEventDataCount     5
+    Group Event00
+    {
+        MotionEventType      1
+        StartingTime         0.000000
+        
+        IndependentFlag      0
+        AttachingEnable      1
+        AttachingBoneName    "Bip01 L Hand"
+        FollowingEnable      1
+        EffectFileName       "d:/ymir work/effect/plechito/monster/christmas2026/boss1_skill00_m_hand.mse"
+        EffectPosition       0.000000 0.000000 0.000000
+    }
+    Group Event01
+    {
+        MotionEventType      1
+        StartingTime         1.105898
+        
+        IndependentFlag      0
+        AttachingEnable      0
+        AttachingBoneName    "Bip01 R Finger4Nub"
+        FollowingEnable      0
+        EffectFileName       "d:/ymir work/effect/plechito/monster/christmas2026/boss1_skill01_boom.mse"
+        EffectPosition       0.000000 -250.000000 0.000000
+    }
+    Group Event02
+    {
+        MotionEventType      2
+        StartingTime         1.120643
+        
+        DuringTime           0.100000
+        Power                100
+        AffectingRange       4500
+    }
+    Group Event03
+    {
+        MotionEventType      4
+        StartingTime         1.115728
+        DuringTime           0.200000
+        EnableHitProcess     0
+        
+        AttackType           0
+        HittingType          1
+        StiffenTime          0.000000
+        InvisibleTime        0.300000
+        ExternalForce        0.000000
+        HitLimitCount        10
+        CollisionType        4
+        
+        SphereDataCount      1
+        Group SphereData00
+        {
+            Radius           460.000000
+            Position         0.000000 -270.000000 0.000000
+        }
+    }
+    Group Event04
+    {
+        MotionEventType      1
+        StartingTime         0.001000
+        
+        IndependentFlag      0
+        AttachingEnable      1
+        AttachingBoneName    "Bip01 R Hand"
+        FollowingEnable      1
+        EffectFileName       "d:/ymir work/effect/plechito/monster/christmas2026/boss1_skill00_m_hand.mse"
+        EffectPosition       0.000000 0.000000 0.000000
+    }
+}

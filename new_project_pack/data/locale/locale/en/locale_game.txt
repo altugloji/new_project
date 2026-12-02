@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	The event is currently closed.
 LUCKYDRAW_TIME_HEADER	Time Left
 LUCKYDRAW_YANG_NEEDED	Required Yang:
 LUCKYDRAW_WINNER_TICKETS	%s (%s Tickets)
+FROST_TITLE	Frost Effect
+FROST_LEVEL	Frost Effect: %d/%d
+FROST_DAMAGE	Your damage: -%d%%
+FROST_VISUAL	The higher it gets, the less damage you deal. Break gifts, ring the bell or drink a Frost elixir.
+CAST_BAR_FROST_SHOT	Frost Shot

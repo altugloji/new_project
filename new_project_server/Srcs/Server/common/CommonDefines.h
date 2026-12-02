@@ -163,12 +163,17 @@ enum eCommonDefines {
 #define ENABLE_HORSE_RIDE_SKILL_DELAY								// Normal ata binerken de (StartRiding) skill sonrası 1500ms bekleme — özel binek ile parite, bypass listesi ortak
 #define ENABLE_DUNGEON_REJOIN_SYSTEM 								// Kuleye geri dönüş sistemi
 #define ENABLE_SCROLL_76016_LV_LIMIT								// Basit Kutsama Kagidi (30 level alti itemler icin)
+#define ENABLE_GM_STEALTH											// GM dedektor korumasi: /invisible acik GM'in HICBIR paketi (karakter ekle/sil, hareket, guncelleme, efekt) GM olmayan oyunculara gonderilmez; GM giris/isinlanmada afektleri yuklenene kadar gizli dogar (gorunur GM ~1 sn gec belirir). Diger GM'ler gormeye devam eder. (yalnizca game rebuild; client/db GEREKMEZ)
+#define ENABLE_GM_DECOY											// GM yemi: GM olmayan her oyuncuya ~60 sn arayla (+-%25), yalniz ona, sahte "gorunmez GM geldi" paketi (gmlist adi + AFF_YMIR + AFF_INVISIBILITY) gonderilir, 4-12 sn sonra silinir -> GM dedektoru surekli yanlis alarm verir; stok client hicbir sey gostermez. Calisirken: /eventflag gm_decoy_off 1 (kapat), /eventflag gm_decoy_sec N (aralik). (yalnizca game rebuild; client/db GEREKMEZ)
+#define ENABLE_QUICKSELL_DRIP_DETECT								// Clientless bot tespiti (YALNIZ LOG): F5 hizli sil/sat paketlerini tek tek (0.9-2 sn arayla) gonderen oyuncu. Gercek client secilen tum esyalari onaydan sonra AYNI ANDA yollar; bot her esyayi ayri paketle, dovusurken yollar. Art arda >= 8 tekli islem -> locale klasorunde quicksell_drip_YYYYMMDD.log RUN satiri; oyuncu basina SESSION ozeti. Ceza yok. /eventflag quicksell_drip_off 1 (kapat), quicksell_drip_min N (esik). WJ_NEW_DROP_DIALOG gerektirir. (yalnizca game rebuild)
+#define ENABLE_COMBO_MULTIHIT_DETECT								// Clientless bot tespiti (varsayilan YALNIZ savasci sinifi; /eventflag combo_multihit_all_jobs 1 = tum siniflar): ayni hedefe 20 kombo boyunca ortalama >= 1.5 normal vurus (gercek client 1.0, bot 2.0). Varsayilan KAPALI; /eventflag combo_multihit 1 = log (locale klasorunde combo_multihit_YYYYMMDD.log), /eventflag combo_multihit_ban 1 = ban yalniz binekteyken, 2 = yaya dahil. 10 dk icinde 3 ihlal -> account BLOCK + DC; GM muaf; saatlik tavan 20. (yalnizca game rebuild)
 #define ENABLE_GM_ONLY_LOGIN										// GM girisi
 #define ENABLE_KADIM_EFSUN_SYSTEM									// Kadim Efsun Sistemi
 #define EXP_DEC_IN_DUNGEON											// Zindanlarda %90 Daha Az EXP
 #define ENABLE_LEVEL_MAP_EXP_LIMIT									// 45-75 ve 75-99 harita exp engelleri
 #define ENABLE_FISHING_ANTI_MACRO									// Balik makro engeli: envanterde solucan varken yeni solucan alinamaz + NPC penceresi acikken balik tutulamaz
 #define ENABLE_FISHING_KILL_QUEST									// Balik bot onlemi: cekis sayisi esiginde mob kesme gorevi; gorev bitmeden yeni olta atilamaz
+#define ENABLE_FISHING_GUARD										// Balik botu tespiti (sessiz): (1) sahte vurus - atistan 120-320 ms sonra gercegiyle ayni REACT paketi, gercek client animasyonda oldugu icin yok sayar, paket dinleyen bot ceker; son 6 sahte vurusun 5'inde cekis -> golge. (2) ayni noktaya donus - mob gorevinden sonra onceki olta noktasina 1 cm hassasiyetle yuruyerek donus, art arda 4 kez -> golge. (3) golge ceza - quest flag fishguard.shadow; olta normal calisir ama vuruslarin %70'i bos, %30'u 27802. Ayar: /eventflag fish_fake_pct N (0=varsayilan 20, -1=kapali), fish_return_streak N, fish_shadow_days N, fish_shadow_off 1 (yalniz log). Elle: /setqf fishguard.shadow 1|0 <isim>. Log: locale klasorunde fishing_guard_YYYYMMDD.log. ENABLE_FISHING_KILL_QUEST gerektirir. (yalnizca game rebuild; client/db GEREKMEZ)
 // #define ENABLE_HORSE_ADDITIVE_STATS									// At statlarinin karakter statlarina + eklenmesi
 #define FISHING_TIME_LOG											// Balik sure
 #define ENABLE_MOUNT_PVP_DAMAGE_REDUCTION							// At üzerinde pvp'de %30 hasar azaltma
@@ -214,6 +219,7 @@ enum eCommonDefines {
 	#define SHOP_ALLOWED_MAP_INDEXES 1, 21, 41, 3, 23, 43, 61, 64, 65	// Pazar kurulabilen harita indexleri; listede olmayan haritalarda (private kopyalar dahil) pazar acilamaz
 	#define ENABLE_OFFLINE_SHOP_BAN_CLOSE						// Banli hesabin pazarini otomatik kapat: 60 dk'da bir account.status/availDt toplu kontrolu (async FuncQuery); banli sahibin pazari DeleteMyShop ile kapanir, itemlar player_gift'e gider (server-only rebuild)
 	#define ENABLE_SHOP_SEARCH_CLASS_SUBCAT						// Pazar Arama: Zirh/Silah/Taki'de sinif-grup alt-kategorileri (sub 10..15) + arti secimi (+1..+9) + vnum grid'i; "Bonuslu Ara" bu kategorilerden kaldirildi. Arti seviyesi paketteki mevcut socket0 alaniyla tasinir -> WIRE DEGISMEDI: server rebuild + root repack yeter, client exe rebuild GEREKMEZ. Tablolar: shop_manager.cpp + offlineshopsearch.py (uretec: _plan_shopsearch_subcat/gen_wearable_filters.py)
+	#define ENABLE_OFFLINE_SHOP_DESTROY_CLEAR_ITEMS				// Pazar tezgahi (mob 30000) silinirken envanterinde kalan itemlar da silinir. Mob oldugu icin CHARACTER::Destroy ClearItem cagirmiyordu; ~CShop'un listesinde olmayan item (OpenShop'ta yarida kalan yukleme, SetPrivShopItems'ta atlanan item) sahipsiz kalip sureli event'i dolunca silinmis tezgahi deref ediyordu (crash: unique_expire_event -> RemoveItem -> SyncQuickslot). Kalan her item syserr'e yazilir (server-only rebuild)
 	#if defined(ENABLE_IKASHOP_SEARCH) && !defined(ENABLE_OFFLINE_SHOP_SOLD_RED)
 		#error "ENABLE_IKASHOP_SEARCH icin ENABLE_OFFLINE_SHOP_SOLD_RED acik olmali (uzak alim kilidi sold kolonuna dayanir)"
 	#endif
@@ -292,3 +298,13 @@ enum eCommonDefines {
 	#define ORB_EVENT_REWARD_MIN_SCORE	50		// odul icin gereken en az toplam puan (altinda kalan siralamada gorunur ama odul almaz)
 	#define ORB_EVENT_LINE_MAX			380		// CHAT_TYPE_COMMAND satir siniri (bayt)
 #endif
+
+// ---- Winterbells Grotto zindani (plechito christmas2026, map 229; quest: dungeons/winterbellgrotto_zone.quest + libraries/WinterBellGrottoLib.lua) ----
+// Asagidaki 5 define zindanin kullandigi genel quest altyapisidir; biri kapatilirsa quest o fonksiyonu bulamaz (nil cagri hatasi), yani zindan acikken hepsi acik kalmali.
+// Zindan ayrica cmdchat_in_map0 (ENABLE_NEWSTUFF ile zaten var) ve npc.set_vid_attack_mul / npc.set_vid_damage_mul (kaynakta zaten var) kullanir.
+// (yalnizca game rebuild; db core / SQL GEREKMEZ. Client: paket Client/ klasoru + game.py "frost_state" ve "cast_bar" komutlari)
+#define ENABLE_DUNGEON_BIG_NOTICE									// d.big_notice(metin) / d.notice_big(metin): zindan kopyasindaki tum oyunculara buyuk duyuru (CHAT_TYPE_BIG_NOTICE; baska kopyalara / haritaya gitmez)
+#define ENABLE_DUNGEON_UNIQUE_EFFECT								// d.unique_effect(unique_key, mse_yolu): unique mob/NPC uzerinde .mse efekti oynatir (mevcut HEADER_GC_SPECIFIC_EFFECT; client degisikligi yok)
+#define ENABLE_DUNGEON_UNIQUE_MOTION								// d.unique_motion(unique_key [, special_index 0..5]): unique mob/NPC'ye SPECIAL motion oynatir (FUNC_MOB_SKILL hareket paketi; client C++ degisikligi yok, modelin motlist.txt'sinde SPECIAL satiri olmali)
+#define ENABLE_DUNGEON_AFFECT_ALL									// d.add_affect_all(apply, deger, sn [, yuzde]) / d.remove_affect_all(): zindandaki her canli oyuncuya sureli (istege bagli % bazli) afekt; AFFECT_DUNGEON_TIMED (310), DB'ye kaydedilmez, yenilenince ust uste binmez
+#define ENABLE_FROST_SYSTEM											// Frost: oyuncu basina yigin (0..max, en fazla 10) -> oyuncunun canavara verdigi hasarda % azalma (istege bagli yalniz boss/metin); pc.frost_* / d.frost_*; DB'ye kaydedilmez; HUD: CHAT_TYPE_COMMAND "frost_state <yigin> <max> <yuzde>" (client: game.py + uiaffectshower.py)

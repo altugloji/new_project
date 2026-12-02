@@ -3455,6 +3455,11 @@
 33031	Fleur d'élément	Gemme en forme de fleur servant à l'amélioration de vos talismans d'élément.
 33032	Prisme du réveil (Q)	Il fait revenir d'entre les morts un allié ou vous-même dans le Temple du zodiaque.
 33033	Coffre doré du zodiaque	Ce coffre mystérieux renferme les armes, l'équipement ou les étoles du zodiaque.
+33106	Cloche d'argent	Une cloche d'argent qui ouvre le chemin de la Grotte des Cloches d'Hiver.
+33107	Remise à zéro du délai	Réinitialise le délai d'attente de la Grotte des Cloches d'Hiver.
+33108	Cadeau de Noël	Un cadeau obtenu dans la Grotte des Cloches d'Hiver.
+33109	Chocolat chaud	Une tasse de chocolat chaud à utiliser dans la Grotte des Cloches d'Hiver.
+33110	Élixir de givre	Une potion qui retire un niveau de Givre dans la Grotte des Cloches d'Hiver.
 34067		
 34068		
 34069		

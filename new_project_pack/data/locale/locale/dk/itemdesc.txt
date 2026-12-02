@@ -3455,6 +3455,11 @@
 33031	Elementær Blomst	Blomst-formet ædelsten til at forbedre dine elementære talismaner.
 33032	Genoplivelses Prisme (Q)	Genopliver dig eller en anden spiller i Zodiac Templet.
 33033	Gylden Zodiac Kiste	En mystisk kiste som kan indeholde Zodiac våben, udstyr eller skærfer.
+33106	Sølvklokke	En sølvklokke, der åbner vejen til Vinterklokkernes Grotte.
+33107	Tidsnulstilling	Nulstiller ventetiden for Vinterklokkernes Grotte.
+33108	Julegave	En gave fra Vinterklokkernes Grotte.
+33109	Varm kakao	Et krus varm kakao, der bruges i Vinterklokkernes Grotte.
+33110	Frosteliksir	En drik, der fjerner ét Frost-niveau i Vinterklokkernes Grotte.
 34067		
 34068		
 34069		

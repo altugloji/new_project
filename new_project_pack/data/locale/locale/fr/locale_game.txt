@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	L'événement est actuellement fermé.
 LUCKYDRAW_TIME_HEADER	Temps restant
 LUCKYDRAW_YANG_NEEDED	Yang requis :
 LUCKYDRAW_WINNER_TICKETS	%s (%s tickets)
+FROST_TITLE	Effet de givre
+FROST_LEVEL	Effet de givre : %d/%d
+FROST_DAMAGE	Vos dégâts : -%d%%
+FROST_VISUAL	Plus il est élevé, moins vous infligez de dégâts. Détruisez des cadeaux, sonnez la cloche ou buvez un Élixir de givre.
+CAST_BAR_FROST_SHOT	Tir de givre

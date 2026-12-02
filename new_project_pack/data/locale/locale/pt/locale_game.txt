@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	O evento está atualmente fechado.
 LUCKYDRAW_TIME_HEADER	Tempo restante
 LUCKYDRAW_YANG_NEEDED	Yang necessário:
 LUCKYDRAW_WINNER_TICKETS	%s (%s bilhetes)
+FROST_TITLE	Efeito de Geada
+FROST_LEVEL	Efeito de Geada: %d/%d
+FROST_DAMAGE	O teu dano: -%d%%
+FROST_VISUAL	Quanto mais alto, menos dano causas. Destrói presentes, toca o sino ou bebe um Elixir da Geada.
+CAST_BAR_FROST_SHOT	Disparo de Geada

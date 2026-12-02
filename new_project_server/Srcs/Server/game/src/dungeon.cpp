@@ -1212,6 +1212,47 @@ void CDungeon::Notice(const char* msg)
 	FNotice f(msg);
 	pMap->for_each(f);
 }
+
+#ifdef ENABLE_DUNGEON_BIG_NOTICE
+namespace
+{
+	struct FBigNotice
+	{
+		FBigNotice(const char * psz) : m_psz(psz)
+		{
+		}
+
+		void operator() (LPENTITY ent) const
+		{
+			if (ent->IsType(ENTITY_CHARACTER))
+			{
+				const auto ch = (LPCHARACTER) ent;
+				if (ch->IsPC())
+					ch->ChatPacket(CHAT_TYPE_BIG_NOTICE, "%s", m_psz);
+			}
+		}
+
+		const char * m_psz;
+	};
+}
+
+// Big banner for every PC inside THIS dungeon instance (not the base map, not other instances).
+// ChatPacket sends HEADER_GC_CHAT with id = 0; the client shows it as banner + chat line.
+void CDungeon::BigNotice(const char* msg)
+{
+	sys_log(0, "XXX Dungeon BigNotice %p %s", this, msg);
+	const LPSECTREE_MAP pMap = SECTREE_MANAGER::instance().GetMap(m_lMapIndex);
+
+	if (!pMap)
+	{
+		sys_err("cannot find map by index %d", m_lMapIndex);
+		return;
+	}
+
+	FBigNotice f(msg);
+	pMap->for_each(f);
+}
+#endif
 // END_OF_DUNGEON_NOTICE
 
 struct FExitDungeonToStartPosition

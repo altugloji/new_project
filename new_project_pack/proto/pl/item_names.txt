@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Kwiat ¯ywio³u
 33032	Pryzmat O¿ywienia (Q)
 33033	Z³ota Skrzynia Zodiaku
+33106	Srebrny Dzwonek
+33107	Reset Czasu
+33108	Prezent Œwi¹teczny
+33109	Gor¹ca Czekolada
+33110	Eliksir Mrozu
 35000	Zio³a Lecznicze+
 35001	W¹troba Tygrysa+
 35002	¯ó³ta Ró¿a

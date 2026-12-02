@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Flor Elemental
 33032	Prisma Ressuscitador (Q)
 33033	Cofre do Zodíaco Dourado
+33106	Sino de Prata
+33107	Reinício de Tempo
+33108	Presente de Natal
+33109	Chocolate Quente
+33110	Elixir da Geada
 35000	Ervas Medicinais+
 35001	Fígado de Tigre+
 35002	Rosa Amarela

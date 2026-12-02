@@ -13448,3 +13448,154 @@
 90311	Szükséges tárgy
 90312	Nincs nálad elég Yang.
 90313	Gratulálunk! A lovad szintet lépett.
+229001	Téli Harangok Barlangja
+229002	GM: Téli Harangok Barlangja
+229003	Forró csokoládé kérése
+229004	%d mp
+229005	%d perc
+229006	%d perc %d mp
+229007	%d óra
+229008	%d óra %d perc
+229009	A kazamata jelenleg karbantartás alatt áll.[ENTER]Várd meg, amíg egy GM bejelenti az újranyitást.[ENTER]
+229010	A kazamatába való belépés kéréséhez[ENTER]a megfelelõ térképen kell lenned.[ENTER]
+229011	Megfelelõ térkép: %s.[ENTER]
+229012	A kazamatába való belépés kéréséhez[ENTER]ki kell lépned a csoportból.[ENTER]
+229013	A kazamatába való belépés kéréséhez[ENTER]neked kell lenned a csoport vezetõjének.[ENTER]
+229014	A kazamatába való belépés kéréséhez minden tagnak[ENTER]online és a közelemben kell lennie.[ENTER]
+229015	A kazamatába való belépés kéréséhez a csoportnak[ENTER]legalább %d tagból kell állnia.[ENTER]
+229016	A kazamatába való belépés kéréséhez[ENTER]egy csoport tagjának kell lenned.[ENTER]
+229017	A kazamata állapota:
+229018	- A bejáratok zárva vannak.[ENTER]
+229019	- A bejáratok nyitva vannak.[ENTER]
+229020	A kazamatát lezárták.[ENTER]
+229021	A kazamatát megnyitották.[ENTER]
+229022	A csoportod várakozási idejét[ENTER]visszaállították.[ENTER]
+229023	A várakozási idõt visszaállították.[ENTER]
+229024	Minimum szint: %d, maximum szint: %d
+229025	Kereskedés után 10 másodpercet várnod kell
+229026	Minden tagnak kell: %dx %s
+229027	Szükséged van erre: %dx %s
+229028	Követelmények:
+229029	1. Nincs korlátozás.[ENTER]
+229030	[ENTER]A csoport minden követelménynek megfelel.[ENTER]
+229031	[ENTER]Ezek a tagok nem felelnek meg a követelményeknek:
+229032	[ENTER]Minden követelménynek megfelelsz.[ENTER]
+229033	[ENTER]A következõ követelményeknek nem felelsz meg:
+229034	[Kazamata-hírek]: %s és csoportja belépett ide: `%s`.
+229035	[Kazamata-hírek] %s belépett ide: `%s`.
+229036	[Kazamata-hírek] %s egyedül lépett be ide: `%s`.
+229037	Ezek a tagok nemrég teljesítették a kazamatát,[ENTER]ezért még várniuk kell:[ENTER]
+229038	Nemrég teljesítetted a kazamatát.[ENTER]Még várnod kell.[ENTER]
+229039	Hátralévõ idõ: %s.[ENTER]
+229040	Ezt nem tudom a kazamatán kívül használni.
+229041	Itt nincs Fagyhatás, ennek nincs értelme.
+229042	Nincs rajtad Fagyhatás, a sebzésed már teljes.
+229043	Felmelegszel: a Fagyhatás eltûnt, a sebzésed újra teljes!
+229044	Felmelegszel: a Fagyhatás csökkent, a sebzésed nõ. (Fagyhatás: %d)
+229045	Piros ajándék: Fagyhatás -%d, a sebzésed nõ! (Fagyhatás: %d)
+229046	Szerencsés arany ajándék: Fagyhatás -%d, a sebzésed nõ! (Fagyhatás: %d)
+229047	<Kazamata> %s szerencsés volt egy arany ajándékkal, a Fagyhatás csökkent!
+229048	Szén az arany ajándékban: Fagyhatás +%d, a sebzésed csökken! (Fagyhatás: %d)
+229049	<Kazamata> %s szenet talált egy arany ajándékban, a Fagyhatás nõtt!
+229050	<Kazamata> Idõben el nem pusztított, befagyott ajándékok: %d! Mindenki Fagyhatása +%d, a sebzésetek csökken.
+229051	Már van elég forró csokoládéd.[ENTER]Elõbb idd meg a barlangban.[ENTER]
+229052	A csokoládé még melegszik.
+229053	Gyere vissza %s múlva.[ENTER]
+229054	Tessék, itt van %d bögre forró csokoládé.
+229055	Minden bögre megvédi a csoportodat egy[ENTER]Fagylövéstõl, amelyet a %s lõ ki.[ENTER]
+229056	Tartogasd arra a Fagylövésre, amelyet a %s lõ ki.
+229057	Most nincs mi ellen védekezni.
+229058	A csoport már védett.
+229059	<Kazamata> %s megitta a forró csokoládét, és megvédte a csoportot a Fagylövéstõl!
+229060	<Kazamata> Kezdés %s múlva. Készüljetek.
+229061	<Kazamata> '%s' játékos visszatért a kazamatába.
+229062	Üdv újra itt.
+229063	Ez a példány hamarosan bezár! Gyorsan szedd össze a zsákmányodat!
+229064	Hátralévõ idõ: %s.
+229065	<Kazamata> '%s' játékos nem felelt meg minden követelménynek, ezért eltávolították a kazamatából.
+229066	A kazamata példánya nem található.
+229067	Ki leszel teleportálva a kazamatából.
+229068	%s áll rendelkezésetekre a kazamata teljesítéséhez.
+229069	<Kazamata> A barlang befagy: a Fagyhatás idõvel nõ és csökkenti a sebzéseteket. Pusztítsátok el az ajándékokat, hogy csökkentsétek!
+229070	<Kazamata> 1. szakasz: A befagyott barlangok
+229071	<Kazamata> Öljetek meg minden szörnyet a továbbjutáshoz.
+229072	<Kazamata> Végezzetek %s alatt, hogy megnyíljon a bónuszemelet!
+229073	<Kazamata> A harang újra megkongatható!
+229074	<Kazamata> Ezúttal túl lassúak voltatok a bónuszemelethez. A kazamatát azért fejezzétek be!
+229075	<Kazamata> Ajándékok hullottak le! Aki elpusztít egyet, csökkenti a Fagyhatását. Ha túl sokáig maradnak, mindenkié nõ.
+229076	<Kazamata> Hátralévõ szörnyek: %d
+229077	<Kazamata> Megjelent: %d x %s!
+229078	<Kazamata> 2. szakasz: Pusztítsátok el mindet, hogy visszaszerezzétek a harang szívének szilánkjait.
+229079	<Kazamata> Jég borítja: %s! %d%%-kal kevesebb sebzést kap.
+229080	<Kazamata> A %s lopott ajándékokat szór szét!
+229081	<Kazamata> Jeges lehelet! Mindenki Fagyhatása +%d, a sebzésetek csökken. Berontanak az õrök!
+229082	<Kazamata> A harang szívének egy szilánkja visszaszerezve (%d/%d).
+229083	<Kazamata> A %s felébred a szirtnél!
+229084	<Kazamata> 3. szakasz: Gyõzzétek le a lejárat õrzõjét.
+229085	<Kazamata> A lefelé vezetõ út %d másodperc múlva megnyílik!
+229086	<Kazamata> A harang újra ép! Csak egy kõ õrzi az utat - találgassatok, vagy kongassátok meg a harangot.
+229087	<Kazamata> 2. emelet: A Téli Harangok Platformja
+229088	<Kazamata> 1. szakasz: Találjátok meg és pusztítsátok el a helyes követ.
+229089	<Kazamata> Rossz kõ után mindenki Fagyhatása +%d, és jönnek az õrök.
+229090	<Kazamata> Rossz kõ! Mindenki Fagyhatása +%d, a sebzésetek csökken. Felébrednek az õrök!
+229091	<Kazamata> A helyes kõ! A %s felébred!
+229092	<Kazamata> 2. szakasz: Gyõzzétek le az ellenfelet: %s.
+229093	A harang még remeg. Kész %s múlva.
+229094	<Kazamata> %s megkongatta a harangot. A visszhangja a helyes kõre mutat!
+229095	<Kazamata> %s megkongatta a harangot! A jégpáncél szétrobban, de a %s tombol dühében!
+229096	<Kazamata> %s megkongatta a harangot! Mindenki Fagyhatása nullázódott, a sebzésetek teljes... de a harangszó felébreszti a hóembereket!
+229097	A harang csonttá fagyott. Többé nem fog megszólalni.
+229098	<Kazamata> A %s megrázza az ágait. Mindenhová ajándékok hullanak!
+229099	<Kazamata> A %s elõhívja a gyökereit! Sebezhetetlen, amíg mind el nem pusztul!
+229100	<Kazamata> A gyökerek eltûntek! A %s újra sebezhetõ!
+229101	<Kazamata> A %s hívja a seregét!
+229102	<Kazamata> A %s jégpáncélba rejtõzik! Kongassátok meg a harangot, hogy összetörjön!
+229103	<Kazamata> A %s befagyasztotta a harangot! Többé nem kongatható, és a Fagyhatás mostantól sokkal gyorsabban nõ!
+229104	<Kazamata> Megkondul a harang... a %s felébred!
+229105	<Kazamata> A %s megjelenik %s múlva.
+229106	<Kazamata> A %s megjelent!
+229107	<Kazamata> 3. szakasz: Gyõzzétek le az ellenfelet: %s.
+229108	<Kazamata> Vigyázzatok a Fagylövésével! Igyatok forró csokoládét, amíg tölti, hogy megvédjétek a csoportot.
+229109	<Kazamata> A %s Fagylövésre készül! Igyatok forró csokoládét!
+229110	<Kazamata> A Fagylövés szétporlad a melegségen. A csoport védett!
+229111	<Kazamata> A Fagylövés eltalálja a csoportot! A mozgási és támadási sebességetek egy ideig erõsen lecsökken!
+229112	[Kazamata] %s és csoportja teljesítette ezt: `%s`. Idõ: %s.
+229113	[Kazamata] %s egyedül teljesítette ezt: `%s`. Idõ: %s.
+229114	[Kazamata] %s teljesítette ezt: `%s`. Idõ: %s.
+229115	<Kazamata> Egyikõtök sem léphet be újra ebbe a kazamatába ennyi ideig: %s.
+229116	<Kazamata> Nem léphetsz be újra ebbe a kazamatába ennyi ideig: %s.
+229117	<Kazamata> A %s elesett! A harang szíve szabad!
+229118	<Kazamata> Vegyétek át a jutalmatokat! Kattintsatok ide: %s.
+229119	<Kazamata> Elég gyorsak voltatok! A bónuszemeletet itt nyithatjátok meg: %s.
+229120	<Kazamata> %s múlva ki lesztek teleportálva.
+229121	A %s elesett.
+229122	Mit szeretnél tenni?[ENTER]
+229123	Átveszem a jutalmamat
+229124	Belépek a bónuszemeletre
+229125	Elhagyom a kazamatát
+229126	Bezárás
+229127	Már megkaptad a jutalmadat.
+229128	<Kazamata> %s megnyitotta a bónuszemeletet! Pusztítsatok el minden követ %s alatt!
+229129	<Kazamata> Elpusztított bónuszkövek: %d/%d.
+229130	<Kazamata> Minden bónuszkõ elpusztítva! %s múlva ki lesztek teleportálva.
+229131	<Kazamata> A bónuszidõ lejárt.
+229132	<Kazamata> '%s' játékos elhagyta a kazamatát.
+229133	Szia, %s.
+229134	A kazamata megnyitása
+229135	A kazamata lezárása
+229136	Várakozási idõ visszaállítása
+229137	Semmit, köszönöm
+229138	Csak neked, vagy az egész csoportodnak?[ENTER]
+229139	Az egész csoportomnak
+229140	Nekem
+229141	Meggondoltam magam
+229142	Be szeretnél lépni a kazamatába?[ENTER]
+229143	Igen, persze
+229144	Nem, köszönöm
+229145	Ezt nem tudom a kazamatán belül használni.
+229146	Már beléphetsz a kazamatába.
+229147	A várakozási idõ visszaállítása sikerült.
+229148	<Kazamata> Hátralévõ idõ: %s.
+229149	<Kazamata> Lejárt az idõ. Ki lesztek teleportálva a kazamatából.
+229150	<Kazamata> Most ki lesztek teleportálva a kazamatából.
+229151	<Kazamata> Nõ a Fagyhatás! (Fagyhatás: %d/%d) A sebzésed: -%d%%

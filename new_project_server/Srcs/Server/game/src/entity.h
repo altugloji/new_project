@@ -80,6 +80,13 @@ class CEntity
 		void			SetObserverMode(bool bFlag);
 		bool			IsObserverMode() const	{ return m_bIsObserver; }
 
+#ifdef ENABLE_GM_STEALTH
+		// GM gizliligi: IsHiddenFrom(viewer) true ise bu entity'ye ait paketler viewer'a HIC gonderilmez.
+		// IsStealth() ucuz on kontroldur (PacketView her izleyici icin sanal cagri yapmasin diye).
+		virtual bool	IsStealth() const { return false; }
+		virtual bool	IsHiddenFrom(LPENTITY viewer) const { return false; }
+#endif
+
 	protected:
 		bool			m_bIsObserver;
 		bool			m_bObserverModeChange;

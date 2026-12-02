@@ -3455,6 +3455,11 @@
 33031	Fiore elementale.	Materiale per il miglioramento dei Talismani elementali.
 33032	Prisma del risveglio (Q)	Riporta in vita te o un tuo alleato nel Tempio dello Zodiaco.
 33033	Baule Zodiaco dorato	Baule Misterioso che può contenere Armi, Equipaggiamento o Stole Zodiaco.
+33106	Campana d'Argento	Una campana d'argento che apre la via per la Grotta delle Campane d'Inverno.
+33107	Azzeramento Tempo	Azzera il tempo di attesa della Grotta delle Campane d'Inverno.
+33108	Regalo di Natale	Un regalo ottenuto nella Grotta delle Campane d'Inverno.
+33109	Cioccolata Calda	Una tazza di cioccolata calda da usare nella Grotta delle Campane d'Inverno.
+33110	Elisir del Gelo	Una pozione che rimuove un livello di Gelo nella Grotta delle Campane d'Inverno.
 34067		
 34068		
 34069		

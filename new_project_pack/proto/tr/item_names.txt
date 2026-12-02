@@ -7044,6 +7044,11 @@ VNUM	LOCALE_NAME
 33031	Element Çiçeði
 33032	Dirilme Prizmasý (Q)
 33033	Altýn Zodyak Sandýðý
+33106	Gümüþ Çan
+33107	Süre Sýfýrlama
+33108	Yýlbaþý Hediyesi
+33109	Sýcak Çikolata
+33110	Don Ýksiri
 35000	Þifalý Bitkiler+
 35001	Kaplan Karaciðeri+
 35002	Sarý Gül

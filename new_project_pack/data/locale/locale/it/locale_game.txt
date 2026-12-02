@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	L'evento è attualmente chiuso.
 LUCKYDRAW_TIME_HEADER	Tempo rimasto
 LUCKYDRAW_YANG_NEEDED	Yang richiesto:
 LUCKYDRAW_WINNER_TICKETS	%s (%s biglietti)
+FROST_TITLE	Effetto Gelo
+FROST_LEVEL	Effetto Gelo: %d/%d
+FROST_DAMAGE	Il tuo danno: -%d%%
+FROST_VISUAL	Più è alto, meno danni infliggi. Distruggi regali, suona la campana o bevi un Elisir del Gelo.
+CAST_BAR_FROST_SHOT	Colpo di Gelo

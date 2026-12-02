@@ -13448,3 +13448,154 @@
 90311	Wymagany przedmiot
 90312	Nie masz przy sobie wystarczaj¹co Yang.
 90313	Gratulacje! Twój koñ awansowa³ na wy¿szy poziom.
+229001	Grota Zimowych Dzwonów
+229002	GM: Grota Zimowych Dzwonów
+229003	WeŸ gor¹c¹ czekoladê
+229004	%d sek
+229005	%d min
+229006	%d min %d sek
+229007	%d h
+229008	%d h %d min
+229009	Loch jest obecnie w trakcie konserwacji.[ENTER]Poczekaj, a¿ GM og³osi jego ponowne otwarcie.[ENTER]
+229010	Aby poprosiæ o dostêp do lochu, musisz[ENTER]znajdowaæ siê na w³aœciwej mapie.[ENTER]
+229011	W³aœciwa mapa: %s.[ENTER]
+229012	Aby poprosiæ o dostêp do lochu,[ENTER]musisz opuœciæ grupê.[ENTER]
+229013	Aby poprosiæ o dostêp do lochu,[ENTER]musisz byæ liderem grupy.[ENTER]
+229014	Aby poprosiæ o dostêp do lochu, wszyscy[ENTER]cz³onkowie musz¹ byæ online i blisko mnie.[ENTER]
+229015	Aby poprosiæ o dostêp do lochu, grupa musi[ENTER]liczyæ co najmniej %d cz³onków.[ENTER]
+229016	Aby poprosiæ o dostêp do lochu,[ENTER]musisz nale¿eæ do grupy.[ENTER]
+229017	Stan lochu:
+229018	- Wejœcia s¹ zamkniête.[ENTER]
+229019	- Wejœcia s¹ otwarte.[ENTER]
+229020	Loch zosta³ zamkniêty.[ENTER]
+229021	Loch zosta³ otwarty.[ENTER]
+229022	Czasy oczekiwania twojej grupy[ENTER]zosta³y zresetowane.[ENTER]
+229023	Czas oczekiwania zosta³ zresetowany.[ENTER]
+229024	Minimalny poziom: %d, maksymalny poziom: %d
+229025	Po handlu musisz odczekaæ 10 sekund
+229026	Ka¿dy cz³onek potrzebuje: %dx %s
+229027	Potrzebujesz: %dx %s
+229028	Wymagania:
+229029	1. Brak ograniczeñ.[ENTER]
+229030	[ENTER]Grupa spe³nia wszystkie wymagania.[ENTER]
+229031	[ENTER]Ci cz³onkowie nie spe³niaj¹ wymagañ:
+229032	[ENTER]Spe³niasz wszystkie wymagania.[ENTER]
+229033	[ENTER]Nie spe³niasz nastêpuj¹cych wymagañ:
+229034	[Komunikat lochu]: Grupa gracza %s wkroczy³a do lochu `%s`.
+229035	[Komunikat lochu] Gracz %s wkroczy³ do lochu `%s`.
+229036	[Komunikat lochu] Gracz %s wkroczy³ samotnie do lochu `%s`.
+229037	Ci cz³onkowie niedawno ukoñczyli loch[ENTER]i musz¹ jeszcze poczekaæ:[ENTER]
+229038	Niedawno uda³o ci siê ukoñczyæ loch.[ENTER]Musisz jeszcze poczekaæ.[ENTER]
+229039	Pozosta³y czas: %s.[ENTER]
+229040	Nie mogê tego u¿yæ poza lochem.
+229041	Tutaj nie ma Efektu Mrozu, to nic nie da.
+229042	Nie masz Efektu Mrozu, twoje obra¿enia s¹ ju¿ pe³ne.
+229043	Rozgrzewasz siê: Efekt Mrozu znikn¹³, twoje obra¿enia znów s¹ pe³ne!
+229044	Rozgrzewasz siê: Efekt Mrozu zmniejszony, twoje obra¿enia rosn¹. (Efekt Mrozu: %d)
+229045	Czerwony prezent: Efekt Mrozu -%d, twoje obra¿enia rosn¹! (Efekt Mrozu: %d)
+229046	Szczêœliwy z³oty prezent: Efekt Mrozu -%d, twoje obra¿enia rosn¹! (Efekt Mrozu: %d)
+229047	<Loch> Gracz %s mia³ szczêœcie ze z³otym prezentem, Efekt Mrozu zmniejszony!
+229048	Wêgiel w z³otym prezencie: Efekt Mrozu +%d, twoje obra¿enia malej¹! (Efekt Mrozu: %d)
+229049	<Loch> Gracz %s znalaz³ wêgiel w z³otym prezencie, Efekt Mrozu zwiêkszony!
+229050	<Loch> Prezenty niezniszczone na czas i zamarzniête: %d! Efekt Mrozu wszystkich +%d, wasze obra¿enia malej¹.
+229051	Masz ju¿ doœæ gor¹cej czekolady.[ENTER]Najpierw wypij j¹ w grocie.[ENTER]
+229052	Czekolada jeszcze siê grzeje.
+229053	Wróæ za %s.[ENTER]
+229054	Proszê, oto gor¹ca czekolada. Kubki: %d.
+229055	Ka¿dy kubek chroni grupê przed jednym MroŸnym[ENTER]Strza³em, który oddaje %s.[ENTER]
+229056	Zachowaj go na MroŸny Strza³, który odda %s.
+229057	W tej chwili nie ma siê przed czym chroniæ.
+229058	Grupa jest ju¿ chroniona.
+229059	<Loch> Gracz %s wypi³ gor¹c¹ czekoladê i ochroni³ grupê przed MroŸnym Strza³em!
+229060	<Loch> Start za %s. Przygotujcie siê.
+229061	<Loch> Gracz '%s' powróci³ do lochu.
+229062	Witaj ponownie.
+229063	Ta instancja wkrótce siê zamknie! Szybko zbierz swoje ³upy!
+229064	Pozosta³y czas: %s.
+229065	<Loch> Gracz '%s' nie spe³nia³ wszystkich wymagañ i zosta³ usuniêty z lochu.
+229066	Nie znaleziono instancji lochu.
+229067	Nast¹pi teleportacja poza loch.
+229068	Macie %s na ukoñczenie lochu.
+229069	<Loch> Grota zamarza: Efekt Mrozu roœnie z czasem i zmniejsza wasze obra¿enia. Niszczcie prezenty, ¿eby go zmniejszyæ!
+229070	<Loch> Etap 1: Zamarzniête Jaskinie
+229071	<Loch> Zabijcie wszystkie potwory, aby przejœæ dalej.
+229072	<Loch> Ukoñczcie w ci¹gu %s, aby odblokowaæ poziom bonusowy!
+229073	<Loch> Dzwon znów jest gotowy do bicia!
+229074	<Loch> Tym razem za wolno na poziom bonusowy. Mimo to ukoñczcie loch!
+229075	<Loch> Spad³y prezenty! Zniszczenie jednego zmniejsza twój Efekt Mrozu. Jeœli le¿¹ za d³ugo, roœnie Efekt Mrozu wszystkich.
+229076	<Loch> Pozosta³e potwory: %d
+229077	<Loch> Pojawi³y siê: %d x %s!
+229078	<Loch> Etap 2: Zniszczcie je wszystkie, aby odzyskaæ od³amki serca dzwonu.
+229079	<Loch> %s pokrywa siê lodem! Otrzymuje o %d%% mniej obra¿eñ.
+229080	<Loch> %s rozrzuca dooko³a skradzione prezenty!
+229081	<Loch> Lodowy Oddech! Efekt Mrozu wszystkich +%d, wasze obra¿enia malej¹. Stra¿nicy ruszaj¹ do ataku!
+229082	<Loch> Odzyskano od³amek serca dzwonu (%d/%d).
+229083	<Loch> %s budzi siê przy urwisku!
+229084	<Loch> Etap 3: Pokonajcie stra¿nika zejœcia.
+229085	<Loch> Droga w dó³ otworzy siê za %d sek.!
+229086	<Loch> Dzwon znów jest ca³y! Drogi strze¿e tylko jeden kamieñ - zgadujcie albo uderzcie w dzwon.
+229087	<Loch> Poziom 2: Platforma Zimowych Dzwonów
+229088	<Loch> Etap 1: ZnajdŸcie i zniszczcie w³aœciwy kamieñ.
+229089	<Loch> Niew³aœciwy kamieñ zwiêksza Efekt Mrozu wszystkich o +%d i wzywa stra¿ników.
+229090	<Loch> Niew³aœciwy kamieñ! Efekt Mrozu wszystkich +%d, wasze obra¿enia malej¹. Stra¿nicy siê budz¹!
+229091	<Loch> W³aœciwy kamieñ! Budzi siê %s!
+229092	<Loch> Etap 2: Pokonajcie przeciwnika: %s.
+229093	Dzwon wci¹¿ dr¿y. Gotowy za %s.
+229094	<Loch> Gracz %s uderzy³ w dzwon. Jego echo wskazuje w³aœciwy kamieñ!
+229095	<Loch> Gracz %s uderzy³ w dzwon! Lodowa skorupa pêka, ale %s wpada w sza³!
+229096	<Loch> Gracz %s uderzy³ w dzwon! Efekt Mrozu wszystkich wyzerowany, wasze obra¿enia s¹ pe³ne... ale dŸwiêk budzi ba³wany!
+229097	Dzwon zamarz³ na koœæ. Ju¿ nie zadzwoni.
+229098	<Loch> %s potrz¹sa ga³êziami. Wszêdzie spadaj¹ prezenty!
+229099	<Loch> %s przyzywa swoje korzenie! Nie otrzymuje obra¿eñ, dopóki wszystkie nie zgin¹!
+229100	<Loch> Korzenie zniknê³y! %s znów otrzymuje obra¿enia!
+229101	<Loch> %s wzywa swoj¹ armiê!
+229102	<Loch> %s chowa siê w lodowej skorupie! Uderzcie w dzwon, aby j¹ rozbiæ!
+229103	<Loch> %s zamra¿a dzwon! Nie da siê ju¿ w niego uderzyæ, a Efekt Mrozu bêdzie rós³ znacznie szybciej!
+229104	<Loch> Dzwon bije... budzi siê %s!
+229105	<Loch> %s pojawi siê za %s.
+229106	<Loch> Pojawia siê %s!
+229107	<Loch> Etap 3: Pokonajcie przeciwnika: %s.
+229108	<Loch> Uwa¿ajcie na jego MroŸny Strza³! Wypijcie gor¹c¹ czekoladê, gdy bêdzie go przygotowywa³, aby ochroniæ grupê.
+229109	<Loch> %s szykuje MroŸny Strza³! Wypijcie gor¹c¹ czekoladê!
+229110	<Loch> MroŸny Strza³ rozbija siê o ciep³o. Grupa jest chroniona!
+229111	<Loch> MroŸny Strza³ trafia grupê! Wasza prêdkoœæ ruchu i ataku mocno spada na jakiœ czas!
+229112	[Loch] Grupa gracza %s ukoñczy³a `%s` w czasie %s.
+229113	[Loch] Gracz %s ukoñczy³ samotnie `%s` w czasie %s.
+229114	[Loch] Gracz %s ukoñczy³ `%s` w czasie %s.
+229115	<Loch> Nikt z was nie bêdzie móg³ ponownie wejœæ do tego lochu przez %s.
+229116	<Loch> Ponowne wejœcie do tego lochu bêdzie dla ciebie mo¿liwe dopiero za %s.
+229117	<Loch> %s pokonany! Serce dzwonu jest wolne!
+229118	<Loch> Odbierzcie nagrodê! Kliknijcie: %s.
+229119	<Loch> Byliœcie wystarczaj¹co szybcy! Poziom bonusowy otworzycie tutaj: %s.
+229120	<Loch> Za %s zostaniecie przeniesieni na zewn¹trz.
+229121	%s pokonany.
+229122	Co chcesz zrobiæ?[ENTER]
+229123	Odbieram nagrodê
+229124	Wchodzê na poziom bonusowy
+229125	Opuszczam loch
+229126	Zamknij
+229127	Twoja nagroda zosta³a ju¿ odebrana.
+229128	<Loch> Gracz %s otworzy³ poziom bonusowy! Zniszczcie wszystkie kamienie w ci¹gu %s!
+229129	<Loch> Zniszczone kamienie bonusowe: %d/%d.
+229130	<Loch> Wszystkie kamienie bonusowe zniszczone! Za %s zostaniecie przeniesieni na zewn¹trz.
+229131	<Loch> Czas bonusowy dobieg³ koñca.
+229132	<Loch> Gracz '%s' opuœci³ loch.
+229133	Witaj, %s.
+229134	Otwórz loch
+229135	Zamknij loch
+229136	Zresetuj czas oczekiwania
+229137	Nic, dziêkujê
+229138	Tylko dla ciebie czy dla ca³ej twojej grupy?[ENTER]
+229139	Dla ca³ej mojej grupy
+229140	Dla mnie
+229141	Jednak nie
+229142	Chcesz wejœæ do lochu?[ENTER]
+229143	Tak, jasne
+229144	Nie, dziêkujê
+229145	Nie mogê tego u¿yæ w lochu.
+229146	Mo¿esz ju¿ wejœæ do lochu.
+229147	Czas oczekiwania zosta³ pomyœlnie zresetowany.
+229148	<Loch> Pozosta³y czas: %s.
+229149	<Loch> Czas min¹³. Zostaniecie przeniesieni poza loch.
+229150	<Loch> Zostajecie przeniesieni poza loch.
+229151	<Loch> Efekt Mrozu roœnie! (Efekt Mrozu: %d/%d) Twoje obra¿enia: -%d%%

@@ -23,6 +23,7 @@
 
 #include "affect.h"
 #include "unique_item.h"
+#include "fishing_guard.h"
 #endif
 
 #define ENABLE_FISHINGROD_RENEWAL
@@ -39,6 +40,14 @@ namespace fishing
 		WATER_STONE_VNUM_END = 28043,
 		FISH_NAME_MAX_LEN = 64,
 		MAX_PROB = 4,
+	};
+
+	// fishing_guard (balik botu tespiti) sabitleri
+	enum
+	{
+		SHADOW_FISH_VNUM = 27802,		// golge cezada cikan tek balik (en degersiz)
+		SHADOW_FISH_PCT = 30,			// golge cezada vurusun balik olma yuzdesi (kalani bos)
+		FAKE_BITE_WINDOW_MS = 6000,		// sahte vurustan sonra bu sure icinde cekis = tuzaga dustu
 	};
 
 	enum
@@ -286,6 +295,27 @@ int DetermineFish(LPCHARACTER ch)
 	if (prob_idx < 0)
 		return 0;
 
+#ifdef ENABLE_FISHING_GUARD
+	// Golge ceza (fishing_guard.cpp): isaretli karakter HICBIR engel / mesaj gormez, olta
+	// normal calisir; ama vuruslarin cogu bos, kalani en degersiz baliktir. Bot calismaya
+	// devam eder, kazanci sifirlanir.
+	if (FishGuard_IsShadowed(ch))
+	{
+		FishGuard_OnShadowBite(ch);
+
+		if (number(1, 100) <= SHADOW_FISH_PCT)
+		{
+			for (int i = 1; i < MAX_FISH; ++i)
+			{
+				if (fish_info[i].vnum == static_cast<DWORD>(SHADOW_FISH_VNUM))
+					return i;
+			}
+		}
+
+		return 0;
+	}
+#endif
+
 	// ADD_PREMIUM
 	if (ch->GetPremiumRemainSeconds(PREMIUM_FISH_MIND) > 0 ||
 			ch->IsEquipUniqueGroup(UNIQUE_GROUP_FISH_MIND))
@@ -405,6 +435,29 @@ EVENTFUNC(fishing_event)
 	switch (info->step)
 	{
 		case 0:
+#ifdef ENABLE_FISHING_GUARD
+			// Sahte vurus (bkz. CreateFishingEvent): atistan hemen sonra, client henuz olta
+			// atma animasyonundayken gercegiyle birebir ayni REACT paketi gider. Gercek client
+			// o an IsFishing()==false oldugu icin paketi yok sayar (oyuncu hicbir sey gormez);
+			// paketi dinleyip ceken bot ise ceker. Gercek vurus beklemesi bundan sonra baslar.
+			if (info->fake_wait > 0)
+			{
+				const long lRealWait = info->fake_wait;
+				info->fake_wait = 0;
+				info->fake_time = get_dword_time();
+				if (info->fake_time == 0)
+					info->fake_time = 1;
+				FishingReact(ch);
+				return lRealWait;
+			}
+
+			// Sahte vurus cekilmeden gercek vurusa ulasildi: "cekmedi" olarak say.
+			if (info->fake_time != 0)
+			{
+				info->fake_time = 0;
+				FishGuard_OnFakeResolved(ch, false, 0);
+			}
+#endif
 			++info->step;
 
 			//info->ch->Motion(MOTION_FISHING_SIGN);
@@ -457,6 +510,18 @@ LPEVENT CreateFishingEvent(LPCHARACTER ch)
 	p.info		= ch->GetVID();
 	p.dir		= (BYTE)(ch->GetRotation()/5);
 	ch->PacketAround(&p, sizeof(TPacketGCFishing));
+
+#ifdef ENABLE_FISHING_GUARD
+	// Sahte vurus: atislarin bir kisminda (event flag fish_fake_pct, varsayilan %20) ilk event
+	// 120-320 ms sonra tetiklenir ve sahte REACT yollar; gercek bekleme (time sn) ondan sonra
+	// baslar. Client olta atma animasyonu en kisa 1.33 sn surdugu icin paket animasyon
+	// bitmeden ulasir ve gercek client tarafindan yok sayilir.
+	if (FishGuard_RollFakeBite())
+	{
+		info->fake_wait = PASSES_PER_SEC(time);
+		return event_create(fishing_event, info, number(3, 8));
+	}
+#endif
 
 	return event_create(fishing_event, info, PASSES_PER_SEC(time));
 }
@@ -629,11 +694,34 @@ void Take(fishing_event_info* info, LPCHARACTER ch)
 	}
 	else
 	{
-		TPacketGCFishing p;
-		p.header = HEADER_GC_FISHING;
-		p.subheader = FISHING_SUBHEADER_GC_STOP;
-		p.info = ch->GetVID();
-		ch->PacketAround(&p, sizeof(p));
+#ifdef ENABLE_FISHING_GUARD
+		// Sahte vurus tuzagi: sahte REACT'ten sonraki FAKE_BITE_WINDOW_MS icinde cekis geldi.
+		// Bota siradan bir "balik kacti" gibi gorunsun diye normal FAIL akisi taklit edilir
+		// (FAIL paketi + yem harcanir); STOP donulmez.
+		bool bFakePulled = false;
+
+		if (info->fake_time != 0)
+		{
+			const DWORD dwSince = get_dword_time() - info->fake_time;
+			bFakePulled = (dwSince <= static_cast<DWORD>(FAKE_BITE_WINDOW_MS));
+			info->fake_time = 0;
+			FishGuard_OnFakeResolved(ch, bFakePulled, dwSince);
+		}
+
+		if (bFakePulled)
+		{
+			FishingFail(ch);
+			FishingPractice(ch);
+		}
+		else
+#endif
+		{
+			TPacketGCFishing p;
+			p.header = HEADER_GC_FISHING;
+			p.subheader = FISHING_SUBHEADER_GC_STOP;
+			p.info = ch->GetVID();
+			ch->PacketAround(&p, sizeof(p));
+		}
 	}
 
 	if (info->step)
@@ -656,14 +744,14 @@ void Take(fishing_event_info* info, LPCHARACTER ch)
 		int target = ch->GetQuestFlag("fishkill.target");
 		if (target <= 0)
 		{
-			// Ilk esik 10-50 cekis; sonraki esikler asagida 70-150 olarak yazilir.
-			target = number(10, 50);
+			// Ilk esik 5-15 cekis; sonraki esikler asagida 10-50 olarak yazilir.
+			target = number(5, 15);
 			ch->SetQuestFlag("fishkill.target", target);
 		}
 
 		// GM hizli test: gorev GM'lerde her 2 cekiste bir gelir. Flag'e YAZILMAZ,
 		// normal oyuncularin kayitli esigi etkilenmez (GM yetkisi alinirsa
-		// kayitli 10-50 / 70-150 esigi kaldigi yerden devam eder).
+		// kayitli 5-15 / 10-50 esigi kaldigi yerden devam eder).
 		if (ch->IsGM())
 			target = 2;
 
@@ -682,7 +770,12 @@ void Take(fishing_event_info* info, LPCHARACTER ch)
 			ch->SetQuestFlag("fishkill.mob", c_aiFishKillMobVnums[iPick]);
 			ch->SetQuestFlag("fishkill.remain", number(10, 30));
 			ch->SetQuestFlag("fishkill.count", 0);
-			ch->SetQuestFlag("fishkill.target", number(70, 150));
+			ch->SetQuestFlag("fishkill.target", number(10, 50));
+
+#ifdef ENABLE_FISHING_GUARD
+			// Ayni noktaya donus tespiti icin olta noktasini kaydet (fishing_guard.cpp).
+			FishGuard_OnKillQuestAssigned(ch);
+#endif
 
 			// Bilgi penceresi (askida diyalog varsa acilmaz; olta denemesinde
 			// char.cpp gorevi zaten chat mesajiyla soyler).

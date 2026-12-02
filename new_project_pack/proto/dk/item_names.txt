@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Elementær Blomst
 33032	Genoplivelses Prisme (Q)
 33033	Gylden Zodiac Kiste
+33106	Sølvklokke
+33107	Tidsnulstilling
+33108	Julegave
+33109	Varm kakao
+33110	Frosteliksir
 35000	Medicinske planter+
 35001	Lever fra en tiger+
 35002	Gul Rose

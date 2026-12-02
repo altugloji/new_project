@@ -1127,14 +1127,14 @@ special.warp_to_pos = {
 special.devil_tower =
 {
     --{ 123, 608 },
-    { 2048+126, 6656+384 },
-    { 2048+134, 6656+147 },
-    { 2048+369, 6656+629 },
-    { 2048+369, 6656+401 },
-    { 2048+374, 6656+167 },
-    { 2048+579, 6656+616 },
-    { 2048+578, 6656+392 },
-    { 2048+575, 6656+148 },
+    { 1280+126, 7936+384 },
+    { 1280+134, 7936+147 },
+    { 1280+369, 7936+629 },
+    { 1280+369, 7936+401 },
+    { 1280+374, 7936+167 },
+    { 1280+579, 7936+616 },
+    { 1280+578, 7936+392 },
+    { 1280+575, 7936+148 },
 }
 
 special.lvq_map = {
@@ -1825,9 +1825,56 @@ function say_color(color,text)
 	end
 end
 
+
+function LIB_duration(ipe) 
+	-- if have == nil then
+	-- seconds = ipe - get_global_time()
+	-- chat("nil")
+	-- else
+	-- seconds = (get_global_time() + ipe) - get_global_time()
+	-- chat("no nil")
+	-- end
+	
+	if ipe >= get_global_time() then
+	seconds = ipe - get_global_time()
+	--chat("nil")
+	else
+	seconds = (get_global_time() + ipe) - get_global_time()
+	--chat("no nil")
+	end
+	
+	
+	local days = 0
+	local hours = math.floor(seconds / 3600)
+	local mins = math.floor((seconds - (hours*3600)) / 60)
+	local secs = math.floor(seconds - hours*3600 - mins*60 )
+	local t = ""
+	if tonumber(hours) >= 24 then
+		days = math.floor(hours / 24)
+		hours = math.floor(hours - (days*24))
+	end
+	if tonumber(days) >= 1 then
+		t = t..days.." Gun "
+	end
+	if tonumber(hours) >= 1 then
+		t = t..hours.." Saat "
+	end
+	if tonumber(mins) >= 1 then
+		t = t..mins.." Dakika "
+	end
+	if tonumber(secs) >= 1 then
+		t = t..secs.." Saniye "
+	end
+	if t == "" then
+		return "Zaman yok!"
+	end
+	return t
+end
+
 -- load libraries
 dofile(string.format("%s/quest/libraries/GFquestlib.lua", get_locale_base_path()))
 dofile(string.format("%s/quest/libraries/questing.lua", get_locale_base_path()))
 dofile(string.format("%s/quest/libraries/functions.lua", get_locale_base_path()))
 dofile(string.format("%s/quest/libraries/globals.lua", get_locale_base_path()))
 dofile(string.format("%s/quest/libraries/questlib_extra.lua", get_locale_base_path()))
+dofile(string.format("%s/quest/libraries/WinterBellGrottoLib.lua", get_locale_base_path()))

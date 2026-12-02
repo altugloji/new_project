@@ -1,0 +1,31 @@
+ScriptType               MotionData
+
+MotionFileName           "D:\ymir work\monster\plechito_christmas2026\plechi_ch2026_stone4\destroy.GR2"
+MotionDuration           3.333333
+Accumulation             0.00	0.00	0.00
+
+Group MotionEventData
+{
+    MotionEventDataCount     2
+    Group Event00
+    {
+        MotionEventType      1
+        StartingTime         0.17000
+        
+        IndependentFlag      0
+        AttachingEnable      0
+        AttachingBoneName    "Root"
+        FollowingEnable      0
+        EffectFileName       "d:/ymir work/effect/plechito/monster/christmas2026/stone_destroy.mse"
+        EffectPosition       0.000000 0.000000 100.000000
+    }
+    Group Event01
+    {
+        MotionEventType      2
+        StartingTime         0.170342
+        
+        DuringTime           0.500000
+        Power                10
+        AffectingRange       2500
+    }
+}

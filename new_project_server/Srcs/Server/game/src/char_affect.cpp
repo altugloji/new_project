@@ -28,7 +28,12 @@
 #include "DragonSoul.h"
 #include "../../common/CommonDefines.h"
 
+#ifdef ENABLE_DUNGEON_AFFECT_ALL
+// AFFECT_DUNGEON_TIMED (d.add_affect_all) must never reach player.affect: a core crash would leave the player slowed forever
+#define IS_NO_SAVE_AFFECT(type) ((type) == AFFECT_WAR_FLAG || (type) == AFFECT_REVIVE_INVISIBLE || ((type) >= AFFECT_PREMIUM_START && (type) <= AFFECT_PREMIUM_END) || (type) == AFFECT_MOUNT_BONUS || (type) == AFFECT_DUNGEON_TIMED) // @fixme156 added MOUNT_BONUS (if the game core crashes, the bonus would double if present in player.affect)
+#else
 #define IS_NO_SAVE_AFFECT(type) ((type) == AFFECT_WAR_FLAG || (type) == AFFECT_REVIVE_INVISIBLE || ((type) >= AFFECT_PREMIUM_START && (type) <= AFFECT_PREMIUM_END) || (type) == AFFECT_MOUNT_BONUS) // @fixme156 added MOUNT_BONUS (if the game core crashes, the bonus would double if present in player.affect)
+#endif
 #define IS_NO_CLEAR_ON_DEATH_AFFECT(type) ((type) == AFFECT_BLOCK_CHAT || ((type) >= 500 && (type) < 600))
 
 void SendAffectRemovePacket(LPDESC d, DWORD pid, DWORD type, BYTE point)
@@ -205,6 +210,10 @@ void CHARACTER::ClearAffect(bool bSave)
 			wAttSpd != GetPoint(POINT_ATT_SPEED))
 		UpdatePacket();
 
+#ifdef ENABLE_GM_STEALTH
+	RefreshGMStealth();
+#endif
+
 	CheckMaximumPoints();
 
 	if (m_list_pkAffect.empty())
@@ -320,6 +329,10 @@ int CHARACTER::ProcessAffect()
 		{
 			UpdatePacket();
 		}
+
+#ifdef ENABLE_GM_STEALTH
+		RefreshGMStealth();
+#endif
 
 		CheckMaximumPoints();
 	}
@@ -532,6 +545,11 @@ void CHARACTER::LoadAffect(DWORD dwCount, TPacketAffectElement * pElements)
 
 	m_bIsLoadedAffect = true;
 
+#ifdef ENABLE_GM_STEALTH
+	// GM gizli dogmustu: /invisible afekti yuklenmediyse simdi cevreye gorunur olur
+	RefreshGMStealth();
+#endif
+
 	ComputePoints(); // @fixme156
 	DragonSoul_Initialize();
 
@@ -621,6 +639,11 @@ bool CHARACTER::AddAffect(DWORD dwType, BYTE bApplyOn, long lApplyValue, DWORD d
 	if (pkAff->dwFlag || wMovSpd != GetPoint(POINT_MOV_SPEED) || wAttSpd != GetPoint(POINT_ATT_SPEED))
 		UpdatePacket();
 
+#ifdef ENABLE_GM_STEALTH
+	if (dwFlag == AFF_INVISIBILITY)
+		RefreshGMStealth();
+#endif
+
 	StartAffectEvent();
 
 	if (IsPC())
@@ -703,6 +726,11 @@ bool CHARACTER::RemoveAffect(CAffect * pkAff)
 		ComputePoints();
 	else  // @fixme110
 		UpdatePacket();
+
+#ifdef ENABLE_GM_STEALTH
+	if (pkAff->dwFlag == AFF_INVISIBILITY)
+		RefreshGMStealth();
+#endif
 
 	CheckMaximumPoints();
 

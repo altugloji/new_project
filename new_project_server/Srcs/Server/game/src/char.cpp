@@ -27,6 +27,7 @@
 #include "packet.h"
 #include "cmd.h"
 #include "fishing.h"
+#include "fishing_guard.h"
 #include "exchange.h"
 #include "battle.h"
 #include "affect.h"
@@ -403,6 +404,14 @@ void CHARACTER::Initialize()
 	m_dwRefineNPCVID = 0;
 	// END_OF_REFINE_NPC
 
+#ifdef ENABLE_FROST_SYSTEM
+	m_bFrostInited = false;
+	m_iFrostStacks = 0;
+	m_iFrostMaxStacks = 5;
+	m_bFrostBossOnly = false;
+	memset(m_aiFrostDamagePct, 0, sizeof(m_aiFrostDamagePct));
+#endif
+
 	m_dwPolymorphRace = 0;
 
 	m_bStaminaConsume = false;
@@ -498,6 +507,9 @@ void CHARACTER::Initialize()
 	m_dwMountTime = 0;
 
 	m_bIsLoadedAffect = false;
+#ifdef ENABLE_GM_STEALTH
+	m_bGMStealth = false;
+#endif
 	cannot_dead = false;
 
 #ifdef __PET_SYSTEM__
@@ -539,8 +551,150 @@ void CHARACTER::Create(const char * c_pszName, DWORD vid, bool isPC)
 		m_stName = c_pszName;
 }
 
+#ifdef ENABLE_FROST_SYSTEM
+// ---------------------------------------------------------------------------
+// Frost system
+// Per-player stacks 0..max. Each stack count maps to a % reduction of the
+// damage the player deals to monsters (optionally only bosses/stones).
+// Not saved to DB - the dungeon quest stores/restores stacks itself (d.setf).
+// HUD: chat command "frost_state <stacks> <max_stacks> <damage_pct>", "frost_state 0" hides it.
+// ---------------------------------------------------------------------------
+void CHARACTER::FrostHudUpdate()
+{
+	if (!IsPC() || !GetDesc())
+		return;
+
+	if (!m_bFrostInited || m_iFrostStacks <= 0)
+	{
+		ChatPacket(CHAT_TYPE_COMMAND, "frost_state 0");
+		return;
+	}
+
+	ChatPacket(CHAT_TYPE_COMMAND, "frost_state %d %d %d", m_iFrostStacks, m_iFrostMaxStacks, GetFrostDamagePct());
+}
+
+void CHARACTER::FrostInit(int maxStacks, const int* damagePcts, int pctCount, bool bossOnly)
+{
+	if (!IsPC())
+		return;
+
+	if (maxStacks < 1)
+		maxStacks = 5;
+	if (maxStacks > FROST_STACKS_LIMIT)
+		maxStacks = FROST_STACKS_LIMIT;
+
+	m_bFrostInited = true;
+	m_iFrostStacks = 0;
+	m_iFrostMaxStacks = maxStacks;
+	m_bFrostBossOnly = bossOnly;
+
+	memset(m_aiFrostDamagePct, 0, sizeof(m_aiFrostDamagePct));
+	for (int i = 1; i <= maxStacks; ++i)
+	{
+		int pct = 0;
+		if (damagePcts && pctCount > 0)
+			pct = damagePcts[std::min(i, pctCount) - 1]; // missing entries reuse the last given value
+
+		m_aiFrostDamagePct[i] = std::max(0, std::min(pct, 100));
+	}
+
+	FrostHudUpdate();
+}
+
+void CHARACTER::FrostReset()
+{
+	if (!IsPC())
+		return;
+
+	const bool wasActive = m_bFrostInited;
+	m_bFrostInited = false;
+	m_iFrostStacks = 0;
+
+	if (wasActive && GetDesc())
+		ChatPacket(CHAT_TYPE_COMMAND, "frost_state 0");
+}
+
+int CHARACTER::GetFrostDamagePct() const
+{
+	if (!m_bFrostInited || m_iFrostStacks <= 0)
+		return 0;
+
+	return m_aiFrostDamagePct[std::min(m_iFrostStacks, m_iFrostMaxStacks)];
+}
+
+int CHARACTER::ApplyFrostDamageReduction(LPCHARACTER pVictim, int dam) const
+{
+	if (!pVictim || pVictim->IsPC() || dam <= 0)
+		return dam;
+
+	const int pct = GetFrostDamagePct();
+	if (pct <= 0)
+		return dam;
+
+	if (m_bFrostBossOnly && !(pVictim->IsStone() || pVictim->GetMobRank() >= MOB_RANK_BOSS))
+		return dam;
+
+	if (pct >= 100)
+		return 0;
+
+	const int reduced = static_cast<int>(static_cast<int64_t>(dam) * (100 - pct) / 100);
+	return (reduced < 1) ? 1 : reduced;
+}
+
+void CHARACTER::FrostPulse()
+{
+	if (!IsPC() || !m_bFrostInited || !GetDesc() || IsDead() || IsObserverMode())
+		return;
+
+	if (m_iFrostStacks >= m_iFrostMaxStacks)
+		return;
+
+	++m_iFrostStacks;
+	FrostHudUpdate();
+	// Client-side locale tag: id 229151 of locale/<lang>/locale_quest.txt
+	// (EN "<Dungeon> The frost bites deeper. (%d/%d) Your damage: -%d%%"), like the LC() texts of the dungeon quest.
+	ChatPacket(CHAT_TYPE_BIG_NOTICE, "[LC;229151;%d;%d;%d]", m_iFrostStacks, m_iFrostMaxStacks, GetFrostDamagePct());
+}
+
+int CHARACTER::FrostAddStacks(int addStacks)
+{
+	if (!IsPC() || !m_bFrostInited)
+		return 0;
+
+	if (addStacks > 0)
+		FrostSetStacks(m_iFrostStacks + addStacks);
+
+	return m_iFrostStacks;
+}
+
+int CHARACTER::FrostRemoveStacks(int removeStacks)
+{
+	if (!IsPC() || !m_bFrostInited)
+		return 0;
+
+	if (removeStacks > 0)
+		FrostSetStacks(m_iFrostStacks - removeStacks);
+
+	return m_iFrostStacks;
+}
+
+void CHARACTER::FrostSetStacks(int stacks)
+{
+	if (!IsPC() || !m_bFrostInited)
+		return;
+
+	m_iFrostStacks = std::max(0, std::min(stacks, m_iFrostMaxStacks));
+	FrostHudUpdate();
+}
+#endif
+
 void CHARACTER::Destroy()
 {
+#ifdef ENABLE_FROST_SYSTEM
+	if (IsPC())
+		FrostReset();
+#endif
+
 	CloseMyShop();
 
 #ifdef ENABLE_BOSS_DAMAGE_RANKING
@@ -626,6 +780,22 @@ void CHARACTER::Destroy()
 		DragonSoul_CleanUp();
 		ClearItem();
 	}
+#ifdef ENABLE_OFFLINE_SHOP_DESTROY_CLEAR_ITEMS
+	// Pazar tezgahi bir mob: yukaridaki ClearItem calismaz. ~CShop (CloseMyShop) yalnizca kendi listesindeki
+	// item'lari siler; listeye girmeyen item tezgahta sahipsiz kalir ve sureli event'i (UNIQUE_EXPIRE / REAL_TIME)
+	// dolunca silinmis tezgahi deref eder -> crash. Kalanlari burada sil ve hangi item oldugunu logla.
+	else if (m_PlayerSlots)
+	{
+		for (WORD i = 0; i < INVENTORY_AND_EQUIP_SLOT_MAX; ++i)
+		{
+			const LPITEM leftItem = GetInventoryItem(i);
+			if (leftItem)
+				sys_err("OFFLINE_SHOP: tezgah %s (owner pid %u) silinirken envanterde item kaldi: vnum %u id %u cell %u - temizleniyor",
+					GetName(), GetPrivShopOwner(), leftItem->GetVnum(), leftItem->GetID(), i);
+		}
+		ClearItem();
+	}
+#endif
 
 	// <Factor> m_pkParty becomes Null after CParty destructor call!
 	const LPPARTY party = m_pkParty;
@@ -2200,6 +2370,11 @@ void CHARACTER::EncodeInsertPacket(LPENTITY entity)
 	if (!(d = entity->GetDesc()))
 		return;
 
+#ifdef ENABLE_GM_STEALTH
+	if (IsHiddenFrom(entity))
+		return;
+#endif
+
 	const auto ch = (LPCHARACTER) entity;
 #ifdef ENABLE_FFA_EVENT
 	// FFA maskesi aktifken lonca id->isim paketi de gonderilmez (korelasyon sizintisi)
@@ -2359,6 +2534,12 @@ void CHARACTER::EncodeRemovePacket(LPENTITY entity)
 	if (!(d = entity->GetDesc()))
 		return;
 
+#ifdef ENABLE_GM_STEALTH
+	// izleyici bu karakteri hic almadi: sil paketi de gitmez (bilinmeyen VID silme = iz)
+	if (IsHiddenFrom(entity))
+		return;
+#endif
+
 	TPacketGCCharacterDelete pack;
 
 	pack.header	= HEADER_GC_CHARACTER_DEL;
@@ -2369,6 +2550,75 @@ void CHARACTER::EncodeRemovePacket(LPENTITY entity)
 	if (entity->IsType(ENTITY_CHARACTER))
 		sys_log(3, "EntityRemove %s(%d) FROM %s", GetName(), (DWORD) m_vid, ((LPCHARACTER) entity)->GetName());
 }
+
+#ifdef ENABLE_GM_STEALTH
+// Gizli GM'i kimler gorebilir: kendisi ve diger GM'ler. (IsGM() test_server'da herkese
+// true dondugu icin bilerek kullanilmadi.)
+bool CHARACTER::IsHiddenFrom(LPENTITY viewer) const
+{
+	if (!m_bGMStealth || viewer == this)
+		return false;
+
+	if (viewer && viewer->IsType(ENTITY_CHARACTER) && ((LPCHARACTER) viewer)->GetGMLevel() > GM_PLAYER)
+		return false;
+
+	return true;
+}
+
+// Gizlilik durumu: GM + (afektler henuz yuklenmedi VEYA /invisible acik).
+// Gecislerde gorus alanindaki GM olmayan oyunculara sil / ekle paketi gonderilir.
+// Cagrildigi yerler: afekt ekleme/silme/temizleme/suresi dolma ve LoadAffect sonu.
+void CHARACTER::RefreshGMStealth()
+{
+	if (!IsPC() || GetGMLevel() <= GM_PLAYER)
+		return;
+
+	const bool bWant = !m_bIsLoadedAffect || IsAffectFlag(AFF_INVISIBILITY);
+
+	if (bWant == m_bGMStealth)
+		return;
+
+	if (bWant)
+	{
+		// bayrak acilmadan ONCE: acildiktan sonra EncodeRemovePacket de susar
+		if (!m_bIsObserver)
+		{
+			for (const auto & it : m_map_view)
+			{
+				const LPENTITY viewer = it.first;
+
+				if (viewer->IsType(ENTITY_CHARACTER) && ((LPCHARACTER) viewer)->GetGMLevel() <= GM_PLAYER)
+					EncodeRemovePacket(viewer);
+			}
+		}
+
+		// onu hedef almis oyuncularin hedefi dusurulur: hedef penceresi (HP guncellemeleri) iz birakmasin
+		const auto setTargetedBy = m_set_pkChrTargetedBy; // kopya: SetTarget asil kumeyi degistirir
+		for (const auto & pkTargeter : setTargetedBy)
+		{
+			if (pkTargeter && pkTargeter != this && pkTargeter->IsPC() && pkTargeter->GetGMLevel() <= GM_PLAYER)
+				pkTargeter->SetTarget(nullptr);
+		}
+
+		m_bGMStealth = true;
+	}
+	else
+	{
+		m_bGMStealth = false;
+
+		if (!m_bIsObserver)
+		{
+			for (const auto & it : m_map_view)
+			{
+				const LPENTITY viewer = it.first;
+
+				if (viewer->IsType(ENTITY_CHARACTER) && ((LPCHARACTER) viewer)->GetGMLevel() <= GM_PLAYER)
+					EncodeInsertPacket(viewer);
+			}
+		}
+	}
+}
+#endif
 
 void CHARACTER::UpdatePacket()
 {
@@ -3225,6 +3475,13 @@ void CHARACTER::SetPlayerProto(const TPlayerTable * t)
 	SetMaxStoneDamage(t->iStMaxStoneDmg);
 	SetMaxPlayerDamage(t->iStMaxPlayerDmg);
 	SetRonarkScore(t->iStRonarkScores);
+#endif
+
+#ifdef ENABLE_GM_STEALTH
+	// GM gizli dogar: /invisible afekti DB'den Entergame'den SONRA yuklenir; o ana kadar
+	// gorunur olsaydi giris/isinlanma aninda cevredeki clientlere karakter-ekle paketi
+	// giderdi (GM dedektorunun yakaladigi an). Afektler yuklenince RefreshGMStealth karar verir.
+	m_bGMStealth = (GetGMLevel() > GM_PLAYER);
 #endif
 
 #ifndef ENABLE_GM_FLAG_IF_TEST_SERVER
@@ -5690,6 +5947,11 @@ void CHARACTER::fishing()
 
 #ifdef ENABLE_BOT_CONTROL
 	SetFishingAttemptCount(GetFishingAttemptCount() + 1);
+#endif
+
+#ifdef ENABLE_FISHING_GUARD
+	// Balik botu tespiti: mob gorevinden sonraki ilk olta atisinda "ayni noktaya donus" kontrolu.
+	FishGuard_OnCast(this);
 #endif
 
 	m_pkFishingEvent = fishing::CreateFishingEvent(this);

@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	G³odny Br¹z. NiedŸwiedŸ
 5208	Tygrys
 5209	Bia³y Tygrys
+5735	Osi³ek w Rêkawicach
+5736	Strzelec Sopli
+5737	£upie¿ca w Czapce
+5738	Szermierz w Cylindrze
+5739	Prezentowy Czart
+5740	Cukrowy Drzewiec
+5741	Lodowy Mia¿d¿yciel
+5742	Gwiezdny Drzewiec
+5743	Behemot MroŸnej Korony
+5744	Król MroŸnego Dzwonu
 6001	Ognisty Duch ¯aru
 6002	Ognisty Tygrys ¯aru
 6003	P³omieñ ¯aru
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Portal Inwazji SungMa
 8645	Portal Inwazji SungMa
 8646	Portal Inwazji SungMa
+8888	Metin Bombki
+8889	Metin Prezentów
+8890	Metin S³odyczy
+8891	Metin Czerw. Prezentu
+8892	Metin Z³otego Prezentu
 9001	Handlarz Broni¹
 9002	Handlarz Zbrojami
 9003	Handlarka Ró¿noœci
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Kwiat Mocy Wiatru
 9106	Kwiat Mocy Ziemi
 9107	Kwiat Mocy Mroku
+9720	Stra¿nik Lochu
+9721	Skrzynia Nagród
+9722	Dzwonnica
+9723	Zamarzniêta Dzwonnica
 10001	Obszar_Yayang 4002 8995
 10002	Obszar_Youngan 4503 9050
 10003	Obszar_Bokjung 1118 2161

@@ -24,6 +24,9 @@ class CDungeon
 
 	// DUNGEON_NOTICE
 	void	Notice(const char* msg);
+#ifdef ENABLE_DUNGEON_BIG_NOTICE
+	void	BigNotice(const char* msg);
+#endif
 	// END_OF_DUNGEON_NOTICE
 
 	void	JoinParty(LPPARTY pParty);

@@ -3455,6 +3455,11 @@
 33031	Elementale Bloei	Bloemvormige edelsteen voor het verbeteren van je elementale talismans.
 33032	Prisma der Opwekking (Q)	Wekt jou of een andere speler weer tot leven in de Zodiac Tempel.
 33033	Gouden Zodiac Kist	Een mysterieuze kist die Zodiac-wapens, uitrusting of schoudergordels kan bevatten.
+33106	Zilveren bel	Een zilveren bel die de weg naar de Winterklokkengrot opent.
+33107	Tijdreset	Reset de wachttijd van de Winterklokkengrot.
+33108	Kerstcadeau	Een cadeau uit de Winterklokkengrot.
+33109	Warme chocolademelk	Een beker warme chocolademelk voor gebruik in de Winterklokkengrot.
+33110	Vorstelixer	Een drankje dat één Vorst-niveau verwijdert in de Winterklokkengrot.
 34067		
 34068		
 34069		

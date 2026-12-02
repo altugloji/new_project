@@ -3569,6 +3569,99 @@ teleport_area:
 	}
 #endif
 
+#ifdef ENABLE_FROST_SYSTEM
+	// pc.frost_init(max_stacks, {pct_1, pct_2, ...}, boss_only)
+	//   max_stacks : 1..10
+	//   pcts       : damage reduction % for stack 1..max (missing entries reuse the last one)
+	//   boss_only  : 0/false = all monsters, 1/true = only bosses and metin stones
+	ALUA(pc_frost_init)
+	{
+		auto * ch = CQuestManager::instance().GetCurrentCharacterPtr();
+		if (!ch || !lua_isnumber(L, 1) || !lua_istable(L, 2))
+		{
+			sys_err("pc_frost_init: need (max_stacks, {damage_pcts}, [boss_only])");
+			return 0;
+		}
+
+		int pcts[CHARACTER::FROST_STACKS_LIMIT] = {};
+		int count = 0;
+		for (int i = 1; i <= CHARACTER::FROST_STACKS_LIMIT; ++i)
+		{
+			lua_rawgeti(L, 2, i);
+			if (!lua_isnumber(L, -1))
+			{
+				lua_pop(L, 1);
+				break;
+			}
+			pcts[count++] = static_cast<int>(lua_tonumber(L, -1));
+			lua_pop(L, 1);
+		}
+
+		bool bossOnly = false;
+		if (lua_isboolean(L, 3))
+			bossOnly = lua_toboolean(L, 3) != 0;
+		else if (lua_isnumber(L, 3))
+			bossOnly = lua_tonumber(L, 3) != 0;
+
+		ch->FrostInit(static_cast<int>(lua_tonumber(L, 1)), pcts, count, bossOnly);
+		return 0;
+	}
+
+	ALUA(pc_frost_reset)
+	{
+		if (LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr())
+			ch->FrostReset();
+		return 0;
+	}
+
+	ALUA(pc_frost_pulse)
+	{
+		if (LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr())
+			ch->FrostPulse();
+		return 0;
+	}
+
+	ALUA(pc_frost_add_stacks)
+	{
+		auto * ch = CQuestManager::instance().GetCurrentCharacterPtr();
+		const int addStacks = lua_isnumber(L, 1) ? static_cast<int>(lua_tonumber(L, 1)) : 1;
+		lua_pushnumber(L, ch ? ch->FrostAddStacks(addStacks) : 0);
+		return 1;
+	}
+
+	ALUA(pc_frost_remove_stacks)
+	{
+		auto * ch = CQuestManager::instance().GetCurrentCharacterPtr();
+		const int removeStacks = lua_isnumber(L, 1) ? static_cast<int>(lua_tonumber(L, 1)) : 1;
+		lua_pushnumber(L, ch ? ch->FrostRemoveStacks(removeStacks) : 0);
+		return 1;
+	}
+
+	ALUA(pc_frost_set_stacks)
+	{
+		auto * ch = CQuestManager::instance().GetCurrentCharacterPtr();
+		if (!ch || !lua_isnumber(L, 1))
+			return 0;
+
+		ch->FrostSetStacks(static_cast<int>(lua_tonumber(L, 1)));
+		return 0;
+	}
+
+	ALUA(pc_frost_get_stacks)
+	{
+		auto * ch = CQuestManager::instance().GetCurrentCharacterPtr();
+		lua_pushnumber(L, ch ? ch->GetFrostStacks() : 0);
+		return 1;
+	}
+
+	ALUA(pc_frost_get_damage_pct)
+	{
+		auto * ch = CQuestManager::instance().GetCurrentCharacterPtr();
+		lua_pushnumber(L, ch ? ch->GetFrostDamagePct() : 0);
+		return 1;
+	}
+#endif
+
 	void RegisterPCFunctionTable()
 	{
 		luaL_reg pc_functions[] =
@@ -3661,6 +3754,16 @@ teleport_area:
 			{ "in_dungeon",		pc_in_dungeon		},
 			{ "getempire",		pc_get_empire		},
 			{ "get_empire",		pc_get_empire		},
+#ifdef ENABLE_FROST_SYSTEM
+			{ "frost_init",				pc_frost_init			},
+			{ "frost_reset",			pc_frost_reset			},
+			{ "frost_pulse",			pc_frost_pulse			},
+			{ "frost_add_stacks",		pc_frost_add_stacks		},
+			{ "frost_remove_stacks",	pc_frost_remove_stacks	},
+			{ "frost_set_stacks",		pc_frost_set_stacks		},
+			{ "frost_get_stacks",		pc_frost_get_stacks		},
+			{ "frost_get_damage_pct",	pc_frost_get_damage_pct	},
+#endif
 			{ "get_skill_group",	pc_get_skillgroup	},
 			{ "set_skill_group",	pc_set_skillgroup	},
 			{ "warp",			pc_warp			},

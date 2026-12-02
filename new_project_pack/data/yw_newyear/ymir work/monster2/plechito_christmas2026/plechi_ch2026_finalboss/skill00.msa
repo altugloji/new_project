@@ -1,0 +1,77 @@
+ScriptType               MotionData
+
+MotionFileName           "D:\ymir work\monster2\plechito_christmas2026\plechi_ch2026_finalboss\skill00.GR2"
+MotionDuration           3.300000
+Accumulation           0.00	0.00	0.00
+
+Group MotionEventData
+{
+    MotionEventDataCount     5
+    Group Event00
+    {
+        MotionEventType      1
+        StartingTime         0.000000
+        
+        IndependentFlag      0
+        AttachingEnable      1
+        AttachingBoneName    "eff_staff"
+        FollowingEnable      1
+        EffectFileName       "d:/ymir work/effect/plechito/monster/christmas2026/boss_final_skill00_m_staff.mse"
+        EffectPosition       0.000000 0.000000 0.000000
+    }
+    Group Event01
+    {
+        MotionEventType      1
+        StartingTime         1.981769
+        
+        IndependentFlag      0
+        AttachingEnable      0
+        AttachingBoneName    "Root"
+        FollowingEnable      0
+        EffectFileName       "d:/ymir work/effect/plechito/monster/christmas2026/boss_final_skill00_boom.mse"
+        EffectPosition       0.000000 -750.000000 0.000000
+    }
+    Group Event02
+    {
+        MotionEventType      1
+        StartingTime         0.168097
+        
+        IndependentFlag      0
+        AttachingEnable      0
+        AttachingBoneName    "Bip001 L Finger4Nub"
+        FollowingEnable      0
+        EffectFileName       "d:/ymir work/effect/plechito/monster/christmas2026/boss_final_skill00_target.mse"
+        EffectPosition       0.000000 -800.000000 0.000000
+    }
+    Group Event03
+    {
+        MotionEventType      4
+        StartingTime         1.990617
+        DuringTime           0.200000
+        EnableHitProcess     0
+        
+        AttackType           0
+        HittingType          1
+        StiffenTime          0.000000
+        InvisibleTime        0.100000
+        ExternalForce        0.000000
+        HitLimitCount        0
+        CollisionType        4
+        
+        SphereDataCount      1
+        Group SphereData00
+        {
+            Radius           750.000000
+            Position         0.000000 -600.000000 0.000000
+        }
+    }
+    Group Event04
+    {
+        MotionEventType      2
+        StartingTime         1.981769
+        
+        DuringTime           0.100000
+        Power                100
+        AffectingRange       8000
+    }
+}

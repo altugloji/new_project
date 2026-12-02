@@ -30,6 +30,7 @@ import uiCommon
 import uiPhaseCurtain
 import uiMapNameShower
 import uiAffectShower
+import uiCastBar # CAST_BAR
 import uiPlayerGauge
 import uiTarget
 
@@ -89,6 +90,7 @@ class GameWindow(ui.ScriptWindow):
 		self.console = None
 		self.mapNameShower = None
 		self.affectShower = None
+		self.castBar = None # CAST_BAR
 		self.playerGauge = None
 		if constInfo.TEST_BUILD_WATERMARK_ENABLE:
 			self.testBuildMark = None
@@ -116,6 +118,7 @@ class GameWindow(ui.ScriptWindow):
 
 		self.mapNameShower = uiMapNameShower.MapNameShower()
 		self.affectShower = uiAffectShower.AffectShower()
+		self.castBar = uiCastBar.CastBar() # CAST_BAR
 
 		if app.ENABLE_EXCHANGE_LOG or app.ENABLE_CHARACTER_CHEST:
 			constInfo.SetGameInstance(self)
@@ -342,6 +345,13 @@ class GameWindow(ui.ScriptWindow):
 		self.ClearDictionary()
 
 		self.playerGauge = None
+
+		# CAST_BAR
+		if self.castBar:
+			self.castBar.Destroy()
+			self.castBar = None
+		# END_OF_CAST_BAR
+
 		self.mapNameShower = None
 		self.affectShower = None
 
@@ -2323,6 +2333,8 @@ class GameWindow(ui.ScriptWindow):
 			"PartyRequest"			: self.__PartyRequestQuestion,
 			"PartyRequestDenied"	: self.__PartyRequestDenied,
 			"horse_state"			: self.__Horse_UpdateState,
+			"frost_state"			: self.__Frost_UpdateState, # FROST_SYSTEM
+			"cast_bar"				: self.__CastBar_Update, # CAST_BAR
 			"hide_horse_state"		: self.__Horse_HideState,
 			"WarUC"					: self.__GuildWar_UpdateMemberCount,
 			"test_server"			: self.__EnableTestServerFlag,
@@ -2505,6 +2517,28 @@ class GameWindow(ui.ScriptWindow):
 
 	def __Horse_UpdateState(self, level, health, battery):
 		self.affectShower.SetHorseState(int(level), int(health), int(battery))
+
+	# FROST_SYSTEM
+	def __Frost_UpdateState(self, stacks, maxStacks="5", damagePct="0"):
+		if self.affectShower:
+			self.affectShower.SetFrostState(int(stacks), int(maxStacks), int(damagePct))
+	# END_OF_FROST_SYSTEM
+
+	# CAST_BAR
+	def __CastBar_Update(self, seconds, key="CAST"):
+		if not self.castBar:
+			return
+
+		try:
+			seconds = float(seconds)
+		except ValueError:
+			seconds = 0.0
+
+		if seconds <= 0.0:
+			self.castBar.Stop()
+		else:
+			self.castBar.Start(seconds, key)
+	# END_OF_CAST_BAR
 
 	def __IsXMasMap(self):
 		mapDict = ( "metin2_map_n_flame_01",

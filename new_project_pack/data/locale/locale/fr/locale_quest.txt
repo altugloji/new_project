@@ -13448,3 +13448,154 @@
 90311	Objet requis
 90312	Tu n'as pas assez de Yang sur toi.
 90313	Félicitations ! Ton cheval a gagné un niveau.
+229001	Grotte des Cloches d'Hiver
+229002	GM : Grotte des Cloches d'Hiver
+229003	Prendre un chocolat chaud
+229004	%d s
+229005	%d min
+229006	%d min %d s
+229007	%d h
+229008	%d h %d min
+229009	Le donjon est actuellement en maintenance.[ENTER]Attendez qu'un GM annonce sa réouverture.[ENTER]
+229010	Pour demander l'accès au donjon, vous devez[ENTER]vous trouver sur la bonne carte.[ENTER]
+229011	Bonne carte : %s.[ENTER]
+229012	Pour demander l'accès au donjon,[ENTER]vous devez quitter le groupe.[ENTER]
+229013	Pour demander l'accès au donjon,[ENTER]vous devez être le chef du groupe.[ENTER]
+229014	Pour demander l'accès au donjon, tous les membres[ENTER]doivent être en ligne et près de moi.[ENTER]
+229015	Pour demander l'accès au donjon, le groupe[ENTER]doit compter au moins %d membres.[ENTER]
+229016	Pour demander l'accès au donjon,[ENTER]vous devez faire partie d'un groupe.[ENTER]
+229017	État du donjon :
+229018	- Les entrées sont fermées.[ENTER]
+229019	- Les entrées sont ouvertes.[ENTER]
+229020	Le donjon a été fermé.[ENTER]
+229021	Le donjon a été ouvert.[ENTER]
+229022	Les délais d'attente de votre groupe[ENTER]ont été réinitialisés.[ENTER]
+229023	Le délai d'attente a été réinitialisé.[ENTER]
+229024	Niveau minimum : %d, niveau maximum : %d
+229025	Après un échange, il faut attendre 10 secondes
+229026	Chaque membre doit posséder %dx %s
+229027	Vous devez posséder %dx %s
+229028	Conditions requises :
+229029	1. Aucune restriction.[ENTER]
+229030	[ENTER]Le groupe remplit toutes les conditions.[ENTER]
+229031	[ENTER]Ces membres ne remplissent pas les conditions :
+229032	[ENTER]Vous remplissez toutes les conditions.[ENTER]
+229033	[ENTER]Vous ne remplissez pas les conditions suivantes :
+229034	[Annonce de donjon] : %s et son groupe ont pénétré dans le donjon `%s`.
+229035	[Annonce de donjon] %s a pénétré dans le donjon `%s`.
+229036	[Annonce de donjon] %s a pénétré en solo dans le donjon `%s`.
+229037	Ces membres ont terminé le donjon récemment[ENTER]et doivent encore patienter :[ENTER]
+229038	Vous avez terminé le donjon récemment.[ENTER]Vous devez encore patienter.[ENTER]
+229039	Temps restant : %s.[ENTER]
+229040	Je ne peux pas utiliser ceci hors du donjon.
+229041	Il n'y a pas d'Effet de givre ici, cela ne sert à rien.
+229042	Vous n'avez aucun Effet de givre, vos dégâts sont déjà au maximum.
+229043	Vous vous réchauffez : l'Effet de givre a disparu, vos dégâts sont de nouveau au maximum !
+229044	Vous vous réchauffez : Effet de givre réduit, vos dégâts augmentent. (Effet de givre : %d)
+229045	Cadeau rouge : Effet de givre -%d, vos dégâts augmentent ! (Effet de givre : %d)
+229046	Cadeau doré chanceux : Effet de givre -%d, vos dégâts augmentent ! (Effet de givre : %d)
+229047	<Donjon> %s a eu de la chance avec un cadeau doré, Effet de givre réduit !
+229048	Du charbon dans le cadeau doré : Effet de givre +%d, vos dégâts baissent ! (Effet de givre : %d)
+229049	<Donjon> %s a trouvé du charbon dans un cadeau doré, Effet de givre augmenté !
+229050	<Donjon> %d cadeau(x) non détruit(s) à temps ont gelé ! Effet de givre de tous +%d, vos dégâts baissent.
+229051	Vous avez déjà assez de chocolat chaud.[ENTER]Buvez-le d'abord dans la grotte.[ENTER]
+229052	Le chocolat est encore en train de chauffer.
+229053	Revenez dans %s.[ENTER]
+229054	Tenez, voici %d tasse(s) de chocolat chaud.
+229055	Chaque tasse protège votre groupe d'un[ENTER]Tir de givre du %s.[ENTER]
+229056	Gardez-le pour le Tir de givre du %s.
+229057	Il n'y a rien dont il faille se protéger pour l'instant.
+229058	Le groupe est déjà protégé.
+229059	<Donjon> %s a bu le chocolat chaud et a protégé le groupe contre le Tir de givre !
+229060	<Donjon> Début dans %s. Préparez-vous.
+229061	<Donjon> Le joueur '%s' est revenu dans le donjon.
+229062	Bon retour parmi nous.
+229063	Cette instance va bientôt fermer ! Ramassez vite votre butin !
+229064	Temps restant : %s.
+229065	<Donjon> Le joueur '%s' ne remplissait pas toutes les conditions et a été expulsé du donjon.
+229066	Instance de donjon introuvable.
+229067	Vous allez quitter le donjon par téléportation.
+229068	Vous avez %s pour terminer le donjon.
+229069	<Donjon> La grotte gèle : l'Effet de givre augmente avec le temps et réduit vos dégâts. Détruisez les cadeaux pour le réduire !
+229070	<Donjon> Étape 1 : Les cavernes gelées
+229071	<Donjon> Tuez tous les monstres pour continuer.
+229072	<Donjon> Terminez en moins de %s pour débloquer l'étage bonus !
+229073	<Donjon> La cloche est de nouveau prête à sonner !
+229074	<Donjon> Trop lents pour l'étage bonus cette fois. Terminez quand même le donjon !
+229075	<Donjon> Des cadeaux sont tombés ! En détruire un réduit votre Effet de givre. S'ils restent trop longtemps, celui de tous augmente.
+229076	<Donjon> Monstres restants : %d
+229077	<Donjon> Apparition : %d x %s !
+229078	<Donjon> Étape 2 : Détruisez-les tous pour récupérer les éclats du cœur de la cloche.
+229079	<Donjon> Le %s se couvre de glace ! Il subit %d%% de dégâts en moins.
+229080	<Donjon> Le %s disperse des cadeaux volés un peu partout !
+229081	<Donjon> Souffle glacial ! Effet de givre de tous +%d, vos dégâts baissent. Les gardes accourent !
+229082	<Donjon> Éclat du cœur de la cloche récupéré (%d/%d).
+229083	<Donjon> Le %s se réveille au bord de la falaise !
+229084	<Donjon> Étape 3 : Battez le gardien de la descente.
+229085	<Donjon> Le passage vers le bas s'ouvre dans %d secondes !
+229086	<Donjon> La cloche est de nouveau entière ! Une seule pierre garde le passage : devinez ou sonnez la cloche.
+229087	<Donjon> Étage 2 : La plateforme des Cloches d'Hiver
+229088	<Donjon> Étape 1 : Trouvez et détruisez la bonne pierre.
+229089	<Donjon> Une mauvaise pierre augmente l'Effet de givre de tous de +%d et appelle les gardes.
+229090	<Donjon> Mauvaise pierre ! Effet de givre de tous +%d, vos dégâts baissent. Les gardes se réveillent !
+229091	<Donjon> La bonne pierre ! Le %s se réveille !
+229092	<Donjon> Étape 2 : Battez le %s.
+229093	La cloche tremble encore. Prête dans %s.
+229094	<Donjon> %s a sonné la cloche. Son écho désigne la bonne pierre !
+229095	<Donjon> %s a sonné la cloche ! La carapace de glace vole en éclats, mais le %s enrage !
+229096	<Donjon> %s a sonné la cloche ! L'Effet de givre de tous est remis à zéro, vos dégâts sont au maximum... mais le tintement réveille les bonshommes de neige !
+229097	La cloche est complètement gelée. Elle ne sonnera plus.
+229098	<Donjon> Le %s secoue ses branches. Des cadeaux tombent partout !
+229099	<Donjon> Le %s appelle ses racines ! Il est invulnérable tant qu'elles ne sont pas toutes mortes !
+229100	<Donjon> Les racines ont disparu ! Le %s est de nouveau vulnérable !
+229101	<Donjon> Le %s appelle son armée !
+229102	<Donjon> Le %s se cache dans une carapace de glace ! Sonnez la cloche pour la briser !
+229103	<Donjon> Le %s a gelé la cloche ! Elle ne peut plus sonner et l'Effet de givre augmentera bien plus vite !
+229104	<Donjon> La cloche sonne... le %s se réveille !
+229105	<Donjon> Le %s apparaît dans %s.
+229106	<Donjon> Le %s est apparu !
+229107	<Donjon> Étape 3 : Battez le %s.
+229108	<Donjon> Attention à son Tir de givre ! Buvez un chocolat chaud pendant qu'il le prépare pour protéger le groupe.
+229109	<Donjon> Le %s prépare un Tir de givre ! Buvez un chocolat chaud !
+229110	<Donjon> Le Tir de givre se brise contre la chaleur. Le groupe est protégé !
+229111	<Donjon> Le Tir de givre frappe le groupe ! Votre vitesse de déplacement et d'attaque chute fortement pendant un moment !
+229112	[Donjon] %s et son groupe ont terminé `%s` en %s.
+229113	[Donjon] %s a terminé `%s` en solo en %s.
+229114	[Donjon] %s a terminé `%s` en %s.
+229115	<Donjon> Aucun de vous ne pourra entrer de nouveau dans ce donjon pendant %s.
+229116	<Donjon> Vous ne pourrez pas entrer de nouveau dans ce donjon pendant %s.
+229117	<Donjon> Le %s est vaincu ! Le cœur de la cloche est libre !
+229118	<Donjon> Cliquez sur le %s pour obtenir votre récompense !
+229119	<Donjon> Vous avez été assez rapides ! Ouvrez l'étage bonus auprès du %s.
+229120	<Donjon> Vous serez téléportés à l'extérieur dans %s.
+229121	Le %s est vaincu.
+229122	Que voulez-vous faire ?[ENTER]
+229123	Prendre ma récompense
+229124	Entrer dans l'étage bonus
+229125	Quitter le donjon
+229126	Fermer
+229127	Vous avez déjà reçu votre récompense.
+229128	<Donjon> %s a ouvert l'étage bonus ! Détruisez toutes les pierres en %s !
+229129	<Donjon> Pierres bonus détruites : %d/%d.
+229130	<Donjon> Toutes les pierres bonus sont détruites ! Vous serez téléportés à l'extérieur dans %s.
+229131	<Donjon> Le temps bonus est écoulé.
+229132	<Donjon> Le joueur '%s' a quitté le donjon.
+229133	Bonjour, %s.
+229134	Ouvrir le donjon
+229135	Fermer le donjon
+229136	Réinitialiser le délai d'attente
+229137	Rien, merci
+229138	Uniquement pour vous ou pour tout votre groupe ?[ENTER]
+229139	Pour tout mon groupe
+229140	Pour moi
+229141	J'ai changé d'avis
+229142	Voulez-vous entrer dans le donjon ?[ENTER]
+229143	Oui, bien sûr
+229144	Non, merci
+229145	Je ne peux pas utiliser ceci dans le donjon.
+229146	Vous pouvez déjà entrer dans le donjon.
+229147	Le délai d'attente a bien été réinitialisé.
+229148	<Donjon> Temps restant : %s.
+229149	<Donjon> Le temps est écoulé. Vous allez être téléportés hors du donjon.
+229150	<Donjon> Vous êtes téléportés hors du donjon.
+229151	<Donjon> L'Effet de givre augmente ! (Effet de givre : %d/%d) Vos dégâts : -%d%%

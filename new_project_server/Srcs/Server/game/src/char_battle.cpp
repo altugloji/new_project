@@ -53,6 +53,10 @@
 #include "phantom_metin_trap.h"
 #endif
 
+#ifdef ENABLE_FISHING_GUARD
+#include "fishing_guard.h"
+#endif
+
 #ifdef ENABLE_NEW_MOB_TIMER
 #include "new_mob_timer.h"
 #endif
@@ -779,6 +783,10 @@ void CHARACTER::Reward(bool bItemDrop
 
 		pkAttacker->SetQuestNPCID(GetVID());
 		quest::CQuestManager::instance().Kill(pkAttacker->GetPlayerID(), GetRaceNum());
+#ifdef ENABLE_FISHING_GUARD
+		// Balik botu tespiti: mob gorevi sirasinda olta noktasindan uzakta kesim (fishing_guard.cpp).
+		FishGuard_OnKill(pkAttacker);
+#endif
 		CHARACTER_MANAGER::instance().KillLog(GetRaceNum());
 
 		if (!number(0, 9))
@@ -2356,6 +2364,11 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 	{
 		int iDmgPct = CHARACTER_MANAGER::instance().GetUserDamageRate(pAttacker);
 		dam = dam * iDmgPct / 100;
+
+#ifdef ENABLE_FROST_SYSTEM
+		// Frost: each stack lowers the damage the player deals to monsters.
+		dam = pAttacker->ApplyFrostDamageReduction(this, dam);
+#endif
 	}
 
 	if (IsMonster() && IsStoneSkinner())

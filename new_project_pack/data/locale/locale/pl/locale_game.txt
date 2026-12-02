@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	Event jest obecnie zamkniêty.
 LUCKYDRAW_TIME_HEADER	Pozosta³y czas
 LUCKYDRAW_YANG_NEEDED	Wymagany Yang:
 LUCKYDRAW_WINNER_TICKETS	%s (%s biletów)
+FROST_TITLE	Efekt Mrozu
+FROST_LEVEL	Efekt Mrozu: %d/%d
+FROST_DAMAGE	Twoje obra¿enia: -%d%%
+FROST_VISUAL	Im wy¿szy, tym mniejsze zadajesz obra¿enia. Niszcz prezenty, uderz w dzwon lub wypij Eliksir Mrozu.
+CAST_BAR_FROST_SHOT	MroŸny Strza³

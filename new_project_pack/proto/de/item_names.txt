@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Elementblüte
 33032	Prisma des Erwachens (Q)
 33033	Goldene Zodiaktruhe
+33106	Silberglocke
+33107	Zeit-Rücksetzung
+33108	Weihnachtsgeschenk
+33109	Heiße Schokolade
+33110	Frostelixier
 35000	Medizinische Kräuter+
 35001	Leber eines Tigers+
 35002	Gelbe Rose

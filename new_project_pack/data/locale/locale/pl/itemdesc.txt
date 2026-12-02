@@ -3455,6 +3455,11 @@
 33031	Kwiat ¯ywio³u	Klejnot w kszta³cie kwiatu do ulepszenia talizmanów ¿ywio³owych.
 33032	Pryzmat O¿ywienia (Q)	O¿yw ponownie siebie lub jednego z graczy w Œwi¹tynia Zodiaku.
 33033	Z³ota Skrzynia Zodiaku	W tajemniczej skrzyni mog¹ znajdowaæ siê broñ, wyposa¿enie i szarfy Zodiaku.
+33106	Srebrny Dzwonek	Srebrny dzwonek, który otwiera drogê do Groty Zimowych Dzwonów.
+33107	Reset Czasu	Resetuje czas oczekiwania Groty Zimowych Dzwonów.
+33108	Prezent Œwi¹teczny	Prezent zdobyty w Grocie Zimowych Dzwonów.
+33109	Gor¹ca Czekolada	Kubek gor¹cej czekolady u¿ywany w Grocie Zimowych Dzwonów.
+33110	Eliksir Mrozu	Mikstura, która usuwa jeden poziom Mrozu w Grocie Zimowych Dzwonów.
 34067		
 34068		
 34069		

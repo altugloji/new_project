@@ -3455,6 +3455,11 @@
 33031	Elemental Bloom	Flower-shaped gemstone for improving your elemental talismans.
 33032	Prism of Revival (Q)	Revives you or another player in the Zodiac Temple.
 33033	Golden Zodiac Chest	A mysterious chest which may contain Zodiac weapons, equipment or sashes.
+33106	Silver bell	A silver bell that opens the way into the Christmas dungeon.
+33107	Time reset	Turns back the dungeon cooldown of the Christmas dungeon.
+33108	Christmas gift	A gift claimed from the Christmas dungeon.
+33109	Hot Chocolate	A cup of hot chocolate used in the Winterbells Grotto.
+33110	Frost elixir	A draught that washes away a frost stack inside the Christmas dungeon.
 34067		
 34068		
 34069		

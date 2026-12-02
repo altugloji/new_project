@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Elementale Bloei
 33032	Prisma der Opwekking (Q)
 33033	Gouden Zodiac Kist
+33106	Zilveren bel
+33107	Tijdreset
+33108	Kerstcadeau
+33109	Warme chocolademelk
+33110	Vorstelixer
 35000	Medische Kruiden+
 35001	Tijgerlever+
 35002	Gele Roos

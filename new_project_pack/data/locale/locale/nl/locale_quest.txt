@@ -13448,3 +13448,154 @@
 90311	Vereist item
 90312	Je hebt niet genoeg Yang bij je.
 90313	Gefeliciteerd! Je paard is een level gestegen.
+229001	Winterklokkengrot
+229002	GM: Winterklokkengrot
+229003	Warme chocolademelk halen
+229004	%d sec
+229005	%d min
+229006	%d min %d sec
+229007	%d uur
+229008	%d uur %d min
+229009	De kerker is momenteel in onderhoud.[ENTER]Wacht tot een GM de heropening aankondigt.[ENTER]
+229010	Om toegang tot de kerker te vragen moet je[ENTER]op de juiste kaart zijn.[ENTER]
+229011	Juiste kaart: %s.[ENTER]
+229012	Om toegang tot de kerker te vragen[ENTER]moet je de groep verlaten.[ENTER]
+229013	Om toegang tot de kerker te vragen[ENTER]moet je de groepsleider zijn.[ENTER]
+229014	Om toegang tot de kerker te vragen moeten alle[ENTER]leden online en bij mij in de buurt zijn.[ENTER]
+229015	Om toegang tot de kerker te vragen heeft de[ENTER]groep minstens %d leden nodig.[ENTER]
+229016	Om toegang tot de kerker te vragen[ENTER]moet je in een groep zitten.[ENTER]
+229017	Status van de kerker:
+229018	- De ingangen zijn gesloten.[ENTER]
+229019	- De ingangen zijn open.[ENTER]
+229020	De kerker is gesloten.[ENTER]
+229021	De kerker is geopend.[ENTER]
+229022	De wachttijden van je groep[ENTER]zijn gereset.[ENTER]
+229023	De wachttijd is gereset.[ENTER]
+229024	Minimaal level: %d, maximaal level: %d
+229025	Na een ruil moet je 10 seconden wachten
+229026	Elk lid heeft %dx %s nodig
+229027	Je hebt %dx %s nodig
+229028	Vereisten:
+229029	1. Geen beperkingen.[ENTER]
+229030	[ENTER]De groep voldoet aan alle vereisten.[ENTER]
+229031	[ENTER]Deze leden voldoen niet aan de vereisten:
+229032	[ENTER]Je voldoet aan alle vereisten.[ENTER]
+229033	[ENTER]Je voldoet niet aan deze vereisten:
+229034	[Kerkermelding]: De groep van %s is `%s` binnengegaan.
+229035	[Kerkermelding] %s is `%s` binnengegaan.
+229036	[Kerkermelding] %s is `%s` alleen binnengegaan.
+229037	Deze leden hebben de kerker onlangs voltooid[ENTER]en moeten nog even wachten:[ENTER]
+229038	Je hebt de kerker onlangs voltooid.[ENTER]Je moet nog even wachten.[ENTER]
+229039	Resterende tijd: %s.[ENTER]
+229040	Ik kan dit niet buiten de kerker gebruiken.
+229041	Hier is geen Vorsteffect, dit heeft geen zin.
+229042	Je hebt geen Vorsteffect, je schade is al maximaal.
+229043	Je warmt op: het Vorsteffect is weg, je schade is weer maximaal!
+229044	Je warmt op: Vorsteffect verlaagd, je schade stijgt. (Vorsteffect: %d)
+229045	Rood cadeau: Vorsteffect -%d, je schade stijgt! (Vorsteffect: %d)
+229046	Gouden cadeau met geluk: Vorsteffect -%d, je schade stijgt! (Vorsteffect: %d)
+229047	<Kerker> %s had geluk met een gouden cadeau, Vorsteffect verlaagd!
+229048	Steenkool in het gouden cadeau: Vorsteffect +%d, je schade daalt! (Vorsteffect: %d)
+229049	<Kerker> %s vond steenkool in een gouden cadeau, Vorsteffect verhoogd!
+229050	<Kerker> Niet op tijd vernietigde, bevroren cadeaus: %d! Vorsteffect van iedereen +%d, jullie schade daalt.
+229051	Je hebt al genoeg warme chocolademelk.[ENTER]Drink die eerst op in de grot.[ENTER]
+229052	De chocolademelk wordt nog opgewarmd.
+229053	Kom over %s terug.[ENTER]
+229054	Hier, neem %d beker(s) warme chocolademelk.
+229055	Elke beker beschermt je groep tegen één[ENTER]Vorstschot van de %s.[ENTER]
+229056	Bewaar hem voor het Vorstschot van de %s.
+229057	Er is nu niets om je tegen te beschermen.
+229058	De groep is al beschermd.
+229059	<Kerker> %s heeft de warme chocolademelk gedronken en de groep tegen het Vorstschot beschermd!
+229060	<Kerker> Start over %s. Maak jullie klaar.
+229061	<Kerker> De speler '%s' is teruggekeerd in de kerker.
+229062	Welkom terug.
+229063	Deze instantie sluit binnenkort! Raap snel je buit op!
+229064	Resterende tijd: %s.
+229065	<Kerker> De speler '%s' voldeed niet aan alle vereisten en is uit de kerker gezet.
+229066	Kerkerinstantie niet gevonden.
+229067	Je wordt uit de kerker geteleporteerd.
+229068	Jullie hebben %s om de kerker te voltooien.
+229069	<Kerker> De grot bevriest: het Vorsteffect stijgt na verloop van tijd en verlaagt jullie schade. Vernietig de cadeaus om het te verlagen!
+229070	<Kerker> Fase 1: De Bevroren Grotten
+229071	<Kerker> Dood alle monsters om verder te gaan.
+229072	<Kerker> Rond het af binnen %s om de bonusverdieping vrij te spelen!
+229073	<Kerker> De klok kan weer geluid worden!
+229074	<Kerker> Deze keer te traag voor de bonusverdieping. Maak de kerker toch af!
+229075	<Kerker> Er zijn cadeaus gevallen! Wie er een vernietigt, verlaagt zijn Vorsteffect. Blijven ze te lang liggen, dan stijgt dat van iedereen.
+229076	<Kerker> Resterende monsters: %d
+229077	<Kerker> %d x %s zijn verschenen!
+229078	<Kerker> Fase 2: Vernietig ze allemaal om de scherven van het klokkenhart terug te halen.
+229079	<Kerker> De %s is bedekt met ijs! Hij loopt %d%% minder schade op.
+229080	<Kerker> De %s strooit gestolen cadeaus in het rond!
+229081	<Kerker> IJzige adem! Vorsteffect van iedereen +%d, jullie schade daalt. De wachters stormen binnen!
+229082	<Kerker> Scherf van het klokkenhart teruggehaald (%d/%d).
+229083	<Kerker> De %s ontwaakt bij de klif!
+229084	<Kerker> Fase 3: Versla de wachter van de afdaling.
+229085	<Kerker> De weg naar beneden gaat over %d seconden open!
+229086	<Kerker> De klok is weer heel! Slechts één steen bewaakt de weg - gok, of luid de klok.
+229087	<Kerker> Verdieping 2: Het Winterklokkenplatform
+229088	<Kerker> Fase 1: Vind en vernietig de juiste steen.
+229089	<Kerker> Een verkeerde steen verhoogt het Vorsteffect van iedereen met +%d en roept de wachters.
+229090	<Kerker> Verkeerde steen! Vorsteffect van iedereen +%d, jullie schade daalt. De wachters ontwaken!
+229091	<Kerker> De juiste steen! De %s ontwaakt!
+229092	<Kerker> Fase 2: Versla de %s.
+229093	De klok trilt nog na. Klaar over %s.
+229094	<Kerker> %s heeft de klok geluid. De echo wijst naar de juiste steen!
+229095	<Kerker> %s heeft de klok geluid! Het ijspantser versplintert, maar de %s is razend!
+229096	<Kerker> %s heeft de klok geluid! Het Vorsteffect van iedereen is gereset, jullie schade is maximaal... maar het gelui wekt de sneeuwpoppen!
+229097	De klok is stijf bevroren. Hij zal niet meer luiden.
+229098	<Kerker> De %s schudt zijn takken. Overal vallen cadeaus!
+229099	<Kerker> De %s roept zijn wortels! Hij is immuun tot ze allemaal dood zijn!
+229100	<Kerker> De wortels zijn weg! De %s is weer kwetsbaar!
+229101	<Kerker> De %s roept zijn leger!
+229102	<Kerker> De %s verschuilt zich in een ijspantser! Luid de klok om het te verbrijzelen!
+229103	<Kerker> De %s heeft de klok bevroren! Hij kan niet meer luiden en het Vorsteffect stijgt nu veel sneller!
+229104	<Kerker> De klok slaat... de %s ontwaakt!
+229105	<Kerker> De %s verschijnt over %s.
+229106	<Kerker> De %s is verschenen!
+229107	<Kerker> Fase 3: Versla de %s.
+229108	<Kerker> Pas op voor zijn Vorstschot! Drink warme chocolademelk terwijl hij het voorbereidt om de groep te beschermen.
+229109	<Kerker> De %s laadt een Vorstschot op! Drink warme chocolademelk!
+229110	<Kerker> Het Vorstschot spat uiteen op de warmte. De groep is beschermd!
+229111	<Kerker> Het Vorstschot raakt de groep! Jullie loop- en aanvalssnelheid daalt een tijdje sterk!
+229112	[Kerker] De groep van %s heeft `%s` voltooid in %s.
+229113	[Kerker] %s heeft `%s` alleen voltooid in %s.
+229114	[Kerker] %s heeft `%s` voltooid in %s.
+229115	<Kerker> Jullie kunnen deze kerker %s lang niet opnieuw betreden.
+229116	<Kerker> Je kunt deze kerker %s lang niet opnieuw betreden.
+229117	<Kerker> De %s is gevallen! Het hart van de klok is vrij!
+229118	<Kerker> Klik op de %s om jullie beloning te krijgen!
+229119	<Kerker> Jullie waren snel genoeg! Open de bonusverdieping bij de %s.
+229120	<Kerker> Jullie worden over %s naar buiten geteleporteerd.
+229121	De %s is gevallen.
+229122	Wat wil je doen?[ENTER]
+229123	Mijn beloning pakken
+229124	De bonusverdieping betreden
+229125	De kerker verlaten
+229126	Sluiten
+229127	Je hebt je beloning al ontvangen.
+229128	<Kerker> %s heeft de bonusverdieping geopend! Vernietig alle stenen binnen %s!
+229129	<Kerker> Vernietigde bonusstenen: %d/%d.
+229130	<Kerker> Alle bonusstenen vernietigd! Jullie worden over %s naar buiten geteleporteerd.
+229131	<Kerker> De bonustijd is voorbij.
+229132	<Kerker> De speler '%s' heeft de kerker verlaten.
+229133	Hallo, %s.
+229134	De kerker openen
+229135	De kerker sluiten
+229136	De wachttijd resetten
+229137	Niets, bedankt
+229138	Alleen voor jou of voor je hele groep?[ENTER]
+229139	Voor mijn hele groep
+229140	Voor mij
+229141	Ik heb me bedacht
+229142	Wil je de kerker betreden?[ENTER]
+229143	Ja, zeker
+229144	Nee, bedankt
+229145	Ik kan dit niet in de kerker gebruiken.
+229146	Je kunt de kerker al betreden.
+229147	De wachttijd is met succes gereset.
+229148	<Kerker> Resterende tijd: %s.
+229149	<Kerker> De tijd is om. Jullie worden uit de kerker geteleporteerd.
+229150	<Kerker> Jullie worden uit de kerker geteleporteerd.
+229151	<Kerker> Vorsteffect gestegen! (Vorsteffect: %d/%d) Je schade: -%d%%

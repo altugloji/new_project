@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Hongerige Bruine Beer
 5208	Tijger
 5209	Witte Tijger
+5735	Wantenbeuker
+5736	IJspegelschutter
+5737	Mutsplunderaar
+5738	Hogehoed-zwaardvechter
+5739	Cadeaudoosdemon
+5740	Zuurstok-ent
+5741	IJsknots-vermorzelaar
+5742	Sterrenkroon-ent
+5743	Vorstkroon-kolos
+5744	Vorstklok-koning
 6001	Sintel Vlamspook
 6002	Sintel Vlamtijger
 6003	Sintel Vlam
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Sung Ma Invasieportaal
 8645	Sung Ma Invasieportaal
 8646	Sung Ma Invasieportaal
+8888	Metin van de Kerstbal
+8889	Metin van de Cadeaus
+8890	Metin van het Snoep
+8891	Metin v.h. Rode Cadeau
+8892	Metin v.h. Gouden Cadeau
 9001	Wapen Winkeleigenaar
 9002	Pantser Winkeleigenaar
 9003	Algemene Winkel
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Wind Krachtbloem
 9106	Aarde Krachtbloem
 9107	Duisternis Krachtbloem
+9720	Kerkerwachter
+9721	Beloningskist
+9722	Klokkentoren
+9723	Bevroren klokkentoren
 10001	Yayang_Gebied 4002 8995
 10002	Yongan_Gebied 4503 9050
 10003	Bokjung_Gebied 1118 2161

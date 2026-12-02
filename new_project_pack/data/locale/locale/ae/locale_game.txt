@@ -4003,3 +4003,8 @@ GLOBAL_RANKING_AZRAIL_COUNT	оЪсь квбЧЦэс
 GLOBAL_RANKING_GENERAL_COUNT	оЪсь ЧсЬфбЧс
 GLOBAL_RANKING_CADI_COUNT	оЪсь ЧсгЧЭбЩ
 GLOBAL_RANKING_EJDER_COUNT	оЪсь ЧсЪфэф
+FROST_TITLE	ЪУЫэб Чсеоэк
+FROST_LEVEL	ЪУЫэб Чсеоэк: %d/%d
+FROST_DAMAGE	жббп: -%d%%
+FROST_VISUAL	псуЧ ЧбЪнк осј жббп. Яујб ЧсхЯЧэЧ Уц Чобк ЧсЬбг Уц ЧдбШ Хпгэб Чсеоэк.
+CAST_BAR_FROST_SHOT	исоЩ Чсеоэк

@@ -13448,3 +13448,154 @@
 90311	Objeto necesario
 90312	No tienes suficiente Yang.
 90313	¡Felicidades! Tu caballo subió de nivel.
+229001	Gruta de las Campanas de Invierno
+229002	GM: Gruta de las Campanas de Invierno
+229003	Recoger Chocolate Caliente
+229004	%d s
+229005	%d min
+229006	%d min %d s
+229007	%d h
+229008	%d h %d min
+229009	La mazmorra está en mantenimiento.[ENTER]Espera a que un GM anuncie su reapertura.[ENTER]
+229010	Para solicitar el acceso a la mazmorra[ENTER]debes estar en el mapa correcto.[ENTER]
+229011	Mapa correcto: %s.[ENTER]
+229012	Para solicitar el acceso a la mazmorra[ENTER]debes abandonar el grupo.[ENTER]
+229013	Para solicitar el acceso a la mazmorra[ENTER]debes ser el líder del grupo.[ENTER]
+229014	Para solicitar el acceso a la mazmorra, todos los[ENTER]miembros deben estar conectados y cerca de mí.[ENTER]
+229015	Para solicitar el acceso a la mazmorra, el grupo[ENTER]necesita al menos %d miembros.[ENTER]
+229016	Para solicitar el acceso a la mazmorra[ENTER]debes formar parte de un grupo.[ENTER]
+229017	Estado de la mazmorra:
+229018	- Las entradas están cerradas.[ENTER]
+229019	- Las entradas están abiertas.[ENTER]
+229020	La mazmorra ha sido cerrada.[ENTER]
+229021	La mazmorra ha sido abierta.[ENTER]
+229022	Los tiempos de espera de tu grupo[ENTER]se han restablecido.[ENTER]
+229023	El tiempo de espera se ha restablecido.[ENTER]
+229024	Nivel mínimo: %d, nivel máximo: %d
+229025	Tras comerciar debes esperar 10 segundos
+229026	Cada miembro necesita %dx %s
+229027	Necesitas %dx %s
+229028	Requisitos:
+229029	1. Sin restricciones.[ENTER]
+229030	[ENTER]El grupo cumple todos los requisitos.[ENTER]
+229031	[ENTER]Estos miembros no cumplen los requisitos:
+229032	[ENTER]Cumples todos los requisitos.[ENTER]
+229033	[ENTER]No cumples los siguientes requisitos:
+229034	[Aviso de mazmorra]: %s y su grupo han entrado en `%s`.
+229035	[Aviso de mazmorra] %s ha entrado en `%s`.
+229036	[Aviso de mazmorra] %s ha entrado en `%s` en solitario.
+229037	Estos miembros han completado la mazmorra[ENTER]hace poco y deben esperar un poco más:[ENTER]
+229038	Has completado la mazmorra hace poco.[ENTER]Debes esperar un poco más.[ENTER]
+229039	Tiempo restante: %s.[ENTER]
+229040	No puedo usar esto fuera de la mazmorra.
+229041	Aquí no hay Efecto de Escarcha, esto no sirve de nada.
+229042	No tienes Efecto de Escarcha, tu daño ya está al máximo.
+229043	Entras en calor: el Efecto de Escarcha ha desaparecido, ¡tu daño vuelve a estar al máximo!
+229044	Entras en calor: Efecto de Escarcha reducido, tu daño aumenta. (Efecto de Escarcha: %d)
+229045	Regalo rojo: Efecto de Escarcha -%d, ¡tu daño aumenta! (Efecto de Escarcha: %d)
+229046	Regalo dorado con suerte: Efecto de Escarcha -%d, ¡tu daño aumenta! (Efecto de Escarcha: %d)
+229047	<Mazmorra> ¡%s ha tenido suerte con un regalo dorado, Efecto de Escarcha reducido!
+229048	Carbón en el regalo dorado: Efecto de Escarcha +%d, ¡tu daño baja! (Efecto de Escarcha: %d)
+229049	<Mazmorra> ¡%s ha encontrado carbón en un regalo dorado, Efecto de Escarcha aumentado!
+229050	<Mazmorra> ¡%d regalo(s) no se destruyeron a tiempo y se congelaron! Efecto de Escarcha de todos +%d, vuestro daño baja.
+229051	Ya tienes suficiente Chocolate Caliente.[ENTER]Bébetelo primero en la gruta.[ENTER]
+229052	El chocolate todavía se está calentando.
+229053	Vuelve dentro de %s.[ENTER]
+229054	Toma, aquí tienes %d taza(s) de Chocolate Caliente.
+229055	Cada taza protege a tu grupo de un[ENTER]Disparo de Escarcha del %s.[ENTER]
+229056	Guárdalo para el Disparo de Escarcha del %s.
+229057	Ahora mismo no hay nada de lo que protegerse.
+229058	El grupo ya está protegido.
+229059	<Mazmorra> ¡%s ha bebido el Chocolate Caliente y ha protegido al grupo del Disparo de Escarcha!
+229060	<Mazmorra> Comienza en %s. Preparaos.
+229061	<Mazmorra> El jugador '%s' ha vuelto a la mazmorra.
+229062	Te damos la bienvenida de nuevo.
+229063	¡Esta instancia se cerrará pronto! ¡Recoge tu botín, rápido!
+229064	Tiempo restante: %s.
+229065	<Mazmorra> El jugador '%s' no cumplía todos los requisitos y ha sido expulsado de la mazmorra.
+229066	No se ha encontrado la instancia de la mazmorra.
+229067	Se te teletransportará fuera de la mazmorra.
+229068	Tenéis %s para completar la mazmorra.
+229069	<Mazmorra> La gruta se congela: el Efecto de Escarcha sube con el tiempo y reduce vuestro daño. ¡Destruid los regalos para bajarlo!
+229070	<Mazmorra> Fase 1: Las Cuevas Heladas
+229071	<Mazmorra> Matad a todos los monstruos para continuar.
+229072	<Mazmorra> ¡Terminad en menos de %s para desbloquear el piso extra!
+229073	<Mazmorra> ¡La campana está lista para volver a sonar!
+229074	<Mazmorra> Esta vez habéis sido demasiado lentos para el piso extra. ¡Terminad la mazmorra de todos modos!
+229075	<Mazmorra> ¡Han caído regalos! Destruir uno baja tu Efecto de Escarcha. Si se quedan demasiado tiempo, sube el de todos.
+229076	<Mazmorra> Monstruos restantes: %d
+229077	<Mazmorra> ¡Han aparecido %d x %s!
+229078	<Mazmorra> Fase 2: Destruidlos todos para recuperar los fragmentos del corazón de la campana.
+229079	<Mazmorra> ¡El %s está cubierto de hielo! Recibe un %d%% menos de daño.
+229080	<Mazmorra> ¡El %s esparce regalos robados por todas partes!
+229081	<Mazmorra> ¡Aliento gélido! Efecto de Escarcha de todos +%d, vuestro daño baja. ¡Los guardias acuden!
+229082	<Mazmorra> Fragmento del corazón de la campana recuperado (%d/%d).
+229083	<Mazmorra> ¡El %s despierta en el acantilado!
+229084	<Mazmorra> Fase 3: Derrotad al guardián del descenso.
+229085	<Mazmorra> ¡El camino de bajada se abre en %d segundos!
+229086	<Mazmorra> ¡La campana vuelve a estar entera! Solo una piedra guarda el camino: adivinad o tocad la campana.
+229087	<Mazmorra> Piso 2: La Plataforma de las Campanas de Invierno
+229088	<Mazmorra> Fase 1: Encontrad y destruid la piedra correcta.
+229089	<Mazmorra> Una piedra equivocada sube el Efecto de Escarcha de todos en +%d y llama a los guardias.
+229090	<Mazmorra> ¡Piedra equivocada! Efecto de Escarcha de todos +%d, vuestro daño baja. ¡Los guardias despiertan!
+229091	<Mazmorra> ¡La piedra correcta! ¡El %s despierta!
+229092	<Mazmorra> Fase 2: Derrotad al %s.
+229093	La campana aún tiembla. Lista en %s.
+229094	<Mazmorra> %s ha tocado la campana. ¡Su eco señala la piedra correcta!
+229095	<Mazmorra> ¡%s ha tocado la campana! ¡El caparazón de hielo se hace añicos, pero el %s monta en cólera!
+229096	<Mazmorra> ¡%s ha tocado la campana! El Efecto de Escarcha de todos vuelve a cero, vuestro daño está al máximo... ¡pero el tañido despierta a los muñecos de nieve!
+229097	La campana está congelada por completo. No volverá a sonar.
+229098	<Mazmorra> El %s sacude sus ramas. ¡Caen regalos por todas partes!
+229099	<Mazmorra> ¡El %s invoca sus raíces! ¡Es inmune hasta que todas mueran!
+229100	<Mazmorra> ¡Las raíces han desaparecido! ¡El %s vuelve a ser vulnerable!
+229101	<Mazmorra> ¡El %s llama a su ejército!
+229102	<Mazmorra> ¡El %s se esconde en un caparazón de hielo! ¡Tocad la campana para romperlo!
+229103	<Mazmorra> ¡El %s ha congelado la campana! Ya no se puede tocar y el Efecto de Escarcha subirá mucho más rápido.
+229104	<Mazmorra> La campana repica... ¡el %s despierta!
+229105	<Mazmorra> El %s aparece en %s.
+229106	<Mazmorra> ¡El %s ha aparecido!
+229107	<Mazmorra> Fase 3: Derrotad al %s.
+229108	<Mazmorra> ¡Cuidado con su Disparo de Escarcha! Bebed un Chocolate Caliente mientras lo prepara para proteger al grupo.
+229109	<Mazmorra> ¡El %s prepara un Disparo de Escarcha! ¡Bebed un Chocolate Caliente!
+229110	<Mazmorra> El Disparo de Escarcha se deshace contra el calor. ¡El grupo está protegido!
+229111	<Mazmorra> ¡El Disparo de Escarcha alcanza al grupo! ¡Vuestra velocidad de movimiento y ataque cae mucho durante un rato!
+229112	[Mazmorra] %s y su grupo han completado `%s` en %s.
+229113	[Mazmorra] %s ha completado `%s` en solitario en %s.
+229114	[Mazmorra] %s ha completado `%s` en %s.
+229115	<Mazmorra> Ninguno de vosotros podrá volver a entrar en esta mazmorra durante %s.
+229116	<Mazmorra> No podrás volver a entrar en esta mazmorra durante %s.
+229117	<Mazmorra> ¡El %s ha caído! ¡El corazón de la campana es libre!
+229118	<Mazmorra> ¡Haced clic en el %s para recibir vuestra recompensa!
+229119	<Mazmorra> ¡Habéis sido lo bastante rápidos! Abrid el piso extra en el %s.
+229120	<Mazmorra> Se os teletransportará fuera en %s.
+229121	El %s ha caído.
+229122	¿Qué quieres hacer?[ENTER]
+229123	Recoger mi recompensa
+229124	Entrar en el piso extra
+229125	Salir de la mazmorra
+229126	Cerrar
+229127	Ya has recibido tu recompensa.
+229128	<Mazmorra> ¡%s ha abierto el piso extra! ¡Destruid todas las piedras en %s!
+229129	<Mazmorra> Piedras extra destruidas: %d/%d.
+229130	<Mazmorra> ¡Todas las piedras extra destruidas! Se os teletransportará fuera en %s.
+229131	<Mazmorra> El tiempo extra ha terminado.
+229132	<Mazmorra> El jugador '%s' ha abandonado la mazmorra.
+229133	Hola, %s.
+229134	Abrir la mazmorra
+229135	Cerrar la mazmorra
+229136	Restablecer el tiempo de espera
+229137	Nada, gracias
+229138	¿Solo para ti o para todo tu grupo?[ENTER]
+229139	Para todo mi grupo
+229140	Para mí
+229141	He cambiado de idea
+229142	¿Quieres entrar en la mazmorra?[ENTER]
+229143	Sí, claro
+229144	No, gracias
+229145	No puedo usar esto dentro de la mazmorra.
+229146	Ya puedes entrar en la mazmorra.
+229147	El tiempo de espera se ha restablecido correctamente.
+229148	<Mazmorra> Tiempo restante: %s.
+229149	<Mazmorra> Se ha acabado el tiempo. Se os teletransportará fuera de la mazmorra.
+229150	<Mazmorra> Se os está teletransportando fuera de la mazmorra.
+229151	<Mazmorra> ¡El Efecto de Escarcha aumenta! (Efecto de Escarcha: %d/%d) Tu daño: -%d%%

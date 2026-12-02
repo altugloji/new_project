@@ -23,6 +23,9 @@
 #include "sectree_manager.h"
 #include "locale_service.h"
 #endif
+#ifdef ENABLE_DUNGEON_AFFECT_ALL
+#include "affect.h"
+#endif
 
 #undef sys_err
 #ifndef __WIN32__
@@ -1773,6 +1776,246 @@ namespace quest
 	}
 #endif
 
+#ifdef ENABLE_DUNGEON_BIG_NOTICE
+	// d.big_notice(text)  -  alias: d.notice_big(text)
+	//   Big banner for every PC inside the current dungeon instance (CHAT_TYPE_BIG_NOTICE).
+	//   No-op when there is no current dungeon (e.g. a server_timer without d.select).
+	ALUA(dungeon_big_notice)
+	{
+		if (!lua_isstring(L, 1))
+			return 0;
+
+		CQuestManager& q = CQuestManager::instance();
+		const LPDUNGEON pDungeon = q.GetCurrentDungeon();
+
+		if (pDungeon)
+			pDungeon->BigNotice(lua_tostring(L, 1));
+		return 0;
+	}
+#endif
+
+#ifdef ENABLE_DUNGEON_UNIQUE_EFFECT
+	// d.unique_effect(unique_key, mse_path)
+	//   Plays a client .mse on the unique mob/NPC for every player who sees it.
+	//   Uses the existing SpecificEffectPacket (HEADER_GC_SPECIFIC_EFFECT), so the client needs no change.
+	//   Returns true if the unique was found.
+	ALUA(dungeon_unique_effect)
+	{
+		if (!lua_isstring(L, 1) || !lua_isstring(L, 2))
+			return 0;
+
+		CQuestManager& q = CQuestManager::instance();
+		LPDUNGEON pDungeon = q.GetCurrentDungeon();
+
+		if (!pDungeon)
+			return 0;
+
+		const char* key = lua_tostring(L, 1);
+		const char* effect_file = lua_tostring(L, 2);
+
+		DWORD vid = pDungeon->GetUniqueVid(key);
+		if (vid == 0)
+		{
+			sys_err("QUEST: Cannot find unique mob: %s", key);
+			lua_pushboolean(L, false);
+			return 1;
+		}
+
+		LPCHARACTER ch = CHARACTER_MANAGER::instance().Find(vid);
+		if (ch)
+		{
+			ch->SpecificEffectPacket(effect_file);
+			lua_pushboolean(L, true);
+		}
+		else
+		{
+			sys_err("QUEST: Cannot find unique vid: %u", vid);
+			lua_pushboolean(L, false);
+		}
+
+		return 1;
+	}
+#endif
+
+#ifdef ENABLE_DUNGEON_UNIQUE_MOTION
+	// d.unique_motion(unique_key [, special_index])
+	//   Plays a SPECIAL motion of the unique mob/NPC for every player who sees it.
+	//   special_index: 0 = SPECIAL, 1 = SPECIAL1, ... 5 = SPECIAL5 (lines in the race motlist.txt)
+	//   Uses the same move packet as monster skills (FUNC_MOB_SKILL), so the client needs no C++ change.
+	//   Returns true if the packet was sent.
+	ALUA(dungeon_unique_motion)
+	{
+		if (!lua_isstring(L, 1))
+		{
+			lua_pushboolean(L, false);
+			return 1;
+		}
+
+		LPDUNGEON pDungeon = CQuestManager::instance().GetCurrentDungeon();
+		if (!pDungeon)
+		{
+			lua_pushboolean(L, false);
+			return 1;
+		}
+
+		int specialIndex = lua_isnumber(L, 2) ? static_cast<int>(lua_tonumber(L, 2)) : 0;
+		if (specialIndex < 0 || specialIndex > 5)
+			specialIndex = 0;
+
+		const DWORD vid = pDungeon->GetUniqueVid(lua_tostring(L, 1));
+		LPCHARACTER ch = vid ? CHARACTER_MANAGER::instance().Find(vid) : nullptr;
+		if (!ch || ch->IsPC() || ch->IsDead())
+		{
+			lua_pushboolean(L, false);
+			return 1;
+		}
+
+		ch->SendMovePacket(FUNC_MOB_SKILL, static_cast<BYTE>(specialIndex), ch->GetX(), ch->GetY(), 0, get_dword_time());
+		lua_pushboolean(L, true);
+		return 1;
+	}
+#endif
+
+#ifdef ENABLE_DUNGEON_AFFECT_ALL
+	// d.add_affect_all(apply_type, value, seconds [, is_pct])
+	//   apply_type : APPLY_* number (same as d.change_bonus, e.g. 7 = attack speed, 8 = movement speed)
+	//   value      : flat value, or percent of the player's current value when is_pct = 1 (-70 = -70 %)
+	//   seconds    : duration, the affect expires by itself
+	//   is_pct     : 0/false = flat (default), 1/true = percent
+	// Every living player in the dungeon instance gets it. Applying again refreshes it (no stacking).
+	struct FAddAffectAll
+	{
+		BYTE	point;
+		long	value;
+		long	duration;
+		bool	isPct;
+
+		void operator()(LPCHARACTER ch) const
+		{
+			if (!ch || !ch->IsPC() || ch->IsDead())
+				return;
+
+			long delta = value;
+			if (isPct)
+			{
+				// Percent of the value WITHOUT our own previous affect, so refreshing never compounds.
+				const CAffect* pkOld = ch->FindAffect(AFFECT_DUNGEON_TIMED, point);
+				const long base = ch->GetPoint(point) - (pkOld ? pkOld->lApplyValue : 0);
+				delta = base * value / 100;
+			}
+
+			if (delta == 0)
+				return;
+
+			ch->AddAffect(AFFECT_DUNGEON_TIMED, point, delta, AFF_NONE, duration, 0, true, true);
+		}
+	};
+
+	ALUA(dungeon_add_affect_all)
+	{
+		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3))
+		{
+			sys_err("dungeon_add_affect_all: need (apply_type, value, seconds [, is_pct])");
+			return 0;
+		}
+
+		LPDUNGEON pDungeon = CQuestManager::instance().GetCurrentDungeon();
+		if (!pDungeon)
+			return 0;
+
+		const int applyType = static_cast<int>(lua_tonumber(L, 1));
+		if (applyType < 1 || applyType >= MAX_APPLY_NUM)
+		{
+			sys_err("dungeon_add_affect_all: apply_type %d out of range", applyType);
+			return 0;
+		}
+
+		long duration = static_cast<long>(lua_tonumber(L, 3));
+		if (duration < 1)
+			duration = 1;
+
+		bool isPct = false;
+		if (lua_isboolean(L, 4))
+			isPct = lua_toboolean(L, 4) != 0;
+		else if (lua_isnumber(L, 4))
+			isPct = lua_tonumber(L, 4) != 0;
+
+		FAddAffectAll f;
+		f.point = aApplyInfo[applyType].bPointType;
+		f.value = static_cast<long>(lua_tonumber(L, 2));
+		f.duration = duration;
+		f.isPct = isPct;
+		pDungeon->ForEachMember(f);
+		return 0;
+	}
+
+	// d.remove_affect_all()  - removes every d.add_affect_all affect from every player in the dungeon
+	struct FRemoveAffectAll
+	{
+		void operator()(LPCHARACTER ch) const
+		{
+			if (ch && ch->IsPC())
+				ch->RemoveAffect(AFFECT_DUNGEON_TIMED);
+		}
+	};
+
+	ALUA(dungeon_remove_affect_all)
+	{
+		LPDUNGEON pDungeon = CQuestManager::instance().GetCurrentDungeon();
+		if (!pDungeon)
+			return 0;
+
+		FRemoveAffectAll f;
+		pDungeon->ForEachMember(f);
+		return 0;
+	}
+#endif
+
+#ifdef ENABLE_FROST_SYSTEM
+	// Frost helpers for every player inside the current dungeon instance.
+	// mode: 0 = pulse (+1 with big notice), 1 = add n, 2 = remove n, 3 = clear (stacks 0, system stays on), 4 = reset (system off)
+	struct FFrostAll
+	{
+		int mode;
+		int value;
+
+		void operator()(LPCHARACTER ch) const
+		{
+			if (!ch || !ch->IsPC())
+				return;
+
+			switch (mode)
+			{
+				case 0: ch->FrostPulse(); break;
+				case 1: ch->FrostAddStacks(value); break;
+				case 2: ch->FrostRemoveStacks(value); break;
+				case 3: ch->FrostSetStacks(0); break;
+				case 4: ch->FrostReset(); break;
+				default: break;
+			}
+		}
+	};
+
+	static int dungeon_frost_for_all(lua_State* L, int mode)
+	{
+		LPDUNGEON pDungeon = CQuestManager::instance().GetCurrentDungeon();
+		if (!pDungeon)
+			return 0;
+
+		FFrostAll f;
+		f.mode = mode;
+		f.value = lua_isnumber(L, 1) ? static_cast<int>(lua_tonumber(L, 1)) : 1;
+		pDungeon->ForEachMember(f);
+		return 0;
+	}
+
+	ALUA(dungeon_frost_pulse_all)	{ return dungeon_frost_for_all(L, 0); }
+	ALUA(dungeon_frost_add_all)		{ return dungeon_frost_for_all(L, 1); }
+	ALUA(dungeon_frost_remove_all)	{ return dungeon_frost_for_all(L, 2); }
+	ALUA(dungeon_frost_clear_all)	{ return dungeon_frost_for_all(L, 3); }
+	ALUA(dungeon_frost_reset_all)	{ return dungeon_frost_for_all(L, 4); }
+#endif
+
 	void RegisterDungeonFunctionTable()
 	{
 		luaL_reg dungeon_functions[] =
@@ -1810,6 +2053,12 @@ namespace quest
 			{ "unique_set_hp",		dungeon_unique_set_hp	},
 			{ "unique_set_maxhp",		dungeon_unique_set_maxhp},
 			{ "get_unique_vid",		dungeon_get_unique_vid},
+#ifdef ENABLE_DUNGEON_UNIQUE_EFFECT
+			{ "unique_effect",		dungeon_unique_effect	},
+#endif
+#ifdef ENABLE_DUNGEON_UNIQUE_MOTION
+			{ "unique_motion",		dungeon_unique_motion	},
+#endif
 			{ "get_kill_stone_count",	dungeon_get_kill_stone_count},
 			{ "get_kill_mob_count",		dungeon_get_kill_mob_count},
 			{ "is_use_potion",		dungeon_is_use_potion	},
@@ -1859,6 +2108,21 @@ namespace quest
 			{ "select",			dungeon_select		},
 			{ "find",			dungeon_find		},
 			{ "notice",			dungeon_notice		},
+#ifdef ENABLE_DUNGEON_BIG_NOTICE
+			{ "big_notice",		dungeon_big_notice	},
+			{ "notice_big",		dungeon_big_notice	},	// alias
+#endif
+#ifdef ENABLE_DUNGEON_AFFECT_ALL
+			{ "add_affect_all",		dungeon_add_affect_all		},
+			{ "remove_affect_all",	dungeon_remove_affect_all	},
+#endif
+#ifdef ENABLE_FROST_SYSTEM
+			{ "frost_pulse_all",	dungeon_frost_pulse_all		},
+			{ "frost_add_all",		dungeon_frost_add_all		},
+			{ "frost_remove_all",	dungeon_frost_remove_all	},
+			{ "frost_clear_all",	dungeon_frost_clear_all		},
+			{ "frost_reset_all",	dungeon_frost_reset_all		},
+#endif
 			{ "setqf",			dungeon_set_quest_flag	},
 			{ "all_near_to",	dungeon_all_near_to	},
 			{ "set_warp_location",	dungeon_set_warp_location	},

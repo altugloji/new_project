@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	Het event is momenteel gesloten.
 LUCKYDRAW_TIME_HEADER	Resterende tijd
 LUCKYDRAW_YANG_NEEDED	Vereiste Yang:
 LUCKYDRAW_WINNER_TICKETS	%s (%s tickets)
+FROST_TITLE	Vorsteffect
+FROST_LEVEL	Vorsteffect: %d/%d
+FROST_DAMAGE	Je schade: -%d%%
+FROST_VISUAL	Hoe hoger het is, hoe minder schade je doet. Vernietig cadeaus, luid de klok of drink een Vorstelixer.
+CAST_BAR_FROST_SHOT	Vorstschot

@@ -1,0 +1,1053 @@
+quest winterbellgrotto_zone begin
+	state start begin
+		--**
+		--** Login: Security checks, setting flags, dungeon initialization and timers.
+		--**
+		when login begin
+			local data = WinterBellGrotto.GetData();
+			local outside_data = data["outside_data"];
+			local outside_index = outside_data["indexes"][pc.get_empire()];
+			local outside_base = outside_data["positions"]["bases"][pc.get_empire()];
+			local outside_pos = outside_data["positions"]["locals"][pc.get_empire()];
+
+			if (WinterBellGrotto.InDungeon()) then
+				pc.set_warp_location(outside_index, outside_base["x"] + outside_pos["x"], outside_base["y"] + outside_pos["y"]);
+
+				if (d.getf("block_rejoin") == 1) then
+					d.exit();
+					return;
+				end -- if
+
+				if (d.getf("initialized") == 0) then
+					d.setf("initialized", 1);
+
+					d.notice(LC(229060, WinterBellGrotto.TimeText(data["starting_time"]))) -- <Dungeon> Starting in %s. Get ready.
+					server_timer("winterbellgrotto_start", data["starting_time"], d.get_map_index());
+				end -- if/else
+
+				-- Send the entrance timer as soon as they enter the instance, it will update every time they rejoin, but ultimately this is just a fallback case.
+				-- The real timer gets applied when they kill the final boss.
+				if (is_valid_num_field(data["entrance_timer"])) then
+					pc.setf(data["dungeon_name"]["quest"], "entrance_timer", get_time() + data["entrance_timer"]);
+				end -- if
+
+				local player_online_qf = string.format("player_online_%d", pc.get_player_id());
+				if (d.getf(player_online_qf) == 0) then
+					d.setf(player_online_qf, 1);
+					d.setf("dungeon_members_num", d.getf("dungeon_members_num")+1); -- You can be in a party and still enter the dungeon alone
+				end -- if
+
+				local player_status_qf = string.format("player_status_%d", pc.get_player_id());
+				if (d.getf(player_status_qf) == 0) then
+					d.setf(player_status_qf, 1);
+					d.setf("dungeon_members_tot", d.getf("dungeon_members_tot")+1);
+				end -- if
+
+				local player_rejoin_qf = string.format("logout_time_%d", pc.get_player_id());
+				local restore_frost = false;
+				if (d.getf(player_rejoin_qf) > 0) then
+					restore_frost = true;
+					d.setf(player_rejoin_qf, 0);
+					d.setf(string.format("last_rejoin_time_%d", pc.get_player_id()), get_time());
+					d.setf(string.format("rejoin_time_limit_%d", pc.get_player_id()), 0);
+
+					if (d.getf("dungeon_expire_time") > 0) then
+						d.setf("dungeon_expire_time", 0);
+					end -- if
+
+					if (d.getf("dungeon_members_num") > 1) then
+						d.notice(LC(229061, pc.get_name())) -- <Dungeon> The player '%s' has rejoined the dungeon.
+					end -- if
+
+					big_notice(LC(229062)) -- Welcome back.
+					if (d.getf("dungeon_complete") == 1) then
+						if (is_valid_num_field(data["out_room"])) then
+							big_notice(LC(229063)) -- This instance will close soon! Pick up your item drops, quick!
+						end -- if
+					elseif (is_valid_num_field(data["time_out"])) then
+						big_notice(LC(229064, WinterBellGrotto.TimeText(d.getf("start_time") + data["time_out"] - get_time()))) -- Time remaining: %s.
+					end -- if/elseif
+				else
+					if (not WinterBellGrotto.CheckPlayerRequisites(false)) then
+						d.notice(LC(229065, pc.get_name())) -- <Dungeon> The player '%s' didn't meet all the requisites. Kicked out of the dungeon.
+						d.exit();
+						return;
+					end -- if
+
+					local ticket_data = data["ticket"];
+					if (is_valid_table_field(ticket_data) and is_valid_num_field(ticket_data["vnum"]) and (ticket_data["all"] or party.is_leader() or not party.is_party())) then
+						pc.remove_item(ticket_data["vnum"], ticket_data["count"]);
+					end -- if
+
+					-- START: Owsap's Dungeon info System V2
+					pc.setf(data["dungeon_name"]["quest"], "enter_time", get_time());
+					-- END: Owsap's Dungeon info System V2
+
+					local player_enabled_qf = string.format("enabled_%d", pc.get_player_id());
+					d.setf(player_enabled_qf, 1);
+
+					--d.notice(string.format("The player '%s' has joined the dungeon.", pc.get_name()))
+				end -- if/else
+
+				-- Frost: restore the stacks after a rejoin.
+				if (d.getf("dungeon_complete") == 1) then
+					pc.frost_reset();
+				else
+					WinterBellGrotto.BindFrost(restore_frost);
+				end -- if/else
+
+			elseif (WinterBellGrotto.InMap() and outside_index ~= data["inside_data"]["index"]) then
+				notice(LC(229066)) -- Dungeon Instance not found.
+				notice(LC(229067)) -- You'll be teleported outside the dungeon.
+				pc.warp((outside_base["x"] + outside_pos["x"]) * 100, (outside_base["y"] + outside_pos["y"]) * 100, outside_index);
+			end -- if/elseif
+		end -- when
+
+		--**
+		--** Server Timer: Dungeon start.
+		--**
+		when winterbellgrotto_start.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			d.setf("dungeon_floor", 1);
+			d.setf("dungeon_stage", 1);
+			d.setf("start_time", get_time());
+
+			local data = WinterBellGrotto.GetData();
+			if (is_valid_num_field(data["time_out"])) then
+				d.setf("dungeon_time_limit", d.getf("start_time") + data["time_out"]);
+				server_loop_timer("winterbellgrotto_time_out", data["time_out_step"], instance_index);
+				d.notice(LC(229068, WinterBellGrotto.TimeText(data["time_out"]))) -- You got %s of time to complete the dungeon.
+			end -- if
+
+			-- Frost
+			if (WinterBellGrotto.IsFrostEnabled()) then
+				server_loop_timer("winterbellgrotto_frost_pulse", data["frost"]["pulse_interval"]["floor1"], instance_index);
+			end -- if
+
+			-- Gifts
+			server_loop_timer("winterbellgrotto_gift_spawn", data["gift_data"]["spawn_interval"], instance_index);
+			server_loop_timer("winterbellgrotto_gift_check", data["phase_check_interval"], instance_index);
+
+			-- Stage 1: monsters
+			d.regen_file(string.format("%s/%s", data["regen_path"], data["1floor_regen"]));
+			server_loop_timer("winterbellgrotto_1floor_monster_check", data["phase_check_interval"], instance_index);
+
+			-- Bonus floor: tell the players about the time limit
+			local bonus = data["bonus_floor"];
+			if (bonus["enabled"] == 1) then
+				server_timer("winterbellgrotto_bonus_window", bonus["time_limit"], instance_index);
+			end -- if
+
+			d.big_notice(LC(229069)) -- <Dungeon> The Winterbells Grotto is freezing. Destroy the gifts to stay warm!
+			d.notice(LC(229070)) -- <Dungeon> Stage 1: The Frozen Caves
+			d.notice(LC(229071)) -- <Dungeon> Kill all the monsters to proceed.
+			if (bonus["enabled"] == 1) then
+				d.notice(LC(229072, WinterBellGrotto.TimeText(bonus["time_limit"]))) -- <Dungeon> Finish within %s to unlock the bonus floor!
+			end -- if
+		end -- when
+
+		--**
+		--** Server Timer: The bell can ring again.
+		--**
+		when winterbellgrotto_bell_ready.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			if (d.getf("dungeon_complete") == 1 or d.getf("bell_frozen") == 1) then
+				return;
+			end -- if
+
+			d.notice(LC(229073)) -- <Dungeon> The bell is ready to ring again!
+		end -- when
+
+		--**
+		--** Server Timer: Bonus floor time limit reached.
+		--**
+		when winterbellgrotto_bonus_window.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			if (d.getf("dungeon_complete") == 1) then
+				return;
+			end -- if
+
+			d.notice(LC(229074)) -- <Dungeon> Too slow for the bonus floor this time. Finish the dungeon anyway!
+		end -- when
+
+		--**
+		--** Server Timer: Frost pulse (+1 stack for every living player).
+		--**
+		when winterbellgrotto_frost_pulse.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			if (not WinterBellGrotto.IsFrostEnabled()) then
+				clear_server_timer("winterbellgrotto_frost_pulse", instance_index);
+				return;
+			end -- if
+
+			if (d.getf("dungeon_complete") == 1) then
+				return;
+			end -- if
+
+			d.frost_pulse_all();
+		end -- when
+
+		--**
+		--** Server Timer: Random gift drop.
+		--**
+		when winterbellgrotto_gift_spawn.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			if (d.getf("descending") == 1 or d.getf("dungeon_complete") == 1) then
+				return;
+			end -- if
+
+			WinterBellGrotto.SpawnRandomGifts();
+			d.notice(LC(229075)) -- <Dungeon> Gifts have fallen! Destroy them before they freeze over.
+		end -- when
+
+		--**
+		--** Server Timer: Gift expiration.
+		--**
+		when winterbellgrotto_gift_check.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			WinterBellGrotto.CheckGifts();
+		end -- when
+
+		--**
+		--** Kill: Gift (the player who destroyed it gets the effect).
+		--**
+		when kill with WinterBellGrotto.InDungeon() and npc.get_race() == WinterBellGrotto.GetData()["gift_data"]["normal"]["vnum"] begin
+			WinterBellGrotto.OpenGift(false);
+		end -- when
+
+		when kill with WinterBellGrotto.InDungeon() and npc.get_race() == WinterBellGrotto.GetData()["gift_data"]["golden"]["vnum"] begin
+			WinterBellGrotto.OpenGift(true);
+		end -- when
+
+		--**
+		--** Server Timer: First floor monster presence check.
+		--**
+		when winterbellgrotto_1floor_monster_check.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			-- Gifts are stones too, don't count them.
+			local monster_count = d.count_monster() - d.getf("gifts_alive");
+			if (monster_count > 0) then
+				-- Help the players find the last ones (only when the number changes)
+				local show_limit = WinterBellGrotto.GetData()["show_remaining_monsters"];
+				if (monster_count ~= d.getf("last_remaining_monsters") and (is_test_server() or monster_count <= show_limit)) then
+					d.setf("last_remaining_monsters", monster_count);
+					d.notice(LC(229076, monster_count)) -- <Dungeon> Remaining monsters: %d
+				end -- if
+				return;
+			end -- if
+
+			clear_server_timer("winterbellgrotto_1floor_monster_check", instance_index);
+			d.setf("dungeon_stage", 2);
+
+			-- Spawn the 3 frozen metin stones
+			local data = WinterBellGrotto.GetData();
+			local stones_data = data["1floor_stones_data"];
+			for index, stone_pos in ipairs(stones_data["positions"]) do
+				local stone_vid = d.spawn_mob_dir(stones_data["vnum"], stone_pos["x"], stone_pos["y"], stone_pos["dir"]);
+				d.set_unique(string.format("stone_%d", index), stone_vid);
+				d.setf(string.format("stone_vid_%d", index), stone_vid);
+			end -- for
+
+			server_loop_timer("winterbellgrotto_1floor_hp_check", 1, instance_index);
+
+			d.big_notice(LC(229077, table.getn(stones_data["positions"]), mob_name(stones_data["vnum"]))) -- <Dungeon> %d %s have appeared!
+			d.notice(LC(229078)) -- <Dungeon> Stage 2: Destroy them all to recover the shards of the bell's heart.
+		end -- when
+
+		--**
+		--** Server Timer: First floor HP checks (stone guards, boss phases).
+		--**
+		when winterbellgrotto_1floor_hp_check.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			if (d.getf("dungeon_floor") ~= 1) then
+				clear_server_timer("winterbellgrotto_1floor_hp_check", instance_index);
+				return;
+			end -- if
+
+			local data = WinterBellGrotto.GetData();
+
+			-- Stage 2: every stone hardens once (stoneskin)
+			if (d.getf("dungeon_stage") == 2) then
+				local stones_data = data["1floor_stones_data"];
+				for index = 1, table.getn(stones_data["positions"]) do
+					local stone_key = string.format("stone_%d", index);
+					local stoneskin_qf = string.format("stone_stoneskin_%d", index);
+					if (d.getf(stoneskin_qf) == 0 and d.getf(string.format("stone_dead_%d", index)) == 0 and d.unique_get_hp_perc(stone_key) <= stones_data["stoneskin_hp_percent"]) then
+						d.setf(stoneskin_qf, 1);
+						npc.set_vid_damage_mul(d.getf(string.format("stone_vid_%d", index)), stones_data["stoneskin_damage_mul"]);
+						d.notice(LC(229079, mob_name(stones_data["vnum"]), math.floor(100 - stones_data["stoneskin_damage_mul"] * 100 + 0.5))) -- <Dungeon> The %s is covered in ice! It takes %d%% less damage.
+					end -- if
+				end -- for
+				return;
+			end -- if
+
+			-- Stage 3: boss phases
+			if (d.getf("dungeon_stage") ~= 3 or d.is_unique_dead("boss")) then
+				return;
+			end -- if
+
+			local boss_data = data["1floor_boss_data"];
+			local boss_hp = d.unique_get_hp_perc("boss");
+
+			if (d.getf("boss_gifts_done") == 0 and boss_hp <= boss_data["gifts_hp_percent"]) then
+				d.setf("boss_gifts_done", 1);
+				WinterBellGrotto.SpawnGifts(boss_data["position"]["x"], boss_data["position"]["y"], boss_data["gifts_count"], boss_data["gifts_radius"], true);
+				d.big_notice(LC(229080, mob_name(boss_data["vnum"]))) -- <Dungeon> %s scatters stolen gifts around!
+			end -- if
+
+			if (d.getf("boss_frost_done") == 0 and boss_hp <= boss_data["frost_hp_percent"]) then
+				d.setf("boss_frost_done", 1);
+				if (WinterBellGrotto.IsFrostEnabled()) then
+					d.frost_add_all(boss_data["frost_add"]);
+				end -- if
+				d.regen_file(string.format("%s/%s", data["regen_path"], boss_data["wave_regen"]));
+				d.big_notice(LC(229081, boss_data["frost_add"])) -- <Dungeon> Icy Breath! Everyone gets +%d Frost and the guards rush in!
+			end -- if
+		end -- when
+
+		--**
+		--** Kill: First floor metin stones.
+		--**
+		when kill with WinterBellGrotto.InDungeon() and npc.get_race() == WinterBellGrotto.GetData()["1floor_stones_data"]["vnum"] and d.getf("dungeon_floor") == 1 and d.getf("dungeon_stage") == 2 begin
+			local data = WinterBellGrotto.GetData();
+			local stones_data = data["1floor_stones_data"];
+
+			-- Find which stone died (for its position and so its guards are not called anymore)
+			local stone_vid = npc.get_vid();
+			for index, stone_pos in ipairs(stones_data["positions"]) do
+				if (d.getf(string.format("stone_vid_%d", index)) == stone_vid) then
+					d.setf(string.format("stone_dead_%d", index), 1);
+					WinterBellGrotto.SpawnGifts(stone_pos["x"], stone_pos["y"], 1, 2, false); -- reward: always a normal (good) gift
+				end -- if
+			end -- for
+
+			d.setf("1floor_stones_destroyed", d.getf("1floor_stones_destroyed") + 1);
+			local stones_destroyed = d.getf("1floor_stones_destroyed");
+			local stones_total = table.getn(stones_data["positions"]);
+
+			if (stones_destroyed < stones_total) then
+				d.notice(LC(229082, stones_destroyed, stones_total)) -- <Dungeon> Shard of the bell's heart recovered (%d/%d).
+				return;
+			end -- if
+
+			-- All stones destroyed, spawn the boss
+			d.setf("dungeon_stage", 3);
+			local boss_data = data["1floor_boss_data"];
+			local boss_vid = d.spawn_mob_dir(boss_data["vnum"], boss_data["position"]["x"], boss_data["position"]["y"], boss_data["position"]["dir"]);
+			d.set_unique("boss", boss_vid);
+
+			d.notice(LC(229082, stones_destroyed, stones_total)) -- <Dungeon> Shard of the bell's heart recovered (%d/%d).
+			d.big_notice(LC(229083, mob_name(boss_data["vnum"]))) -- <Dungeon> %s awakens at the cliff!
+			d.notice(LC(229084)) -- <Dungeon> Stage 3: Defeat the guardian of the descent.
+		end -- when
+
+		--**
+		--** Kill: First floor boss.
+		--**
+		when kill with WinterBellGrotto.InDungeon() and npc.get_race() == WinterBellGrotto.GetData()["1floor_boss_data"]["vnum"] and d.getf("dungeon_floor") == 1 and d.getf("dungeon_stage") == 3 begin
+			local data = WinterBellGrotto.GetData();
+			local boss_data = data["1floor_boss_data"];
+
+			clear_server_timer("winterbellgrotto_1floor_hp_check", d.get_map_index());
+			d.setf("dungeon_stage", 4);
+			d.setf("descending", 1);
+
+			-- Kill every monster left on the floor (old gifts are removed first so they don't count as expired)
+			WinterBellGrotto.PurgeGifts();
+			d.clear_regen();
+			d.kill_all();
+
+			-- Last chance to warm up before the descent
+			WinterBellGrotto.SpawnGifts(boss_data["position"]["x"], boss_data["position"]["y"], boss_data["death_gifts_count"], boss_data["gifts_radius"], true);
+
+			local descend_data = data["descend_data"];
+			server_timer("winterbellgrotto_1floor_descend", descend_data["time"], d.get_map_index());
+
+			d.big_notice(LC(229085, descend_data["time"])) -- <Dungeon> The way down opens in %d seconds!
+		end -- when
+
+		--**
+		--** Server Timer: Descent to the main platform.
+		--**
+		when winterbellgrotto_1floor_descend.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			local data = WinterBellGrotto.GetData();
+
+			WinterBellGrotto.PurgeGifts();
+			clear_dungeon();
+
+			d.setf("dungeon_floor", 2);
+			d.setf("dungeon_stage", 1);
+			d.setf("descending", 0);
+
+			-- Jump all players to the main platform
+			local inside_base = data["inside_data"]["positions"]["base"];
+			local descend_pos = data["descend_data"]["position"];
+			d.jump_all(inside_base["x"] + descend_pos["x"], inside_base["y"] + descend_pos["y"]);
+
+			-- Faster Frost on the platform
+			WinterBellGrotto.SetFrostPulse(data["frost"]["pulse_interval"]["floor2"], instance_index);
+
+			-- The Winterbells bell (repaired with the 3 shards)
+			WinterBellGrotto.SpawnBell();
+
+			-- 4 stones, one of them is the right one
+			local stones_data = data["2floor_stones_data"];
+			d.setf("stone2_correct", number(1, table.getn(stones_data["positions"])));
+			for index, stone_pos in ipairs(stones_data["positions"]) do
+				local stone_vid = d.spawn_mob_dir(stones_data["vnum"], stone_pos["x"], stone_pos["y"], stone_pos["dir"]);
+				d.set_unique(string.format("stone2_%d", index), stone_vid);
+				d.setf(string.format("stone2_vid_%d", index), stone_vid);
+			end -- for
+
+			d.big_notice(LC(229086)) -- <Dungeon> The bell is whole again! Only one stone guards the way - guess, or ring the bell.
+			d.notice(LC(229087)) -- <Dungeon> Floor 2: The Winterbells Platform
+			d.notice(LC(229088)) -- <Dungeon> Stage 1: Find and destroy the right stone.
+			d.notice(LC(229089, stones_data["wrong_frost"])) -- <Dungeon> A wrong stone gives everyone +%d Frost and calls the guards.
+		end -- when
+
+		--**
+		--** Kill: Second floor stones (one is the right one).
+		--**
+		when kill with WinterBellGrotto.InDungeon() and npc.get_race() == WinterBellGrotto.GetData()["2floor_stones_data"]["vnum"] and d.getf("dungeon_floor") == 2 and d.getf("dungeon_stage") == 1 begin
+			local data = WinterBellGrotto.GetData();
+			local stones_data = data["2floor_stones_data"];
+
+			local stone_index = 0;
+			local stone_vid = npc.get_vid();
+			for index = 1, table.getn(stones_data["positions"]) do
+				if (d.getf(string.format("stone2_vid_%d", index)) == stone_vid) then
+					stone_index = index;
+				end -- if
+			end -- for
+
+			if (stone_index == 0) then
+				return;
+			end -- if
+
+			d.setf(string.format("stone2_dead_%d", stone_index), 1);
+
+			if (stone_index ~= d.getf("stone2_correct")) then
+				-- Wrong stone
+				if (WinterBellGrotto.IsFrostEnabled()) then
+					d.frost_add_all(stones_data["wrong_frost"]);
+				end -- if
+				d.regen_file(string.format("%s/%s", data["regen_path"], string.format(stones_data["wrong_regen"], stone_index)));
+				d.big_notice(LC(229090, stones_data["wrong_frost"])) -- <Dungeon> Wrong stone! Everyone gets +%d Frost and the guards awaken!
+				return;
+			end -- if
+
+			-- Right stone: remove the rest, clear the platform and wake the 2nd boss
+			for index = 1, table.getn(stones_data["positions"]) do
+				local stone_key = string.format("stone2_%d", index);
+				if (index ~= stone_index and not d.is_unique_dead(stone_key)) then
+					d.purge_unique(stone_key);
+				end -- if
+			end -- for
+
+			WinterBellGrotto.ClearPlatform();
+
+			d.setf("dungeon_stage", 2);
+			local boss_data = data["2floor_boss_data"];
+			local boss_vid = d.spawn_mob_dir(boss_data["vnum"], boss_data["position"]["x"], boss_data["position"]["y"], boss_data["position"]["dir"]);
+			d.set_unique("boss2", boss_vid);
+			d.setf("boss2_vid", boss_vid);
+
+			server_loop_timer("winterbellgrotto_2floor_hp_check", 1, d.get_map_index());
+
+			d.big_notice(LC(229091, mob_name(boss_data["vnum"]))) -- <Dungeon> The right stone! %s awakens!
+			d.notice(LC(229092, mob_name(boss_data["vnum"]))) -- <Dungeon> Stage 2: Defeat the %s.
+		end -- when
+
+		--**
+		--** Click: Winterbells bell.
+		--**   stones   -> shows the right stone (no Frost removal)
+		--**   shell    -> breaks the Frostbell King's ice shell
+		--**   anything else -> removes the Frost of the whole party + monster wave
+		--**
+		when 9722.click with WinterBellGrotto.InDungeon() and d.getf("dungeon_floor") == 2 and d.getf("dungeon_complete") == 0 begin
+			local data = WinterBellGrotto.GetData();
+			local bell_data = data["bell_data"];
+
+			-- The ice shell can always be shattered, even while the bell is cooling down.
+			if (d.getf("final_shell") ~= 1 and not WinterBellGrotto.IsBellReady()) then
+				syschat(LC(229093, WinterBellGrotto.TimeText(d.getf("bell_ready_time") - get_time()))) -- The bell is still trembling. Ready in %s.
+				return;
+			end -- if
+
+			-- 1) Stones: the echo shows the right one
+			if (d.getf("dungeon_stage") == 1 and d.getf("stone2_hint_used") == 0) then
+				d.setf("stone2_hint_used", 1);
+				WinterBellGrotto.RingBell();
+				d.unique_effect(string.format("stone2_%d", d.getf("stone2_correct")), bell_data["hint_effect"]);
+				d.big_notice(LC(229094, pc.get_name())) -- <Dungeon> %s rang the bell. Its echo points to the right stone!
+				return;
+			end -- if
+
+			-- 2) Frostbell King's ice shell
+			if (d.getf("final_shell") == 1) then
+				d.setf("final_shell", 0);
+				WinterBellGrotto.RingBell();
+
+				local final_data = data["final_boss_data"];
+				local final_vid = d.getf("final_vid");
+				npc.set_vid_damage_mul(final_vid, 1);
+				npc.set_vid_attack_mul(final_vid, final_data["shell_attack_mul"]);
+				d.big_notice(LC(229095, pc.get_name(), WinterBellGrotto.KingName())) -- <Dungeon> %s rang the bell! The ice shell shatters, but the %s is enraged!
+				return;
+			end -- if
+
+			-- 3) Warm up the whole party
+			WinterBellGrotto.RingBell();
+			if (WinterBellGrotto.IsFrostEnabled()) then
+				d.frost_clear_all();
+			end -- if
+			d.regen_file(string.format("%s/%s", data["regen_path"], bell_data["wave_regen"]));
+			d.big_notice(LC(229096, pc.get_name())) -- <Dungeon> %s rang the bell! The Frost is gone... but the chime wakes the snowmen!
+		end -- when
+
+		when 9723.click with WinterBellGrotto.InDungeon() begin
+			syschat(LC(229097)) -- The bell is frozen solid. It won't ring again.
+		end -- when
+
+		--**
+		--** Server Timer: Second floor HP checks (2nd boss, Frostbell King).
+		--**
+		when winterbellgrotto_2floor_hp_check.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			if (d.getf("dungeon_floor") ~= 2 or d.getf("dungeon_complete") == 1) then
+				clear_server_timer("winterbellgrotto_2floor_hp_check", instance_index);
+				return;
+			end -- if
+
+			local data = WinterBellGrotto.GetData();
+
+			-- Stage 2: 2nd boss
+			if (d.getf("dungeon_stage") == 2) then
+				if (d.is_unique_dead("boss2")) then
+					return;
+				end -- if
+
+				local boss_data = data["2floor_boss_data"];
+				local boss_hp = d.unique_get_hp_perc("boss2");
+
+				if (d.getf("boss2_gifts_done") == 0 and boss_hp <= boss_data["gifts_hp_percent"]) then
+					d.setf("boss2_gifts_done", 1);
+					WinterBellGrotto.SpawnGifts(boss_data["position"]["x"], boss_data["position"]["y"], boss_data["gifts_count"], boss_data["gifts_radius"], true);
+					d.big_notice(LC(229098, mob_name(boss_data["vnum"]))) -- <Dungeon> %s shakes its branches. Gifts fall everywhere!
+				end -- if
+
+				if (d.getf("boss2_roots_done") == 0 and boss_hp <= boss_data["roots_hp_percent"]) then
+					d.setf("boss2_roots_done", 1);
+					d.setf("boss2_immune", 1);
+					npc.set_vid_damage_mul(d.getf("boss2_vid"), 0.0001);
+					d.regen_file(string.format("%s/%s", data["regen_path"], boss_data["roots_regen"]));
+					d.big_notice(LC(229099, mob_name(boss_data["vnum"]))) -- <Dungeon> %s calls its roots! It is immune until they are all dead!
+					return;
+				end -- if
+
+				-- The wave is dead (only the boss itself is left)
+				if (d.getf("boss2_immune") == 1 and d.count_monster() - d.getf("gifts_alive") <= 1) then
+					d.setf("boss2_immune", 0);
+					npc.set_vid_damage_mul(d.getf("boss2_vid"), 1);
+					d.big_notice(LC(229100, mob_name(boss_data["vnum"]))) -- <Dungeon> The roots are gone! %s is vulnerable again!
+				end -- if
+				return;
+			end -- if
+
+			-- Stage 4: Frostbell King
+			if (d.getf("dungeon_stage") ~= 4 or d.is_unique_dead("final_boss")) then
+				return;
+			end -- if
+
+			local final_data = data["final_boss_data"];
+			local final_hp = d.unique_get_hp_perc("final_boss");
+
+			if (d.getf("final_wave_done") == 0 and final_hp <= final_data["wave_hp_percent"]) then
+				d.setf("final_wave_done", 1);
+				d.regen_file(string.format("%s/%s", data["regen_path"], final_data["wave_regen"]));
+				d.big_notice(LC(229101, WinterBellGrotto.KingName())) -- <Dungeon> The %s calls his army!
+			end -- if
+
+			if (d.getf("final_shell_done") == 0 and final_hp <= final_data["shell_hp_percent"]) then
+				d.setf("final_shell_done", 1);
+				d.setf("final_shell", 1);
+				npc.set_vid_damage_mul(d.getf("final_vid"), 0.0001);
+				d.big_notice(LC(229102, WinterBellGrotto.KingName())) -- <Dungeon> The %s hides in an ice shell! Ring the bell to shatter it!
+
+				-- Show the players where to run
+				local shell_effect = data["bell_data"]["shell_hint_effect"];
+				if (shell_effect ~= "" and d.getf("bell_frozen") == 0) then
+					d.unique_effect("bell", shell_effect);
+				end -- if
+			end -- if
+
+			-- Never freeze the bell while the ice shell is still up (the shell can only be broken by the bell).
+			if (d.getf("final_freeze_done") == 0 and d.getf("final_shell") == 0 and final_hp <= final_data["freeze_bell_hp_percent"]) then
+				d.setf("final_freeze_done", 1);
+				WinterBellGrotto.FreezeBell();
+				WinterBellGrotto.SetFrostPulse(data["frost"]["pulse_interval"]["frozen_bell"], instance_index);
+				d.big_notice(LC(229103, WinterBellGrotto.KingName())) -- <Dungeon> The %s froze the bell! The cold grows much faster now!
+			end -- if
+		end -- when
+
+		--**
+		--** Kill: Second boss.
+		--**
+		when kill with WinterBellGrotto.InDungeon() and npc.get_race() == WinterBellGrotto.GetData()["2floor_boss_data"]["vnum"] and d.getf("dungeon_floor") == 2 and d.getf("dungeon_stage") == 2 begin
+			local data = WinterBellGrotto.GetData();
+
+			d.setf("dungeon_stage", 3);
+			WinterBellGrotto.ClearPlatform();
+
+			local final_data = data["final_boss_data"];
+			server_timer("winterbellgrotto_final_spawn", final_data["spawn_delay"], d.get_map_index());
+
+			d.big_notice(LC(229104, WinterBellGrotto.KingName())) -- <Dungeon> The bell tolls... the %s awakens!
+			d.notice(LC(229105, mob_name(final_data["vnum"]), WinterBellGrotto.TimeText(final_data["spawn_delay"]))) -- <Dungeon> %s appears in %s.
+		end -- when
+
+		--**
+		--** Server Timer: Frostbell King spawn.
+		--**
+		when winterbellgrotto_final_spawn.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			local data = WinterBellGrotto.GetData();
+			local final_data = data["final_boss_data"];
+
+			d.setf("dungeon_stage", 4);
+			local final_vid = d.spawn_mob_dir(final_data["vnum"], final_data["position"]["x"], final_data["position"]["y"], final_data["position"]["dir"]);
+			d.set_unique("final_boss", final_vid);
+			d.setf("final_vid", final_vid);
+
+			WinterBellGrotto.ScheduleFrostShot(instance_index);
+
+			d.big_notice(LC(229106, mob_name(final_data["vnum"]))) -- <Dungeon> %s has appeared!
+			d.notice(LC(229107, mob_name(final_data["vnum"]))) -- <Dungeon> Stage 3: Defeat the %s.
+			d.notice(LC(229108)) -- <Dungeon> Beware of his Frost Shot! Drink a Mulled Wine while he casts it to protect the party.
+		end -- when
+
+		--**
+		--** Server Timer: Frost Shot cast start.
+		--**
+		when winterbellgrotto_frost_shot.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			if (d.getf("dungeon_stage") ~= 4 or d.getf("dungeon_complete") == 1 or d.is_unique_dead("final_boss")) then
+				return;
+			end -- if
+
+			local fs = WinterBellGrotto.GetData()["frost_shot"];
+			d.setf("frost_shot_casting", 1);
+			d.setf("frost_shot_warded", 0);
+
+			cmdchat_in_map0(d.get_map_index(), string.format("cast_bar %d FROST_SHOT", fs["cast_time"]));
+			d.big_notice(LC(229109, WinterBellGrotto.KingName())) -- <Dungeon> The %s gathers a Frost Shot! Drink a Mulled Wine!
+
+			server_timer("winterbellgrotto_frost_shot_release", fs["cast_time"], instance_index);
+		end -- when
+
+		--**
+		--** Server Timer: Frost Shot release.
+		--**
+		when winterbellgrotto_frost_shot_release.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			d.setf("frost_shot_casting", 0);
+			cmdchat_in_map0(d.get_map_index(), "cast_bar 0");
+
+			if (d.getf("dungeon_stage") ~= 4 or d.getf("dungeon_complete") == 1 or d.is_unique_dead("final_boss")) then
+				return;
+			end -- if
+
+			local fs = WinterBellGrotto.GetData()["frost_shot"];
+			if (fs["shot_effect"] ~= "") then
+				d.unique_effect("final_boss", fs["shot_effect"]);
+			end -- if
+
+			if (d.getf("frost_shot_warded") == 1) then
+				d.big_notice(LC(229110)) -- <Dungeon> The Frost Shot shatters against the warmth. The party is protected!
+			else
+				d.add_affect_all(8, fs["mov_speed_pct"], fs["slow_duration"], 1); -- 8 = APPLY_MOV_SPEED
+				d.add_affect_all(7, fs["att_speed_pct"], fs["slow_duration"], 1); -- 7 = APPLY_ATT_SPEED
+				d.big_notice(LC(229111)) -- <Dungeon> The Frost Shot hits the party! You are frozen!
+			end -- if/else
+
+			WinterBellGrotto.ScheduleFrostShot(instance_index);
+		end -- when
+
+		--**
+		--** Use: Mulled Wine (blocks the Frost Shot).
+		--**
+		when 33109.use begin
+			WinterBellGrotto.UseMulledWine();
+		end -- when
+
+		--**
+		--** Kill: Frostbell King (dungeon complete).
+		--**
+		when kill with WinterBellGrotto.InDungeon() and npc.get_race() == WinterBellGrotto.GetData()["final_boss_data"]["vnum"] and d.getf("dungeon_floor") == 2 and d.getf("dungeon_complete") == 0 begin
+			local data = WinterBellGrotto.GetData();
+			local instance_index = d.get_map_index();
+
+			WinterBellGrotto.StopFrostShot(instance_index);
+			WinterBellGrotto.ClearTimers(instance_index);
+			WinterBellGrotto.PurgeGifts();
+			clear_dungeon();
+			d.remove_affect_all();
+			d.frost_reset_all();
+
+			d.setf("dungeon_complete", 1);
+			d.setf("completion_time", get_time());
+
+			if (is_valid_num_field(data["time_out"])) then
+				clear_server_timer("winterbellgrotto_time_out", instance_index);
+			end -- if
+
+			local leader_name = pc.get_name();
+			local time_elapsed = WinterBellGrotto.TimeText(d.getf("completion_time") - d.getf("start_time"));
+			if (d.getf("dungeon_members_tot") > 1) then
+				notice_all(LC(229112, leader_name, data["dungeon_name"]["real"], time_elapsed)) -- [Dungeon] %s and their party have completed `%s` in %s.
+			elseif (data["enter_mode"] == 3) then
+				notice_all(LC(229113, leader_name, data["dungeon_name"]["real"], time_elapsed)) -- [Dungeon] %s has completed `%s` alone in %s.
+			else
+				notice_all(LC(229114, leader_name, data["dungeon_name"]["real"], time_elapsed)) -- [Dungeon] %s has completed `%s` in %s.
+			end -- if/elseif/else
+
+			if (is_valid_num_field(data["entrance_timer"])) then
+				d.setqf2(data["dungeon_name"]["quest"], "entrance_timer", get_time() + data["entrance_timer"]);
+				if (d.getf("dungeon_members_tot") > 1) then
+					d.notice(LC(229115, WinterBellGrotto.TimeText(data["entrance_timer"]))) -- <Dungeon> You'll all be unable to re-enter this dungeon for %s.
+				else
+					d.notice(LC(229116, WinterBellGrotto.TimeText(data["entrance_timer"]))) -- <Dungeon> You'll be unable to re-enter this dungeon for %s.
+				end -- if/else
+			end -- if
+
+			local chest_data = data["reward_chest_data"];
+			local chest_vid = d.spawn_mob_dir(chest_data["vnum"], chest_data["position"]["x"], chest_data["position"]["y"], chest_data["position"]["dir"]);
+			d.set_unique("treasure_chest", chest_vid);
+
+			d.big_notice(LC(229117, WinterBellGrotto.KingName())) -- <Dungeon> The %s has fallen! The bell's heart is free!
+			d.notice(LC(229118, mob_name(chest_data["vnum"]))) -- <Dungeon> Click the %s to get your reward!
+			if (WinterBellGrotto.CanStartBonusFloor()) then
+				d.notice(LC(229119, mob_name(chest_data["vnum"]))) -- <Dungeon> You were fast enough! Open the bonus floor at the %s.
+			end -- if
+
+			if (is_valid_num_field(data["out_room"])) then
+				server_timer("winterbellgrotto_out_room", data["out_room"], instance_index);
+				d.notice(LC(229120, WinterBellGrotto.TimeText(data["out_room"]))) -- <Dungeon> You'll be teleported out in %s.
+			end -- if
+		end -- when
+
+		--**
+		--** Use: Frost elixir (-1 stack).
+		--**
+		when 33110.use begin
+			WinterBellGrotto.UseFrostElixir();
+		end -- when
+
+		--**
+		--** Click: Treasure chest.
+		--**
+		when 9721.click with WinterBellGrotto.InDungeon() and d.getf("dungeon_complete") == 1 begin
+			local data = WinterBellGrotto.GetData();
+			local chest_content = data["reward_chest_data"]["content"];
+			local player_reward_qf = string.format("%d_reward", pc.get_player_id());
+
+			say_title(string.format("%s:[ENTER]", mob_name(npc.get_race())))
+			say(LC(229121, WinterBellGrotto.KingName())) -- The %s has fallen.
+			say(LC(229122)) -- What do you want to do?
+
+			local can_reward = d.getf(player_reward_qf) == 0;
+			local can_bonus = WinterBellGrotto.CanStartBonusFloor();
+			local action = "close";
+
+			if (can_reward and can_bonus) then
+				local sel = select(LC(229123), LC(229124), LC(229125), LC(229126)); -- Take my reward / Enter the bonus floor / Leave the dungeon / Close
+				action = ({"reward", "bonus", "leave", "close"})[sel];
+			elseif (can_reward) then
+				local sel = select(LC(229123), LC(229125), LC(229126)); -- Take my reward / Leave the dungeon / Close
+				action = ({"reward", "leave", "close"})[sel];
+			elseif (can_bonus) then
+				local sel = select(LC(229124), LC(229125), LC(229126)); -- Enter the bonus floor / Leave the dungeon / Close
+				action = ({"bonus", "leave", "close"})[sel];
+			else
+				local sel = select(LC(229125), LC(229126)); -- Leave the dungeon / Close
+				action = ({"leave", "close"})[sel];
+			end -- if/elseif/else
+
+			if (action == "reward") then
+				if (d.getf(player_reward_qf) == 1) then
+					syschat(LC(229127)) -- You already got your reward.
+					return;
+				end -- if
+
+				d.setf(player_reward_qf, 1);
+				pc.give_item2(chest_content["vnum"], chest_content["quantity"]);
+
+			elseif (action == "bonus") then
+				if (not WinterBellGrotto.CanStartBonusFloor()) then
+					return;
+				end -- if
+
+				WinterBellGrotto.StartBonusFloor();
+				d.big_notice(LC(229128, pc.get_name(), WinterBellGrotto.TimeText(data["bonus_floor"]["duration"]))) -- <Dungeon> %s opened the bonus floor! Destroy all the stones in %s!
+
+			elseif (action == "leave") then
+				d.exit();
+			end -- if/elseif
+		end -- when
+
+		--**
+		--** Kill: Bonus floor stones.
+		--**
+		when kill with WinterBellGrotto.InDungeon() and npc.get_race() == WinterBellGrotto.GetData()["bonus_floor"]["stone_vnum"] and d.getf("bonus_started") == 1 and d.getf("bonus_finished") == 0 begin
+			local data = WinterBellGrotto.GetData();
+			local stones_total = table.getn(data["2floor_stones_data"]["positions"]);
+
+			d.setf("bonus_stones_destroyed", d.getf("bonus_stones_destroyed") + 1);
+			local destroyed = d.getf("bonus_stones_destroyed");
+
+			if (destroyed < stones_total) then
+				d.notice(LC(229129, destroyed, stones_total)) -- <Dungeon> Bonus stones destroyed: %d/%d.
+				return;
+			end -- if
+
+			clear_server_timer("winterbellgrotto_bonus_time_out", d.get_map_index());
+			d.setf("bonus_finished", 1);
+			server_timer("winterbellgrotto_out_room", data["bonus_floor"]["exit_time"], d.get_map_index());
+			d.big_notice(LC(229130, WinterBellGrotto.TimeText(data["bonus_floor"]["exit_time"]))) -- <Dungeon> All bonus stones destroyed! You'll be teleported out in %s.
+		end -- when
+
+		--**
+		--** Server Timer: Bonus floor time out.
+		--**
+		when winterbellgrotto_bonus_time_out.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			d.setf("block_rejoin", 1);
+			d.big_notice(LC(229131)) -- <Dungeon> The bonus time is over.
+			d.exit_all();
+		end -- when
+
+		--**
+		--** Logout: Item removal.
+		--**
+		when logout with WinterBellGrotto.InDungeon() begin
+			local data = WinterBellGrotto.GetData();
+
+			-- Frost: keep the stacks for the rejoin / the descent warp
+			WinterBellGrotto.SaveFrost();
+
+			-- Send the entrance timer as soon as they logout from the instance, it will update every time they rejoin, but ultimately this is just a fallback case.
+			-- The real timer gets applied when they kill the final boss.
+			if (is_valid_num_field(data["entrance_timer"])) then
+				pc.setf(data["dungeon_name"]["quest"], "entrance_timer", get_time() + data["entrance_timer"]);
+			end -- if
+
+			local player_online_qf = string.format("player_online_%d", pc.get_player_id());
+			if (d.getf(player_online_qf) == 1) then
+				d.setf(player_online_qf, 0);
+				d.setf("dungeon_members_num", d.getf("dungeon_members_num")-1); -- You can be in a party and still enter the dungeon alone
+			end -- if
+
+			local player_logout_qf = string.format("logout_time_%d", pc.get_player_id());
+			if (d.getf(player_logout_qf) == 0) then
+				d.setf(player_logout_qf, get_time());
+				--d.setf(string.format("rejoin_time_limit_%d", pc.get_player_id()), get_time() + data["time_to_rejoin"]);
+			end -- if
+
+			if (d.getf("dungeon_members_num") > 1) then
+				d.notice(LC(229132, pc.get_name())) -- <Dungeon> The player '%s' has left the dungeon.
+			end -- if
+
+			if (d.getf("dungeon_members_num") == 0) then
+				d.setf("dungeon_expire_time", get_time() + DUNGEON_DATA.EXPIRATION_TIME); -- libraries/globals.lua on this server defines DUNGEON_DATA.EXPIRATION_TIME (the package name DUNGEON_EXPIRATION_TIME is nil here)
+			end -- if
+		end -- when
+
+		--**
+		--** NPC: GM Management.
+		--**
+		when 9720.chat.LC(229002) with pc.is_gm() begin -- GM: Winterbells Grotto
+			say_title(string.format("%s:[ENTER]", mob_name(npc.get_race())))
+			say(LC(229133, pc.get_name())) -- Hello, %s.
+			say(LC(229122)) -- What do you want to do?
+
+			WinterBellGrotto.ShowDungeonState();
+
+			local sel = select(
+				WinterBellGrotto.IsDungeonBlockedByGM() and LC(229134) or LC(229135), -- Unlock the dungeon / Lock the dungeon
+				LC(229136), -- Reset the cooldown timer
+				LC(229137) -- Nothing, thanks
+			);
+
+			if (sel == 1) then
+				if (WinterBellGrotto.IsDungeonBlockedByGM()) then
+					WinterBellGrotto.UnlockDungeon();
+				else
+					WinterBellGrotto.LockDungeon();
+				end -- if/else
+
+			elseif (sel == 2) then
+				if (party.is_party()) then
+					say_title(string.format("%s:[ENTER]", mob_name(npc.get_race())))
+					say(LC(229138)) -- To you alone or to your whole party?
+
+					local sel2 = select(LC(229139), LC(229140), LC(229141)); -- To my whole party / To me / I changed my mind
+					if (sel2 == 1) then
+						WinterBellGrotto.ResetPartyTimers();
+
+					elseif (sel2 == 2) then
+						WinterBellGrotto.ResetTimer();
+					end -- if/elseif
+				else
+					WinterBellGrotto.ResetTimer();
+				end -- if/else
+			end -- if/elseif
+		end -- when
+
+		--**
+		--** NPC: Free Mulled Wine (protection against the Frost Shot).
+		--**
+		when 9720.chat.LC(229003) begin -- Get a Mulled Wine
+			WinterBellGrotto.GiveMulledWine();
+		end -- when
+
+		--**
+		--** NPC: Dungeon entrance and security checks.
+		--**
+		when 9720.chat.LC(229001) begin -- Winterbells Grotto
+			say_title(string.format("%s:", mob_name(npc.get_race())))
+			say_size(350, 300 + WinterBellGrotto.GetAdditionalWindowLength())
+			if (not WinterBellGrotto.CheckEntrance()) then
+				return;
+			end -- if
+
+			if (not WinterBellGrotto.CheckTimers()) then
+				return;
+			end -- if
+
+			WinterBellGrotto.ShowRequisites();
+			if (not WinterBellGrotto.CheckRequisites()) then
+				return;
+			end -- if
+
+			say(LC(229142)) -- Do you want to enter the dungeon?
+			if (select(LC(229143), LC(229144)) == 1) then -- Yes, sure / No, thanks
+				WinterBellGrotto.MakeDungeon();
+			end -- if
+		end -- when
+
+		--**
+		--** Use: Reset cooldown item.
+		--**
+		when 33107.use begin
+			if (WinterBellGrotto.InDungeon() --[[or if player can rejoin]]) then
+				syschat(LC(229145)) -- I can't use this while inside the dungeon.
+				return;
+			end -- if
+		
+			local data = WinterBellGrotto.GetData();
+			if (get_time() >= pc.getf(data["dungeon_name"]["quest"], "entrance_timer")) then
+				syschat(LC(229146)) -- You can already enter the dungeon.
+				return;
+			end -- if
+			
+			pc.remove_item(data["item_time_reset"], 1);
+			pc.setf(data["dungeon_name"]["quest"], "entrance_timer", 0);
+			syschat(LC(229147)) -- The cooldown timer has been reset successfully.
+		end -- when
+
+		--**
+		--** Server Timer: Time expiration.
+		--**
+		when winterbellgrotto_time_out.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			local reg_time, cur_time = d.getf("dungeon_time_limit"), get_time();
+			if (reg_time > cur_time) then
+				d.notice(LC(229148, WinterBellGrotto.TimeText(reg_time - cur_time))) -- <Dungeon> Time remaining: %s.
+				return;
+			end -- if
+
+			clear_server_timer("winterbellgrotto_time_out", instance_index);
+			WinterBellGrotto.StopFrostShot(instance_index);
+			WinterBellGrotto.ClearTimers(instance_index);
+			d.remove_affect_all();
+			d.setf("block_rejoin", 1);
+			d.big_notice(LC(229149)) -- <Dungeon> Time expired. You'll be teleported out of the dungeon.
+			d.exit_all();
+		end -- when
+
+		--**
+		--** Server Timer: Dungeon cleanup.
+		--**
+		when winterbellgrotto_out_room.server_timer begin
+			local instance_index = get_server_timer_arg();
+			if (not d.select(instance_index)) then
+				return;
+			end -- if
+
+			d.setf("block_rejoin", 1);
+			d.big_notice(LC(229150)) -- <Dungeon> You are getting teleported out of the dungeon.
+			d.exit_all();
+		end -- when
+	end -- state
+end -- quest

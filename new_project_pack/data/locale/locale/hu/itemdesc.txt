@@ -3455,6 +3455,11 @@
 33031	Elementáris virág	Virág alakú drágakõ az elementáris talizmánok fejlesztéséhez.
 33032	Felélesztõ prizma (Q)	Feléleszt téged vagy egy másik játékost a Zodiákus templomban.
 33033	Arany zodiákus láda	Egy titokzatos láda, ami rejthet Zodiákus fegyvereket, felszerelést vagy pántokat.
+33106	Ezüstharang	Egy ezüstharang, amely megnyitja az utat a Téli Harangok Barlangjába.
+33107	Idõ-visszaállítás	Visszaállítja a Téli Harangok Barlangjának várakozási idejét.
+33108	Karácsonyi ajándék	Egy ajándék a Téli Harangok Barlangjából.
+33109	Forró csokoládé	Egy bögre forró csokoládé, amely a Téli Harangok Barlangjában használható.
+33110	Fagyelixír	Egy fõzet, amely a Téli Harangok Barlangjában eltávolít egy Fagy-szintet.
 34067		
 34068		
 34069		

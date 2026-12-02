@@ -774,6 +774,14 @@ class CHARACTER : public CEntity, public CFSM, public CHorseRider
 		BOOL 			IsGM() const;
 		void			SetGMLevel();
 
+#ifdef ENABLE_GM_STEALTH
+		// GM dedektor korumasi: gizli GM'in paketleri GM olmayan oyunculara gonderilmez (bkz. char.cpp)
+		virtual bool	IsStealth() const { return m_bGMStealth; }
+		virtual bool	IsHiddenFrom(LPENTITY viewer) const;
+		void			RefreshGMStealth();
+		bool			m_bGMStealth;
+#endif
+
 		DWORD			GetExp() const		{ return m_points.exp;	}
 		void			SetExp(DWORD exp)	{ m_points.exp = exp;	}
 		DWORD			GetNextExp() const;
@@ -1206,6 +1214,20 @@ class CHARACTER : public CEntity, public CFSM, public CHorseRider
 		void			EffectPacket(int enumEffectType);
 		void			SpecificEffectPacket(const std::string_view filename) noexcept;
 
+#ifdef ENABLE_FROST_SYSTEM
+		enum { FROST_STACKS_LIMIT = 10 };
+		void			FrostInit(int maxStacks, const int* damagePcts, int pctCount, bool bossOnly);
+		void			FrostReset();
+		void			FrostPulse();
+		int				FrostAddStacks(int addStacks);
+		int				FrostRemoveStacks(int removeStacks);
+		void			FrostSetStacks(int stacks);
+		int				GetFrostStacks() const { return m_iFrostStacks; }
+		int				GetFrostDamagePct() const;
+		bool			IsFrostBossOnly() const { return m_bFrostBossOnly; }
+		int				ApplyFrostDamageReduction(LPCHARACTER pVictim, int dam) const;
+#endif
+
 		// ADD_MONSTER_REFINE
 		bool			DoRefine(LPITEM item, bool bMoneyOnly = false);
 		// END_OF_ADD_MONSTER_REFINE
@@ -1280,6 +1302,15 @@ class CHARACTER : public CEntity, public CFSM, public CHorseRider
 		int				m_iRefineAdditionalCell;
 		bool			m_bUnderRefine;
 		DWORD			m_dwRefineNPCVID;
+#ifdef ENABLE_FROST_SYSTEM
+		bool			m_bFrostInited;
+		int				m_iFrostStacks;
+		int				m_iFrostMaxStacks;
+		bool			m_bFrostBossOnly;
+		int				m_aiFrostDamagePct[FROST_STACKS_LIMIT + 1]; // index = stack count, [0] is always 0
+
+		void			FrostHudUpdate();
+#endif
 #ifdef ENABLE_NEWBIE_DOUBLE_LEVEL
 		bool			m_bNewbieBonusLevel;	// 1+1 bonus seviye verilirken true (POINT_LEVEL'deki ikinci skill_select'i bastirir)
 #endif

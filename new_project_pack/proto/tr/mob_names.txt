@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Aç Kahverengi Ayý
 5208	Kaplan
 5209	Beyaz Kaplan
+5735	Eldivenli Kabadayý
+5736	Buz Sarkýtý Niþancýsý
+5737	Bereli Yaðmacý
+5738	Þapkalý Kýlýç Ustasý
+5739	Hediye Kutusu Ýblisi
+5740	Þeker Bastonu Enti
+5741	Buz Topuzlu Ezici
+5742	Yýldýz Taçlý Ent
+5743	Buz Taçlý Dev
+5744	Buz Çaný Kralý
 6001	Kor Alev Hayaleti
 6002	Kor Alev Kaplaný
 6003	Kor Alev
@@ -1689,6 +1699,11 @@ VNUM	LOCALE_NAME
 8644	SungMa Ýstila Portalý
 8645	SungMa Ýstila Portalý
 8646	SungMa Ýstila Portalý
+8888	Yýlbaþý Süsü Metini
+8889	Hediyeler Metini
+8890	Þeker Metini
+8891	Kýrmýzý Hediye Metini
+8892	Altýn Hediye Metini
 9001	Silah Satýcýsý
 9002	Zýrh Satýcýsý
 9003	Satýcý
@@ -1711,6 +1726,10 @@ VNUM	LOCALE_NAME
 9105	Rüzgar güç çiçeði
 9106	Toprak güç çiçeði
 9107	Karanlýk güç çiçeði
+9720	Zindan Muhafýzý
+9721	Ödül Sandýðý
+9722	Çan Kulesi
+9723	Donmuþ Çan Kulesi
 10001	Jayang_Bölgesi 4002 8995
 10002	YounganBölgesi 4503 9050
 10003	BokjungBölgesi 1118 2161

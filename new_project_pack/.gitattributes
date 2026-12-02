@@ -20,3 +20,10 @@
 
 ### others
 *.txt eol=crlf
+
+### property files: the client requires CRLF right after the YPRT header
+*.pra text eol=crlf
+*.prb text eol=crlf
+*.prd text eol=crlf
+*.pre text eol=crlf
+*.prt text eol=crlf

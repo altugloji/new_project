@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Ours brun affamé
 5208	Tigre
 5209	Tigre blanc
+5735	Cogneur à moufles
+5736	Tireur de stalactites
+5737	Ravageur à bonnet
+5738	Épéiste haut-de-forme
+5739	Démon boîte-cadeau
+5740	Tréant sucre d'orge
+5741	Broyeur à masse glacée
+5742	Tréant à l'étoile
+5743	Béhémoth de givre
+5744	Roi de la Cloche givrée
 6001	Esprit flamme ardent
 6002	Tigre flamme ardent
 6003	Flamme ardente
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Portail d'invasion SungM
 8645	Portail d'invasion SungM
 8646	Portail d'invasion SungM
+8888	Metin de la Boule
+8889	Metin des Cadeaux
+8890	Metin des Friandises
+8891	Metin du Cadeau rouge
+8892	Metin du Cadeau doré
 9001	Magasin d'armes
 9002	Magasin d'armures
 9003	Marchande
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Fleur puissante venteuse
 9106	Fleur puissante terrest.
 9107	Fleur puissante obscure
+9720	Gardien du donjon
+9721	Coffre de récompense
+9722	Clocher
+9723	Clocher gelé
 10001	Zone_Jayan 4002 8995
 10002	Zone_Yongan 4503 9050
 10003	Zone_Bokjung 1118 2161

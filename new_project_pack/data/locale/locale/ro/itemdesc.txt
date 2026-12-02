@@ -3455,6 +3455,11 @@
 33031	Floare elementalã	Piatrã preþioasã în formã de floare pentru îmbunãtãþirea talismanelor elementale.
 33032	Prisma Reînvierii (Task)	Te învie pe tine sau pe un alt jucãtor în Templul Zodiac.
 33033	Cufãr Zodiac Aur	Cufãr misterios ce poate conþine arme Zodiac, echipamente sau eºarfe.
+33106	Clopoþel de Argint	Un clopoþel de argint care deschide drumul spre Grota Clopotelor de Iarnã.
+33107	Resetare Timp	Reseteazã timpul de aºteptare al Grotei Clopotelor de Iarnã.
+33108	Cadou de Crãciun	Un cadou obþinut în Grota Clopotelor de Iarnã.
+33109	Ciocolatã Caldã	O canã de ciocolatã caldã folositã în Grota Clopotelor de Iarnã.
+33110	Elixirul Gerului	O poþiune care înlãturã un nivel de Ger în Grota Clopotelor de Iarnã.
 34067		
 34068		
 34069		

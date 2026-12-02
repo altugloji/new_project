@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Elementáris virág
 33032	Felélesztõ prizma (Q)
 33033	Arany zodiákus láda
+33106	Ezüstharang
+33107	Idõ-visszaállítás
+33108	Karácsonyi ajándék
+33109	Forró csokoládé
+33110	Fagyelixír
 35000	Gyógynövények+
 35001	Tigris máj+
 35002	Sárga rózsa

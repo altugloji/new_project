@@ -13452,3 +13452,154 @@
 90311	Gerekli eþya
 90312	Üzerinde yeterli yang yok.
 90313	Tebrikler! Atýn seviye atladý.
+229001	Kýþ Çanlarý Maðarasý
+229002	GM: Kýþ Çanlarý Maðarasý
+229003	Sýcak Çikolata al
+229004	%d saniye
+229005	%d dakika
+229006	%d dakika %d saniye
+229007	%d saat
+229008	%d saat %d dakika
+229009	Zindan þu anda bakýmda.[ENTER]Yeniden açýldýðýný bir GM duyurana kadar bekle.[ENTER]
+229010	Zindana giriþ istemek için doðru haritada[ENTER]olmalýsýn.[ENTER]
+229011	Doðru harita: %s.[ENTER]
+229012	Zindana giriþ istemek için[ENTER]gruptan ayrýlmalýsýn.[ENTER]
+229013	Zindana giriþ istemek için[ENTER]grup lideri olmalýsýn.[ENTER]
+229014	Zindana giriþ istemek için[ENTER]tüm üyeler çevrimiçi ve yanýmda olmalý.[ENTER]
+229015	Zindana giriþ istemek için[ENTER]grupta en az %d üye olmalý.[ENTER]
+229016	Zindana giriþ istemek için[ENTER]bir grupta olmalýsýn.[ENTER]
+229017	Zindan durumu:
+229018	- Giriþler kapalý.[ENTER]
+229019	- Giriþler açýk.[ENTER]
+229020	Zindan kapatýldý.[ENTER]
+229021	Zindan açýldý.[ENTER]
+229022	Grubunun giriþ bekleme süreleri sýfýrlandý.[ENTER]
+229023	Giriþ bekleme süresi sýfýrlandý.[ENTER]
+229024	En düþük seviye: %d, en yüksek seviye: %d
+229025	Ticaretten sonra 10 saniye beklemelisin
+229026	Her üyede %d adet %s olmalý
+229027	Sende %d adet %s olmalý
+229028	Gereksinimler:
+229029	1. Kýsýtlama yok.[ENTER]
+229030	[ENTER]Grup tüm gereksinimleri karþýlýyor.[ENTER]
+229031	[ENTER]Þu üyeler gereksinimleri karþýlamýyor:
+229032	[ENTER]Tüm gereksinimleri karþýlýyorsun.[ENTER]
+229033	[ENTER]Þu gereksinimleri karþýlamýyorsun:
+229034	[Zindan Duyurusu]: %s ve grubu `%s` zindanýna girdi.
+229035	[Zindan Duyurusu] %s `%s` zindanýna girdi.
+229036	[Zindan Duyurusu] %s `%s` zindanýna tek baþýna girdi.
+229037	Þu üyeler zindaný yakýn zamanda tamamladý;[ENTER]biraz daha beklemeleri gerekiyor:[ENTER]
+229038	Zindaný yakýn zamanda tamamladýn.[ENTER]Biraz daha beklemen gerekiyor.[ENTER]
+229039	Kalan süre: %s.[ENTER]
+229040	Bunu zindanýn dýþýnda kullanamam.
+229041	Burada Don Etkisi yok, bunun bir faydasý olmaz.
+229042	Üzerinde Don Etkisi yok, hasarýn zaten tam.
+229043	Ýçin ýsýndý: Don Etkisi tamamen geçti, hasarýn yeniden tam!
+229044	Ýçin ýsýndý: Don Etkisi azaldý, hasarýn arttý. (Don Etkisi: %d)
+229045	Kýrmýzý hediye: Don Etkisi -%d, hasarýn arttý! (Don Etkisi: %d)
+229046	Altýn hediye þanslý çýktý: Don Etkisi -%d, hasarýn arttý! (Don Etkisi: %d)
+229047	<Zindan> %s altýn hediyeden þans çýkardý, Don Etkisi azaldý!
+229048	Altýn hediyeden kömür çýktý: Don Etkisi +%d, hasarýn düþtü! (Don Etkisi: %d)
+229049	<Zindan> %s altýn hediyeden kömür çýkardý, Don Etkisi arttý!
+229050	<Zindan> %d hediye zamanýnda kýrýlmadý ve dondu! Herkesin Don Etkisi +%d, hasarýnýz düþtü.
+229051	Yeterince Sýcak Çikolatan var.[ENTER]Önce onlarý maðarada iç.[ENTER]
+229052	Çikolata hâlâ ýsýnýyor.
+229053	%s sonra tekrar gel.[ENTER]
+229054	Al bakalým, %d kupa Sýcak Çikolata.
+229055	Her kupa, grubunu %s tarafýndan yapýlan[ENTER]bir Don Atýþý'ndan korur.[ENTER]
+229056	Bunu %s Don Atýþý yaptýðýnda kullanmak üzere sakla.
+229057	Þu anda korunmaný gerektiren bir þey yok.
+229058	Grup zaten korunuyor.
+229059	<Zindan> %s Sýcak Çikolatayý içti ve grubu Don Atýþý'na karþý korudu!
+229060	<Zindan> %s sonra baþlýyor. Hazýrlanýn.
+229061	<Zindan> '%s' adlý oyuncu zindana geri döndü.
+229062	Tekrar hoþ geldin.
+229063	Bu zindan birazdan kapanacak! Düþen eþyalarýný çabuk topla!
+229064	Kalan süre: %s.
+229065	<Zindan> '%s' adlý oyuncu gereksinimleri karþýlamadýðý için zindandan çýkarýldý.
+229066	Zindan kaydý bulunamadý.
+229067	Zindanýn dýþýna ýþýnlanacaksýn.
+229068	Zindaný tamamlamak için %s süreniz var.
+229069	<Zindan> Maðara buz kesiyor: zamanla Don Etkisi birikir ve hasarýnýzý düþürür. Hediyeleri kýrarak azaltýn!
+229070	<Zindan> 1. Aþama: Donmuþ Maðaralar
+229071	<Zindan> Ýlerlemek için tüm canavarlarý öldürün.
+229072	<Zindan> Bonus katý açmak için zindaný %s içinde bitirin!
+229073	<Zindan> Çan yeniden çalýnmaya hazýr!
+229074	<Zindan> Bu sefer bonus kat için geç kaldýnýz. Yine de zindaný bitirin!
+229075	<Zindan> Hediyeler düþtü! Kýranýn Don Etkisi azalýr, kýsa sürede kýrýlmazsa herkesinki artar.
+229076	<Zindan> Kalan canavar: %d
+229077	<Zindan> %d adet %s belirdi!
+229078	<Zindan> 2. Aþama: Çanýn kalbinin parçalarýný geri almak için hepsini yok edin.
+229079	<Zindan> %s buzla kaplandý! %%%d daha az hasar alýyor.
+229080	<Zindan> %s çaldýðý hediyeleri etrafa saçýyor!
+229081	<Zindan> Buz Nefesi! Herkesin Don Etkisi +%d, hasarýnýz düþtü. Muhafýzlar saldýrýya geçiyor!
+229082	<Zindan> Çanýn kalbinin bir parçasý geri alýndý (%d/%d).
+229083	<Zindan> %s uçurumun baþýnda uyanýyor!
+229084	<Zindan> 3. Aþama: Ýniþ yolunun bekçisini yenin.
+229085	<Zindan> Aþaðý inen yol %d saniye sonra açýlýyor!
+229086	<Zindan> Çan yeniden tek parça! Yolu yalnýzca bir taþ koruyor - tahmin edin ya da çaný çalýn.
+229087	<Zindan> 2. Kat: Kýþ Çanlarý Platformu
+229088	<Zindan> 1. Aþama: Doðru taþý bulun ve yok edin.
+229089	<Zindan> Yanlýþ taþ herkesin Don Etkisini +%d artýrýr ve muhafýzlarý çaðýrýr.
+229090	<Zindan> Yanlýþ taþ! Herkesin Don Etkisi +%d, hasarýnýz düþtü. Muhafýzlar uyanýyor!
+229091	<Zindan> Doðru taþ! %s uyanýyor!
+229092	<Zindan> 2. Aþama: %s ile savaþýn ve onu yenin.
+229093	Çan hâlâ titriyor. %s sonra hazýr olacak.
+229094	<Zindan> %s çaný çaldý. Yankýsý doðru taþý gösteriyor!
+229095	<Zindan> %s çaný çaldý! Buz kabuðu parçalandý ama %s öfkeden deliye döndü!
+229096	<Zindan> %s çaný çaldý! Herkesin Don Etkisi sýfýrlandý, hasarýnýz tam... ama çan sesi kardan adamlarý uyandýrdý!
+229097	Çan kaskatý dondu. Bir daha çalmayacak.
+229098	<Zindan> %s dallarýný silkeliyor. Her yere hediyeler yaðýyor!
+229099	<Zindan> %s köklerini çaðýrýyor! Köklerin hepsi ölene kadar hasar almayacak!
+229100	<Zindan> Kökler yok oldu! %s yeniden hasar alabiliyor!
+229101	<Zindan> %s ordusunu çaðýrýyor!
+229102	<Zindan> %s buz kabuðuna saklandý! Kabuðu parçalamak için çaný çalýn!
+229103	<Zindan> %s çaný dondurdu! Çan artýk çalýnamaz, Don Etkisi çok daha hýzlý birikecek!
+229104	<Zindan> Çan çalýyor... %s uyanýyor!
+229105	<Zindan> %s, %s sonra ortaya çýkacak.
+229106	<Zindan> %s ortaya çýktý!
+229107	<Zindan> 3. Aþama: %s ile savaþýn ve onu yenin.
+229108	<Zindan> Don Atýþý'na dikkat edin! O atýþý hazýrlarken biriniz Sýcak Çikolata içerse grup korunur.
+229109	<Zindan> %s Don Atýþý hazýrlýyor! Biriniz Sýcak Çikolata içsin!
+229110	<Zindan> Don Atýþý sýcaklýða çarpýp daðýldý. Grup korundu!
+229111	<Zindan> Don Atýþý gruba isabet etti! Bir süre hareket ve saldýrý hýzýnýz çok düþtü!
+229112	[Zindan] %s ve grubu `%s` zindanýný %s içinde tamamladý.
+229113	[Zindan] %s `%s` zindanýný tek baþýna %s içinde tamamladý.
+229114	[Zindan] %s `%s` zindanýný %s içinde tamamladý.
+229115	<Zindan> %s boyunca hiçbiriniz bu zindana tekrar giremeyeceksiniz.
+229116	<Zindan> %s boyunca bu zindana tekrar giremeyeceksin.
+229117	<Zindan> %s yenildi! Çanýn kalbi artýk özgür!
+229118	<Zindan> Ödülünüzü almak için %s üzerine týklayýn!
+229119	<Zindan> Yeterince hýzlýydýnýz! Bonus katý %s üzerinden açabilirsiniz.
+229120	<Zindan> %s sonra dýþarý ýþýnlanacaksýnýz.
+229121	%s yenildi.
+229122	Ne yapmak istiyorsun?[ENTER]
+229123	Ödülümü al
+229124	Bonus kata gir
+229125	Zindandan çýk
+229126	Kapat
+229127	Ödülünü zaten aldýn.
+229128	<Zindan> %s bonus katý açtý! Tüm taþlarý %s içinde yok edin!
+229129	<Zindan> Yok edilen bonus taþý: %d/%d.
+229130	<Zindan> Tüm bonus taþlarý yok edildi! %s sonra dýþarý ýþýnlanacaksýnýz.
+229131	<Zindan> Bonus süresi doldu.
+229132	<Zindan> '%s' adlý oyuncu zindandan ayrýldý.
+229133	Merhaba, %s.
+229134	Zindaný aç
+229135	Zindaný kapat
+229136	Bekleme süresini sýfýrla
+229137	Hiçbir þey, teþekkürler
+229138	Yalnýzca senin için mi, tüm grubun için mi?[ENTER]
+229139	Tüm grubum için
+229140	Benim için
+229141	Vazgeçtim
+229142	Zindana girmek istiyor musun?[ENTER]
+229143	Evet, tabii
+229144	Hayýr, teþekkürler
+229145	Bunu zindanýn içindeyken kullanamam.
+229146	Zindana zaten girebilirsin.
+229147	Bekleme süresi baþarýyla sýfýrlandý.
+229148	<Zindan> Kalan süre: %s.
+229149	<Zindan> Süre doldu. Zindanýn dýþýna ýþýnlanacaksýnýz.
+229150	<Zindan> Zindanýn dýþýna ýþýnlanýyorsunuz.
+229151	<Zindan> Don Etkisi arttý! (Don Etkisi: %d/%d) Verdiðin hasar: -%%%d

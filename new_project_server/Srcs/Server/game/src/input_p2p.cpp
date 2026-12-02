@@ -809,6 +809,11 @@ void CInputP2P::LuckyDraw(LPDESC d, const char* c_pData)
 	if (p->bArg == 5) {		// kazananlar belirlendi: kazanan + config yenile
 		CLuckyDraw::Instance().RequestWinnerInfo();
 		CLuckyDraw::Instance().RequestLuckyDraw();
+#ifdef GIFT_SYSTEM
+		// bArg_2 = 1: cekilis az once bitti, oduller hediye kutusuna yazildi -> bu core'daki kazananlari bilgilendir
+		if (p->bArg_2 == 1)
+			CLuckyDraw::Instance().NotifyWinners();
+#endif
 	}
 }
 #endif

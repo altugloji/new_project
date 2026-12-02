@@ -3455,6 +3455,11 @@
 33031	Flor elemental	Piedra preciosa en forma de flor para mejorar tus Talismanes elementales.
 33032	Prisma del despertar (Q)	Devuelve a la vida a un compañero o a ti mismo en el Templo del Zodíaco.
 33033	Cofre dorado del zodíaco	Un cofre misterioso que puede contener armas, equipamiento o cintas del zodíaco.
+33106	Campana de Plata	Una campana de plata que abre el camino a la Gruta de las Campanas de Invierno.
+33107	Reinicio de Tiempo	Restablece el tiempo de espera de la Gruta de las Campanas de Invierno.
+33108	Regalo de Navidad	Un regalo obtenido en la Gruta de las Campanas de Invierno.
+33109	Chocolate Caliente	Una taza de chocolate caliente que se usa en la Gruta de las Campanas de Invierno.
+33110	Elixir de Escarcha	Una poción que elimina un nivel de Escarcha dentro de la Gruta de las Campanas de Invierno.
 34067		
 34068		
 34069		

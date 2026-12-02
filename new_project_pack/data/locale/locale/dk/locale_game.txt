@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	Eventet er lukket lige nu.
 LUCKYDRAW_TIME_HEADER	Resterende tid
 LUCKYDRAW_YANG_NEEDED	Påkrævet Yang:
 LUCKYDRAW_WINNER_TICKETS	%s (%s billetter)
+FROST_TITLE	Frosteffekt
+FROST_LEVEL	Frosteffekt: %d/%d
+FROST_DAMAGE	Din skade: -%d%%
+FROST_VISUAL	Jo højere den er, jo mindre skade gør du. Ødelæg gaver, ring med klokken eller drik en Frosteliksir.
+CAST_BAR_FROST_SHOT	Frostskud

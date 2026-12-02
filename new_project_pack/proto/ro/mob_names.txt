@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Urs Brun Flamand
 5208	Tigru
 5209	Tigru Alb
+5735	Bãtãuº cu Mãnuºi
+5736	Þintaº de Þurþuri
+5737	Jefuitor cu Fes
+5738	Spadasin cu Joben
+5739	Demon Cutie-Cadou
+5740	Ent Baston de Zahãr
+5741	Zdrobitor cu Buzdugan
+5742	Entul Coroanei Stelare
+5743	Behemotul de Gheaþã
+5744	Regele Clopotului de Ger
 6001	Cenuºã Spiritul Focului
 6002	Cenuºã Tigru de Foc
 6003	Cenuºã Flacãrã
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Portal Invazie Sung Ma
 8645	Portal Invazie Sung Ma
 8646	Portal Invazie Sung Ma
+8888	Metinul Globului
+8889	Metinul Cadourilor
+8890	Metinul Dulciurilor
+8891	Metinul Cadoului Roºu
+8892	Metinul Cadoului Auriu
 9001	Negustor Arme
 9002	Negustor de Armuri
 9003	Magazinul General
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Floare Putere de Vânt
 9106	Floare Putere de Pãmânt
 9107	Floare Putere Întunecatã
+9720	Paznicul Temniþei
+9721	Cufãrul cu Recompense
+9722	Clopotniþa
+9723	Clopotniþa Îngheþatã
 10001	Þinutul_Yayang 4002 8995
 10002	Þinutul_Yongan 4503 9050
 10003	Þinut_Bokjung 1118 2161

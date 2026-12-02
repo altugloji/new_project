@@ -7,15 +7,21 @@
 #include "typedef.h"
 
 // Phantom metin tuzagi (sahte tas honeypot, tar-pit):
-// Her tas kesiminde (SADECE seviye 16 ve alti karakterlerde) katile unicast edilir:
-// GERCEK tas vnum'u (8003 veya 8007, kesilen tasa gore) + bType=STONE + BOS affect bayraklari ile sahte bir
-// CHARACTER_ADD paketi gonderilir: phantom pakette gercek bir tastan AYIRT EDILEMEZ.
-// NOT: gorunmezlik biti KALDIRILDI (wire'da goruluyordu + taslarda STONE_SMOKE2 ile
-// ayni bit oldugu icin duman aciyordu) -> insan oyuncu da tasi GORUR, bu yuzden
-// enforce yalniz gozlem log'u temiz cikinca acilmali.
+// Listedeki bir tas kesilince (liste + tas bazli seviye siniri: phantom_metin_trap.cpp
+// c_aPhantomStones) katile unicast edilir: GERCEK tas vnum'u (kesilen tasla ayni) +
+// bType=STONE ile sahte bir CHARACTER_ADD paketi gonderilir.
+// DOGUM (2026-11-25): tas olur olmez degil, 5-40 sn rastgele gecikmeyle, oyuncunun 15-40 m
+// cevresinde; paketteki yon rastgele, hizlar olen gercek tasin degerleri. Gerekce: clientless
+// bot phantom'u "olumden 0 sn sonra, sabit bantta beliren metin" diye eliyordu.
+// GORUNMEZLIK (2026-11-25, kullanici karari; c_bPhantomInvisible): phantom AFF_INVISIBILITY
+// bitiyle gider -> stok client tasi CIZMEZ, ismini gostermez, tiklatmaz; insan oyuncu ona
+// vuramaz, dolayisiyla esigi asan = stok-disi client ve enforce guvenle acilabilir.
+// BEDELI: gercek bir tas tam candayken bu biti tasimaz -> biti kontrol eden bot phantom'u
+// atlayabilir; ayni bit taslarda STONE_SMOKE2 oldugu icin bos noktada hafif duman gorunur
+// ve gorunmez carpisma kalir. (2026-09-12..2026-11-24 arasi bit kapaliydi.)
 // Tas ASLA olmez: vurana sahte hasar/HP% paketi gonderilir (HP %1 tabanina iner), boylece
 // bot oyalanip vurmaya devam eder; vuruldukca kaybolmaz (omru her vuruSta tazelenir).
-// HIC saldirilmazsa 10sn sonra kaybolur (mesru oyuncuda isim/efekt artigi kisa kalsin).
+// HIC saldirilmazsa 30sn sonra kaybolur.
 // Tespit olcutu: oyuncunun phantom'lara harcadigi KUMULATIF AKTIF saldiri suresi
 // (c_iSustainLogSec=75sn; zincir halkalari boyunca tasinir) -> phantom_trap.log + sys_err.
 // Enforce (/phantom_trap_enforce) ACIKsa esik asilinca account BLOCK + aninda DC.

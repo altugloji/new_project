@@ -18,12 +18,17 @@ namespace fishing
 		int		step;
 		DWORD	hang_time;
 		int		fish_id;
+		// fishing_guard (sahte vurus tuzagi):
+		long	fake_wait;	// > 0: siradaki event sahte vurustur; deger = ondan sonraki gercek bekleme (pulse)
+		DWORD	fake_time;	// sahte vurusun gonderildigi an (ms); 0 = bekleyen sahte vurus yok
 
 		fishing_event_info()
 		: pid(0)
 		, step(0)
 		, hang_time(0)
 		, fish_id(0)
+		, fake_wait(0)
+		, fake_time(0)
 		{
 		}
 	};

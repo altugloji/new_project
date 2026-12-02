@@ -164,12 +164,25 @@ void CLuckyDraw::EndLuckyDraw(bool determineWinners)
 					noticeLen += snprintf(szNotice + noticeLen, sizeof(szNotice) - noticeLen, " %u. %s", (uint32_t)(w + 1), winnerName[w]);
 			}
 			LD_BroadcastNotice("%s tebrikler.", szNotice);
+
+#ifdef GIFT_SYSTEM
+			// oduller otomatik olarak kazananlarin hediye kutusuna gonderilir (cevrimdisi olsalar da)
+			for (uint8_t w = 0; w < foundCount; ++w)
+				SendWinnerReward(w + 1, winnerPID[w]);
+#endif
 		}
 
 		RequestWinnerInfo();
+#ifdef GIFT_SYSTEM
+		NotifyWinners();
+		// bArg_2 = 1: diger core'lar da kendi cevrimici kazananlarini bilgilendirsin
+		// (GM'in "manage 5" yenilemesi bArg_2 = 0 gonderir -> tekrar bildirim olmaz)
+		SendP2PPacket(5, 1);
+#else
 		// kosulsuz duyuru: bitis hangi core'dan tetiklenirse tetiklensin digerleri senkron kalsin
 		// (P2P isleyicisi EndLuckyDraw cagirmaz -> yanki dongusu olusamaz)
 		SendP2PPacket(5);
+#endif
 	}
 	else {
 		SendP2PPacket(3);
@@ -498,7 +511,11 @@ bool CLuckyDraw::RequestReward(LPCHARACTER pCh)
 
 	if (chPID) {
 		if (isTaken == 1) {
+#ifdef GIFT_SYSTEM
+			pCh->ChatPacket(CHAT_TYPE_INFO, "<LuckyDraw> Odulunuz hediye kutunuza gonderildi.");
+#else
 			pCh->ChatPacket(CHAT_TYPE_INFO, "<LuckyDraw> Odulu zaten aldiniz.");
+#endif
 		}
 		else {
 			std::unique_ptr<SQLMsg> pMsg_Start(DBManager::Instance().DirectQuery("UPDATE player.luckydraw_winners SET is_taken = 1 WHERE winner_pid = %u;", chPID));
@@ -514,5 +531,88 @@ bool CLuckyDraw::RequestReward(LPCHARACTER pCh)
 
 	return false;
 }
+
+#ifdef GIFT_SYSTEM
+bool CLuckyDraw::SendWinnerReward(uint8_t place, DWORD winnerPID)
+{
+	if (!winnerPID)
+		return false;
+
+	std::unique_ptr<SQLMsg> pMsg(DBManager::Instance().DirectQuery(
+		"SELECT reward1_vnum, reward2_vnum, reward3_vnum, reward4_vnum, reward5_vnum FROM player.luckydraw_winners WHERE winner_place = %u AND winner_pid = %u;",
+		(uint32_t)place, winnerPID));
+	if (!pMsg || !pMsg->Get() || pMsg->Get()->uiNumRows == 0)
+		return false;
+
+	MYSQL_ROW mRow = mysql_fetch_row(pMsg->Get()->pSQLResult);
+
+	char szQuery[512];
+	int queryLen = snprintf(szQuery, sizeof(szQuery), "INSERT INTO player.player_gift (owner_id, vnum, count) VALUES ");
+	uint8_t rewardCount = 0;
+
+	for (uint8_t i = 0; i < LD_MAX_REWARDS; ++i) {
+		DWORD vnum = 0;
+		if (mRow[i])
+			str_to_number(vnum, mRow[i]);
+		if (!vnum)
+			continue;
+
+		// hediye kutusu bilinmeyen vnum'u gostermez; satir yazilmaz, GM'e iz birakilir
+		if (!ITEM_MANAGER::instance().GetTable(vnum)) {
+			sys_err("LuckyDraw: gecersiz odul vnum %u (sira %u, kolon reward%u_vnum) - atlandi", vnum, (unsigned)place, (unsigned)(i + 1));
+			continue;
+		}
+
+		queryLen += snprintf(szQuery + queryLen, sizeof(szQuery) - queryLen, "%s(%u, %u, 1)", rewardCount ? ", " : "", winnerPID, vnum);
+		rewardCount++;
+	}
+
+	// odul tanimli degil: is_taken 0 kalir (GM sonradan odul yazarsa /lucky_draw 3 ile alinabilir)
+	if (!rewardCount)
+		return false;
+
+	// once kosullu claim: satir zaten teslim edildiyse (baska core / tekrar cagri) cift gonderim olmaz
+	std::unique_ptr<SQLMsg> pMsg_Claim(DBManager::Instance().DirectQuery(
+		"UPDATE player.luckydraw_winners SET is_taken = 1 WHERE winner_place = %u AND winner_pid = %u AND is_taken = 0;",
+		(uint32_t)place, winnerPID));
+	if (!pMsg_Claim || !pMsg_Claim->Get() || pMsg_Claim->Get()->uiAffectedRows != 1)
+		return false;
+
+	std::unique_ptr<SQLMsg> pMsg_Gift(DBManager::Instance().DirectQuery("%s", szQuery));
+	if (!pMsg_Gift || pMsg_Gift->uiSQLErrno != 0) {
+		// tek INSERT atomiktir: hic satir yazilmadi -> claim geri alinir, oyuncu /lucky_draw 3 ile elle alabilir
+		std::unique_ptr<SQLMsg> pMsg_Revert(DBManager::Instance().DirectQuery(
+			"UPDATE player.luckydraw_winners SET is_taken = 0 WHERE winner_place = %u AND winner_pid = %u;", (uint32_t)place, winnerPID));
+		sys_err("LuckyDraw: hediye kutusu INSERT basarisiz (sira %u pid %u) - elle teslim (/lucky_draw 3) acik birakildi", (unsigned)place, winnerPID);
+		return false;
+	}
+
+	sys_log(0, "LuckyDraw: odul hediye kutusuna gonderildi (sira %u pid %u, %u item)", (unsigned)place, winnerPID, (unsigned)rewardCount);
+	return true;
+}
+
+void CLuckyDraw::NotifyWinners()
+{
+	std::unique_ptr<SQLMsg> pMsg(DBManager::Instance().DirectQuery(
+		"SELECT winner_pid, winner_place FROM player.luckydraw_winners WHERE winner_pid != 0 AND is_taken = 1;"));
+	if (!pMsg || !pMsg->Get() || pMsg->Get()->uiNumRows == 0)
+		return;
+
+	MYSQL_ROW mRow;
+	while (NULL != (mRow = mysql_fetch_row(pMsg->Get()->pSQLResult))) {
+		DWORD pid = 0;
+		uint32_t place = 0;
+		str_to_number(pid, mRow[0]);
+		str_to_number(place, mRow[1]);
+
+		LPCHARACTER ch = CHARACTER_MANAGER::instance().FindByPID(pid);
+		if (!ch || !ch->GetDesc())
+			continue;
+
+		ch->RefreshGift();
+		ch->ChatPacket(CHAT_TYPE_INFO, "<LuckyDraw> Tebrikler! Cekiliste %u. oldunuz, odulunuz hediye kutunuza gonderildi.", place);
+	}
+}
+#endif // GIFT_SYSTEM
 
 #endif // ENABLE_LUCKY_DRAW

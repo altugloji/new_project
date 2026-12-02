@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Hungry Brown Bear
 5208	Tiger
 5209	White Tiger
+5735	Mitten Bruiser
+5736	Icicle Marksman
+5737	Beanie Ravager
+5738	Top-hat Swordsman
+5739	Giftbox Fiend
+5740	Candycane Treant
+5741	Icemace Mauler
+5742	Star-crowned Treant
+5743	Frostcrown Behemoth
+5744	Frostbell King
 6001	Ember Flame Ghost
 6002	Ember Flame Tiger
 6003	Ember Flame
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Sung Ma Invasion Portal
 8645	Sung Ma Invasion Portal
 8646	Sung Ma Invasion Portal
+8888	Metin of the Bauble
+8889	Metin of Gifts
+8890	Metin of Candy
+8891	Metin of the Red Gift
+8892	Metin of the Gold Gift
 9001	Weapon Shop Dealer
 9002	Armour Shop Dealer
 9003	General Store Saleswoman
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Wind Power Flower
 9106	Earth Power Flower
 9107	Darkness Power Flower
+9720	Dungeon guardian
+9721	Reward chest
+9722	Bell tower
+9723	Frozen bell tower
 10001	Yayang_Area 4002 8995
 10002	Yongan_Area 4503 9050
 10003	Bokjung_Area 1118 2161

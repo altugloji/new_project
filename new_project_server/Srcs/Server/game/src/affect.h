@@ -112,6 +112,12 @@ enum EAffectTypes
 	AFFECT_LOOTING_SYSTEM = 537,
 #endif
 
+#ifdef ENABLE_DUNGEON_AFFECT_ALL
+	/* d.add_affect_all - timed dungeon buff/debuff (quest + d.* API; not saved to DB).
+	   Below 500 on purpose: the client does not show an icon for affect types < 500. */
+	AFFECT_DUNGEON_TIMED = 310,
+#endif
+
 	AFFECT_QUEST_START_IDX = 1000
 };
 

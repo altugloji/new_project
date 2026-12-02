@@ -3854,3 +3854,8 @@ LUCKYDRAW_CLOSED	Das Event ist derzeit geschlossen.
 LUCKYDRAW_TIME_HEADER	Verbleibende Zeit
 LUCKYDRAW_YANG_NEEDED	Benötigtes Yang:
 LUCKYDRAW_WINNER_TICKETS	%s (%s Tickets)
+FROST_TITLE	Frost-Effekt
+FROST_LEVEL	Frost-Effekt: %d/%d
+FROST_DAMAGE	Dein Schaden: -%d%%
+FROST_VISUAL	Je höher er ist, desto weniger Schaden machst du. Zerstöre Geschenke, läute die Glocke oder trink ein Frostelixier.
+CAST_BAR_FROST_SHOT	Frostschuss

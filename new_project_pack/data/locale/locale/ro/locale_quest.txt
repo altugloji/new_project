@@ -13448,3 +13448,154 @@
 90311	Obiect necesar
 90312	Nu ai suficient Yang la tine.
 90313	Felicitãri! Calul tãu a crescut în nivel.
+229001	Grota Clopotelor de Iarnã
+229002	GM: Grota Clopotelor de Iarnã
+229003	Ia ciocolatã caldã
+229004	%d sec
+229005	%d min
+229006	%d min %d sec
+229007	%d h
+229008	%d h %d min
+229009	Temniþa este momentan în mentenanþã.[ENTER]Aºteaptã pânã când un GM anunþã redeschiderea.[ENTER]
+229010	Pentru a cere acces în temniþã trebuie[ENTER]sã te afli pe harta corectã.[ENTER]
+229011	Harta corectã: %s.[ENTER]
+229012	Pentru a cere acces în temniþã[ENTER]trebuie sã pãrãseºti grupul.[ENTER]
+229013	Pentru a cere acces în temniþã[ENTER]trebuie sã fii liderul grupului.[ENTER]
+229014	Pentru a cere acces în temniþã, toþi membrii[ENTER]trebuie sã fie online ºi aproape de mine.[ENTER]
+229015	Pentru a cere acces în temniþã, grupul are[ENTER]nevoie de cel puþin %d membri.[ENTER]
+229016	Pentru a cere acces în temniþã[ENTER]trebuie sã faci parte dintr-un grup.[ENTER]
+229017	Starea temniþei:
+229018	- Intrãrile sunt închise.[ENTER]
+229019	- Intrãrile sunt deschise.[ENTER]
+229020	Temniþa a fost închisã.[ENTER]
+229021	Temniþa a fost deschisã.[ENTER]
+229022	Timpii de aºteptare ai grupului tãu[ENTER]au fost resetaþi.[ENTER]
+229023	Timpul de aºteptare a fost resetat.[ENTER]
+229024	Nivel minim: %d, nivel maxim: %d
+229025	Dupã un schimb trebuie sã aºtepþi 10 secunde
+229026	Fiecare membru: %dx %s
+229027	Ai nevoie de %dx %s
+229028	Cerinþe:
+229029	1. Fãrã restricþii.[ENTER]
+229030	[ENTER]Grupul îndeplineºte toate cerinþele.[ENTER]
+229031	[ENTER]Aceºti membri nu îndeplinesc cerinþele:
+229032	[ENTER]Îndeplineºti toate cerinþele.[ENTER]
+229033	[ENTER]Nu îndeplineºti urmãtoarele cerinþe:
+229034	[Anunþ temniþã]: %s ºi grupul sãu au intrat în `%s`.
+229035	[Anunþ temniþã] %s a intrat în `%s`.
+229036	[Anunþ temniþã] %s a intrat pe cont propriu în `%s`.
+229037	Aceºti membri au terminat temniþa de curând[ENTER]ºi mai au de aºteptat:[ENTER]
+229038	Ai terminat temniþa de curând.[ENTER]Mai ai de aºteptat.[ENTER]
+229039	Timp rãmas: %s.[ENTER]
+229040	Nu pot folosi asta în afara temniþei.
+229041	Aici nu existã Efect de Ger, nu are rost.
+229042	Nu ai Efect de Ger, daunele tale sunt deja întregi.
+229043	Te încãlzeºti: Efectul de Ger a dispãrut, daunele tale sunt din nou întregi!
+229044	Te încãlzeºti: Efect de Ger redus, daunele tale cresc. (Efect de Ger: %d)
+229045	Cadou roºu: Efect de Ger -%d, daunele tale cresc! (Efect de Ger: %d)
+229046	Cadou auriu norocos: Efect de Ger -%d, daunele tale cresc! (Efect de Ger: %d)
+229047	<Temniþã> %s a avut noroc cu un cadou auriu, Efect de Ger redus!
+229048	Cãrbune în cadoul auriu: Efect de Ger +%d, daunele tale scad! (Efect de Ger: %d)
+229049	<Temniþã> %s a gãsit cãrbune într-un cadou auriu, Efect de Ger crescut!
+229050	<Temniþã> Cadouri nedistruse la timp ºi îngheþate: %d! Efect de Ger pentru toþi +%d, daunele voastre scad.
+229051	Ai deja destulã ciocolatã caldã.[ENTER]Bea-o mai întâi în grotã.[ENTER]
+229052	Ciocolata încã se încãlzeºte.
+229053	Revino peste %s.[ENTER]
+229054	Poftim, ciocolatã caldã. Cãni: %d.
+229055	Fiecare canã îþi apãrã grupul de o Loviturã[ENTER]de Ger lansatã de %s.[ENTER]
+229056	Pãstreazã-l pentru Lovitura de Ger lansatã de %s.
+229057	Acum nu ai de ce sã te aperi.
+229058	Grupul este deja protejat.
+229059	<Temniþã> %s a bãut ciocolata caldã ºi a apãrat grupul de Lovitura de Ger!
+229060	<Temniþã> Începem în %s. Pregãtiþi-vã.
+229061	<Temniþã> Jucãtorul '%s' a revenit în temniþã.
+229062	Bine ai revenit.
+229063	Aceastã instanþã se va închide în curând! Adunã-þi repede prada!
+229064	Timp rãmas: %s.
+229065	<Temniþã> Jucãtorul '%s' nu îndeplinea toate cerinþele ºi a fost scos din temniþã.
+229066	Instanþa temniþei nu a fost gãsitã.
+229067	Urmeazã teleportarea în afara temniþei.
+229068	Aveþi %s pentru a termina temniþa.
+229069	<Temniþã> Grota îngheaþã: Efectul de Ger creºte în timp ºi vã scade daunele. Distrugeþi cadourile ca sã-l reduceþi!
+229070	<Temniþã> Etapa 1: Peºterile Îngheþate
+229071	<Temniþã> Ucideþi toþi monºtrii pentru a continua.
+229072	<Temniþã> Terminaþi în mai puþin de %s pentru a debloca etajul bonus!
+229073	<Temniþã> Clopotul poate fi tras din nou!
+229074	<Temniþã> De data aceasta aþi fost prea lenþi pentru etajul bonus. Terminaþi totuºi temniþa!
+229075	<Temniþã> Au cãzut cadouri! Cine distruge unul îºi reduce Efectul de Ger. Dacã stau prea mult, creºte la toþi.
+229076	<Temniþã> Monºtri rãmaºi: %d
+229077	<Temniþã> Au apãrut: %d x %s!
+229078	<Temniþã> Etapa 2: Distrugeþi-le pe toate pentru a recupera cioburile inimii clopotului.
+229079	<Temniþã> %s s-a acoperit cu gheaþã! Primeºte cu %d%% mai puþine daune.
+229080	<Temniþã> %s împrãºtie cadouri furate peste tot!
+229081	<Temniþã> Suflu de gheaþã! Efect de Ger pentru toþi +%d, daunele voastre scad. Gãrzile nãvãlesc!
+229082	<Temniþã> Ciob din inima clopotului recuperat (%d/%d).
+229083	<Temniþã> %s se trezeºte lângã stâncã!
+229084	<Temniþã> Etapa 3: Învingeþi paznicul coborârii.
+229085	<Temniþã> Drumul în jos se deschide în %d sec!
+229086	<Temniþã> Clopotul este din nou întreg! Doar o singurã piatrã pãzeºte drumul - ghiciþi sau trageþi clopotul.
+229087	<Temniþã> Etajul 2: Platforma Clopotelor de Iarnã
+229088	<Temniþã> Etapa 1: Gãsiþi ºi distrugeþi piatra corectã.
+229089	<Temniþã> O piatrã greºitã creºte Efectul de Ger al tuturor cu +%d ºi cheamã gãrzile.
+229090	<Temniþã> Piatrã greºitã! Efect de Ger pentru toþi +%d, daunele voastre scad. Gãrzile se trezesc!
+229091	<Temniþã> Piatra corectã! %s se trezeºte!
+229092	<Temniþã> Etapa 2: Învingeþi adversarul: %s.
+229093	Clopotul încã tremurã. Gata în %s.
+229094	<Temniþã> %s a tras clopotul. Ecoul lui aratã piatra corectã!
+229095	<Temniþã> %s a tras clopotul! Carapacea de gheaþã se sparge, dar %s turbeazã de furie!
+229096	<Temniþã> %s a tras clopotul! Efectul de Ger al tuturor a fost resetat, daunele voastre sunt întregi... dar dangãtul trezeºte oamenii de zãpadã!
+229097	Clopotul a îngheþat bocnã. Nu va mai suna.
+229098	<Temniþã> %s îºi scuturã ramurile. Cad cadouri peste tot!
+229099	<Temniþã> %s îºi cheamã rãdãcinile! Nu primeºte daune pânã când nu mor toate!
+229100	<Temniþã> Rãdãcinile au dispãrut! %s primeºte din nou daune!
+229101	<Temniþã> %s îºi cheamã armata!
+229102	<Temniþã> %s se ascunde într-o carapace de gheaþã! Trageþi clopotul ca sã o spargeþi!
+229103	<Temniþã> %s a îngheþat clopotul! Nu mai poate fi tras, iar Efectul de Ger va creºte mult mai repede!
+229104	<Temniþã> Clopotul bate... %s se trezeºte!
+229105	<Temniþã> %s apare în %s.
+229106	<Temniþã> %s a apãrut!
+229107	<Temniþã> Etapa 3: Învingeþi adversarul: %s.
+229108	<Temniþã> Feriþi-vã de Lovitura lui de Ger! Beþi o ciocolatã caldã cât timp o pregãteºte, ca sã apãraþi grupul.
+229109	<Temniþã> %s pregãteºte o Loviturã de Ger! Beþi o ciocolatã caldã!
+229110	<Temniþã> Lovitura de Ger se sparge de cãldurã. Grupul este protejat!
+229111	<Temniþã> Lovitura de Ger loveºte grupul! Viteza voastrã de miºcare ºi de atac scade mult pentru o vreme!
+229112	[Temniþã] %s ºi grupul sãu au terminat `%s` în %s.
+229113	[Temniþã] %s a terminat pe cont propriu `%s` în %s.
+229114	[Temniþã] %s a terminat `%s` în %s.
+229115	<Temniþã> Niciunul dintre voi nu va mai putea intra în aceastã temniþã timp de %s.
+229116	<Temniþã> Nu vei mai putea intra în aceastã temniþã timp de %s.
+229117	<Temniþã> %s a cãzut! Inima clopotului este liberã!
+229118	<Temniþã> Luaþi-vã recompensa! Daþi clic pe: %s.
+229119	<Temniþã> Aþi fost destul de rapizi! Deschideþi etajul bonus aici: %s.
+229120	<Temniþã> Veþi fi teleportaþi afarã în %s.
+229121	%s a cãzut.
+229122	Ce vrei sã faci?[ENTER]
+229123	Îmi iau recompensa
+229124	Intru la etajul bonus
+229125	Pãrãsesc temniþa
+229126	Închide
+229127	Þi-ai primit deja recompensa.
+229128	<Temniþã> %s a deschis etajul bonus! Distrugeþi toate pietrele în %s!
+229129	<Temniþã> Pietre bonus distruse: %d/%d.
+229130	<Temniþã> Toate pietrele bonus au fost distruse! Veþi fi teleportaþi afarã în %s.
+229131	<Temniþã> Timpul bonus s-a terminat.
+229132	<Temniþã> Jucãtorul '%s' a pãrãsit temniþa.
+229133	Salut, %s.
+229134	Deschide temniþa
+229135	Închide temniþa
+229136	Reseteazã timpul de aºteptare
+229137	Nimic, mulþumesc
+229138	Doar pentru tine sau pentru tot grupul tãu?[ENTER]
+229139	Pentru tot grupul meu
+229140	Pentru mine
+229141	M-am rãzgândit
+229142	Vrei sã intri în temniþã?[ENTER]
+229143	Da, sigur
+229144	Nu, mulþumesc
+229145	Nu pot folosi asta în interiorul temniþei.
+229146	Poþi intra deja în temniþã.
+229147	Timpul de aºteptare a fost resetat cu succes.
+229148	<Temniþã> Timp rãmas: %s.
+229149	<Temniþã> Timpul a expirat. Veþi fi teleportaþi în afara temniþei.
+229150	<Temniþã> Sunteþi teleportaþi în afara temniþei.
+229151	<Temniþã> Efectul de Ger creºte! (Efect de Ger: %d/%d) Daunele tale: -%d%%

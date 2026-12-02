@@ -8,11 +8,11 @@ biology/collect_quest_lv85.quest
 biology/collect_quest_lv90.quest
 biology/collect_quest_lv92.quest
 biology/collect_quest_lv94.quest
-biology/collect_quest_lv96.quest
 
 dungeons/devilcatacomb_zone.quest
 dungeons/deviltower_zone.quest
-dungeons/flame_dungeon.quest
+dungeons/blue_dragon.lua
+dungeons/winterbellgrotto_zone.quest
 
 events/oxevent.quest
 
@@ -41,14 +41,17 @@ systems/check_collect_reward.quest
 systems/cube.quest
 systems/energy_system.quest
 systems/fisher.quest
+systems/fish_anti_macro.quest
 systems/fortune_telling.quest
 systems/game_option.quest
 systems/give_basic_weapon.quest
 systems/mining.quest
-systems/priv_empire.quest
 systems/skill_group.quest
 systems/skill_reset2.quest
 systems/warehouse.quest
+systems/npc_talk.quest
+systems/gaya.lua
+systems/safe_trade.lua
 
 systems/items/change_empire.quest
 systems/items/change_guild_master.quest
@@ -57,14 +60,8 @@ systems/items/item_change_sex.quest
 systems/items/reset_scroll.quest
 systems/items/reset_status.quest
 systems/items/training_grandmaster_skill.quest
+systems/items/ejderha_tilsimi.lua
 
-systems/warps/ring_warp.quest
+systems/warps/isinlanma_yuzugu.lua
 systems/warps/check_trans_ticket.quest
 systems/warps/spider_dungeon_2floor.quest
-
-## SAMPLES
-#samples/greeting_message.quest
-#samples/guild_make.quest
-#samples/marble_drop.quest
-#samples/mob_drop_item.quest
-#samples/userpanel.quest

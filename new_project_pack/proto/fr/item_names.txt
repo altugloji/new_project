@@ -6965,6 +6965,11 @@ VNUM	LOCALE_NAME
 33031	Fleur d'élément
 33032	Prisme du réveil (Q)
 33033	Coffre doré du zodiaque
+33106	Cloche d'argent
+33107	Remise à zéro du délai
+33108	Cadeau de Noël
+33109	Chocolat chaud
+33110	Élixir de givre
 35000	Herbes médicinales+
 35001	Foie d'un Tigre+
 35002	Rose jaune

@@ -175,6 +175,40 @@ class HorseImage(ui.ExpandedImageBox):
 		self.toolTip.HideToolTip()
 
 
+# FROST_SYSTEM
+class FrostImage(ui.ExpandedImageBox):
+
+	FILE_NAME = "d:/ymir work/ui/pattern/froststate/frost.dds"
+
+	def __init__(self):
+		ui.ExpandedImageBox.__init__(self)
+		self.toolTip = uiToolTip.ToolTip(180)
+		self.toolTip.HideToolTip()
+		try:
+			self.LoadImage(self.FILE_NAME)
+		except:
+			pass
+		self.SetScale(0.7, 0.7)
+
+	def __del__(self):
+		ui.ExpandedImageBox.__del__(self)
+
+	def SetState(self, stacks, maxStacks, damagePct):
+		self.toolTip.ClearToolTip()
+		self.toolTip.SetTitle(localeInfo.FROST_TITLE)
+		self.toolTip.AppendTextLine(localeInfo.FROST_LEVEL % (stacks, maxStacks))
+		if damagePct > 0:
+			self.toolTip.AppendTextLine(localeInfo.FROST_DAMAGE % damagePct)
+		self.toolTip.AppendTextLine(localeInfo.FROST_VISUAL)
+		self.toolTip.ResizeToolTip()
+
+	def OnMouseOverIn(self):
+		self.toolTip.ShowToolTip()
+
+	def OnMouseOverOut(self):
+		self.toolTip.HideToolTip()
+# END_OF_FROST_SYSTEM
+
 # AUTO_POTION
 class AutoPotionImage(ui.ExpandedImageBox):
 
@@ -499,6 +533,7 @@ class AffectShower(ui.Window):
 		self.affectImageDict={}
 		self.horseImage=None
 		self.lovePointImage=None
+		self.frostImage=None # FROST_SYSTEM
 		self.autoPotionImageHP = AutoPotionImage()
 		self.autoPotionImageSP = AutoPotionImage()
 		self.SetPosition(10, 10)
@@ -507,6 +542,7 @@ class AffectShower(ui.Window):
 	def ClearAllAffects(self):
 		self.horseImage=None
 		self.lovePointImage=None
+		self.frostImage=None # FROST_SYSTEM
 		self.affectImageDict={}
 		self.__ArrangeImageList()
 
@@ -653,6 +689,26 @@ class AffectShower(ui.Window):
 			self.horseImage=image
 			self.__ArrangeImageList()
 
+	# FROST_SYSTEM
+	def SetFrostState(self, stacks, maxStacks=5, damagePct=0):
+		if stacks <= 0:
+			if self.frostImage:
+				self.frostImage.OnMouseOverOut()
+				self.frostImage.Hide()
+			self.frostImage=None
+			self.__ArrangeImageList()
+			return
+
+		if not self.frostImage:
+			image = FrostImage()
+			image.SetParent(self)
+			image.Show()
+			self.frostImage=image
+
+		self.frostImage.SetState(stacks, maxStacks, damagePct)
+		self.__ArrangeImageList()
+	# END_OF_FROST_SYSTEM
+
 	def SetPlayTime(self, playTime):
 		self.serverPlayTime = playTime
 		self.clientPlayTime = app.GetTime()
@@ -739,6 +795,11 @@ class AffectShower(ui.Window):
 
 		if self.horseImage:
 			etcRow.append(self.horseImage)
+
+		# FROST_SYSTEM
+		if self.frostImage:
+			etcRow.append(self.frostImage)
+		# END_OF_FROST_SYSTEM
 
 		for affect in sorted(self.affectImageDict.keys()):
 			if usedAffectDict.has_key(affect):

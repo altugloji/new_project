@@ -13448,3 +13448,154 @@
 90311	Potøebnı pøedmìt
 90312	Nemáš u sebe dostatek Yangu.
 90313	Gratulujeme! Tvùj kùò postoupil na vyšší úroveò.
+229001	Jeskynì zimních zvonù
+229002	GM: Jeskynì zimních zvonù
+229003	Vzít si horkou èokoládu
+229004	%d s
+229005	%d min
+229006	%d min %d s
+229007	%d h
+229008	%d h %d min
+229009	V bludišti právì probíhá údrba.[ENTER]Poèkej, a GM oznámí jeho znovuotevøení.[ENTER]
+229010	Pro ádost o vstup do bludištì musíš bıt[ENTER]na správné mapì.[ENTER]
+229011	Správná mapa: %s.[ENTER]
+229012	Pro ádost o vstup do bludištì[ENTER]musíš opustit skupinu.[ENTER]
+229013	Pro ádost o vstup do bludištì[ENTER]musíš bıt velitelem skupiny.[ENTER]
+229014	Pro ádost o vstup do bludištì musí bıt všichni[ENTER]èlenové online a poblí mì.[ENTER]
+229015	Pro ádost o vstup do bludištì musí mít skupina[ENTER]alespoò tento poèet èlenù: %d.[ENTER]
+229016	Pro ádost o vstup do bludištì[ENTER]musíš bıt èlenem skupiny.[ENTER]
+229017	Stav bludištì:
+229018	- Vstupy jsou zavøené.[ENTER]
+229019	- Vstupy jsou otevøené.[ENTER]
+229020	Bludištì bylo zavøeno.[ENTER]
+229021	Bludištì bylo otevøeno.[ENTER]
+229022	Èekací doby tvé skupiny[ENTER]byly vynulovány.[ENTER]
+229023	Èekací doba byla vynulována.[ENTER]
+229024	Minimální úroveò: %d, maximální úroveò: %d
+229025	Po obchodování musíš poèkat 10 sekund
+229026	Kadı èlen potøebuje: %dx %s
+229027	Potøebuješ: %dx %s
+229028	Poadavky:
+229029	1. ádná omezení.[ENTER]
+229030	[ENTER]Skupina splòuje všechny poadavky.[ENTER]
+229031	[ENTER]Tito èlenové nesplòují poadavky:
+229032	[ENTER]Splòuješ všechny poadavky.[ENTER]
+229033	[ENTER]Nesplòuješ tyto poadavky:
+229034	[Oznámení bludištì]: Skupina hráèe %s vstoupila do bludištì `%s`.
+229035	[Oznámení bludištì] Hráè %s vstoupil do bludištì `%s`.
+229036	[Oznámení bludištì] Hráè %s vstoupil sám do bludištì `%s`.
+229037	Tito èlenové nedávno dokonèili bludištì[ENTER]a musí ještì poèkat:[ENTER]
+229038	Bludištì se ti nedávno podaøilo dokonèit.[ENTER]Musíš ještì poèkat.[ENTER]
+229039	Zbıvající èas: %s.[ENTER]
+229040	Tohle nemohu pouít mimo bludištì.
+229041	Tady není ádnı Efekt mrazu, nemá to smysl.
+229042	Nemáš ádnı Efekt mrazu, tvé poškození je u plné.
+229043	Je ti teplo: Efekt mrazu je pryè, tvé poškození je zase plné!
+229044	Je ti tepleji: Efekt mrazu sníen, tvé poškození roste. (Efekt mrazu: %d)
+229045	Èervenı dárek: Efekt mrazu -%d, tvé poškození roste! (Efekt mrazu: %d)
+229046	Šastnı zlatı dárek: Efekt mrazu -%d, tvé poškození roste! (Efekt mrazu: %d)
+229047	<Bludištì> Hráè %s mìl štìstí se zlatım dárkem, Efekt mrazu sníen!
+229048	Uhlí ve zlatém dárku: Efekt mrazu +%d, tvé poškození klesá! (Efekt mrazu: %d)
+229049	<Bludištì> Hráè %s našel uhlí ve zlatém dárku, Efekt mrazu zvıšen!
+229050	<Bludištì> Dárky neznièené vèas a zamrzlé: %d! Efekt mrazu všech +%d, vaše poškození klesá.
+229051	Horké èokolády u máš dost.[ENTER]Nejdøív ji vypij v jeskyni.[ENTER]
+229052	Èokoláda se ještì ohøívá.
+229053	Vra se za %s.[ENTER]
+229054	Tady máš horkou èokoládu. Poèet hrnkù: %d.
+229055	Kadı hrnek ochrání skupinu pøed jednou Mrazivou[ENTER]støelou, kterou vypálí %s.[ENTER]
+229056	Schovej si ho na Mrazivou støelu, kterou vypálí %s.
+229057	Právì teï není pøed èím se chránit.
+229058	Skupina u je chránìna.
+229059	<Bludištì> Hráè %s vypil horkou èokoládu a ochránil skupinu pøed Mrazivou støelou!
+229060	<Bludištì> Zaèátek za %s. Pøipravte se.
+229061	<Bludištì> Hráè '%s' se vrátil do bludištì.
+229062	Vítej zpátky.
+229063	Tato instance se brzy zavøe! Rychle si posbírej koøist!
+229064	Zbıvající èas: %s.
+229065	<Bludištì> Hráè '%s' nesplnil všechny poadavky a byl z bludištì vyhozen.
+229066	Instance bludištì nebyla nalezena.
+229067	Probìhne teleport ven z bludištì.
+229068	Na dokonèení bludištì máte %s.
+229069	<Bludištì> Jeskynì zamrzá: Efekt mrazu èasem roste a sniuje vaše poškození. Niète dárky, abyste ho sníili!
+229070	<Bludištì> Fáze 1: Zamrzlé jeskynì
+229071	<Bludištì> Zabijte všechny pøíšery, abyste mohli pokraèovat.
+229072	<Bludištì> Dokonèete to do %s a odemknìte bonusové patro!
+229073	<Bludištì> Zvon je znovu pøipraven zvonit!
+229074	<Bludištì> Tentokrát pøíliš pomalu na bonusové patro. Bludištì pøesto dokonèete!
+229075	<Bludištì> Spadly dárky! Znièení dárku sníí tvùj Efekt mrazu. Kdy leí moc dlouho, Efekt mrazu všech roste.
+229076	<Bludištì> Zbıvající pøíšery: %d
+229077	<Bludištì> Objevilo se: %d x %s!
+229078	<Bludištì> Fáze 2: Zniète je všechny a získejte zpìt úlomky srdce zvonu.
+229079	<Bludištì> %s se pokrıvá ledem! Dostává o %d%% menší poškození.
+229080	<Bludištì> %s rozhazuje kolem ukradené dárky!
+229081	<Bludištì> Ledovı dech! Efekt mrazu všech +%d, vaše poškození klesá. Stráe se enou dovnitø!
+229082	<Bludištì> Úlomek srdce zvonu získán zpìt (%d/%d).
+229083	<Bludištì> %s se probouzí u útesu!
+229084	<Bludištì> Fáze 3: Porazte stráce sestupu.
+229085	<Bludištì> Cesta dolù se otevøe za %d s!
+229086	<Bludištì> Zvon je zase celı! Cestu hlídá jen jeden kámen - hádejte, nebo rozeznìte zvon.
+229087	<Bludištì> Patro 2: Plošina zimních zvonù
+229088	<Bludištì> Fáze 1: Najdìte a zniète správnı kámen.
+229089	<Bludištì> Špatnı kámen zvıší Efekt mrazu všech o +%d a pøivolá stráe.
+229090	<Bludištì> Špatnı kámen! Efekt mrazu všech +%d, vaše poškození klesá. Stráe se probouzejí!
+229091	<Bludištì> Správnı kámen! Probouzí se %s!
+229092	<Bludištì> Fáze 2: Porazte protivníka: %s.
+229093	Zvon se ještì chvìje. Pøipraven za %s.
+229094	<Bludištì> Hráè %s rozeznìl zvon. Jeho ozvìna ukazuje na správnı kámen!
+229095	<Bludištì> Hráè %s rozeznìl zvon! Ledovı krunıø praská, ale %s zuøí!
+229096	<Bludištì> Hráè %s rozeznìl zvon! Efekt mrazu všech je vynulován, vaše poškození je plné... ale zvonìní budí snìhuláky!
+229097	Zvon zamrzl na kost. U nezazvoní.
+229098	<Bludištì> %s tøese vìtvemi. Všude padají dárky!
+229099	<Bludištì> %s volá své koøeny! Dokud všechny nezemøou, nedostává ádné poškození!
+229100	<Bludištì> Koøeny jsou pryè! %s znovu dostává poškození!
+229101	<Bludištì> %s svolává svou armádu!
+229102	<Bludištì> %s se skrıvá v ledovém krunıøi! Rozeznìte zvon a rozbijte ho!
+229103	<Bludištì> %s zmrazuje zvon! U se na nìj nedá zvonit a Efekt mrazu teï poroste mnohem rychleji!
+229104	<Bludištì> Zvon bije... probouzí se %s!
+229105	<Bludištì> %s se objeví za %s.
+229106	<Bludištì> Objevuje se %s!
+229107	<Bludištì> Fáze 3: Porazte protivníka: %s.
+229108	<Bludištì> Pozor na jeho Mrazivou støelu! Kdy ji pøipravuje, vypijte horkou èokoládu a ochraòte skupinu.
+229109	<Bludištì> %s chystá Mrazivou støelu! Vypijte horkou èokoládu!
+229110	<Bludištì> Mrazivá støela se roztøíštila o teplo. Skupina je chránìna!
+229111	<Bludištì> Mrazivá støela zasáhla skupinu! Vaše rychlost pohybu a útoku na chvíli silnì klesla!
+229112	[Bludištì] Skupina hráèe %s dokonèila `%s` za %s.
+229113	[Bludištì] Hráè %s dokonèil `%s` sám za %s.
+229114	[Bludištì] Hráè %s dokonèil `%s` za %s.
+229115	<Bludištì> Nikdo z vás nebude moci do tohoto bludištì znovu vstoupit po dobu %s.
+229116	<Bludištì> Do tohoto bludištì nebudeš moci znovu vstoupit po dobu %s.
+229117	<Bludištì> %s padl! Srdce zvonu je volné!
+229118	<Bludištì> Vyzvednìte si odmìnu! Kliknìte na: %s.
+229119	<Bludištì> Byli jste dost rychlí! Bonusové patro otevøete zde: %s.
+229120	<Bludištì> Za %s budete teleportováni ven.
+229121	%s padl.
+229122	Co chceš udìlat?[ENTER]
+229123	Vzít si odmìnu
+229124	Vstoupit do bonusového patra
+229125	Opustit bludištì
+229126	Zavøít
+229127	Svou odmìnu u máš.
+229128	<Bludištì> Hráè %s otevøel bonusové patro! Zniète všechny kameny do %s!
+229129	<Bludištì> Znièené bonusové kameny: %d/%d.
+229130	<Bludištì> Všechny bonusové kameny znièeny! Za %s budete teleportováni ven.
+229131	<Bludištì> Bonusovı èas vypršel.
+229132	<Bludištì> Hráè '%s' opustil bludištì.
+229133	Ahoj, %s.
+229134	Otevøít bludištì
+229135	Zavøít bludištì
+229136	Vynulovat èekací dobu
+229137	Nic, díky
+229138	Jen pro tebe, nebo pro celou tvou skupinu?[ENTER]
+229139	Pro celou mou skupinu
+229140	Pro mì
+229141	Nakonec nic
+229142	Chceš vstoupit do bludištì?[ENTER]
+229143	Ano, jasnì
+229144	Ne, díky
+229145	Tohle nemohu pouít uvnitø bludištì.
+229146	Do bludištì u vstoupit mùeš.
+229147	Èekací doba byla úspìšnì vynulována.
+229148	<Bludištì> Zbıvající èas: %s.
+229149	<Bludištì> Èas vypršel. Budete teleportováni ven z bludištì.
+229150	<Bludištì> Právì jste teleportováni ven z bludištì.
+229151	<Bludištì> Efekt mrazu roste! (Efekt mrazu: %d/%d) Tvé poškození: -%d%%

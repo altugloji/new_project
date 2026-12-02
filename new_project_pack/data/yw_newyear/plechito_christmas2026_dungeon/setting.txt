@@ -1,0 +1,13 @@
+ScriptType	MapSetting
+
+CellScale	200
+HeightScale	0.500000
+
+ViewRadius	128
+
+MapSize	1	2
+BasePosition	0	0
+TextureSet	textureset\plechito_christmas2026_dungeon.txt
+Environment	plechito_christmas2026_dungeon.msenv
+TerrainVisible	0
+

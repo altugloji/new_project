@@ -82,6 +82,18 @@ void CEntity::PacketView(const void * data, int bytes, LPENTITY except)
 
 	FuncPacketView f(data, bytes, except);
 
+#ifdef ENABLE_GM_STEALTH
+	// gizli GM'in yayin paketleri (hareket, guncelleme, efekt...) yalnizca onu gorebilenlere gider
+	if (!m_bIsObserver && IsStealth())
+	{
+		for (const auto & v : m_map_view)
+		{
+			if (!IsHiddenFrom(v.first))
+				f(v);
+		}
+	}
+	else
+#endif
 	if (!m_bIsObserver)
 		for_each(m_map_view.begin(), m_map_view.end(), f);
 

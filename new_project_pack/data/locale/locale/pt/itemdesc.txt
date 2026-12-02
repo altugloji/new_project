@@ -3455,6 +3455,11 @@
 33031	Flor Elemental	Pedra preciosa em forma de flor para melhorares os teus talismãs elementais.
 33032	Prisma Ressuscitador (Q)	Ressuscita-te a ti ou a outro jogador no Templo do Zodíaco.
 33033	Cofre do Zodíaco Dourado	Um cofre misterioso que pode contar Armas ou Equipamento do Zodíaco ou Faixas.
+33106	Sino de Prata	Um sino de prata que abre o caminho para a Gruta dos Sinos de Inverno.
+33107	Reinício de Tempo	Reinicia o tempo de espera da Gruta dos Sinos de Inverno.
+33108	Presente de Natal	Um presente obtido na Gruta dos Sinos de Inverno.
+33109	Chocolate Quente	Uma caneca de chocolate quente para usar na Gruta dos Sinos de Inverno.
+33110	Elixir da Geada	Uma poção que remove um nível de Geada dentro da Gruta dos Sinos de Inverno.
 34067		
 34068		
 34069		

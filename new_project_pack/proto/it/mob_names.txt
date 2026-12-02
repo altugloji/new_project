@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Orso bruno affamato
 5208	Tigre
 5209	Tigre bianca
+5735	Bruto con le Muffole
+5736	Tiratore di Ghiaccioli
+5737	Predone col Berretto
+5738	Spadaccino col Cilindro
+5739	Demone Pacco Regalo
+5740	Treant di Zucchero
+5741	Maciullatore Glaciale
+5742	Treant Corona di Stelle
+5743	Behemoth Corona di Gelo
+5744	Re della Campana Gelata
 6001	Spirito fiamma ardente
 6002	Tigre fiamma ardente
 6003	Fiamma ardente
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Portale Invasione SungMa
 8645	Portale Invasione SungMa
 8646	Portale Invasione SungMa
+8888	Metin della Pallina
+8889	Metin dei Regali
+8890	Metin dei Dolci
+8891	Metin del Regalo Rosso
+8892	Metin del Regalo Dorato
 9001	Mercante d'Armi
 9002	Mercante d'Armature
 9003	Bottegaia
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Fiore del potere Vento
 9106	Fiore del potere Terra
 9107	Fiore del potere Osc.
+9720	Guardiano del Dungeon
+9721	Baule della Ricompensa
+9722	Campanile
+9723	Campanile Ghiacciato
 10001	Zona_Yayang 4002 8995
 10002	Zona_Yongan 4503 9050
 10003	Zona_Bokjung 1118 2161

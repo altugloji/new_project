@@ -13448,3 +13448,154 @@
 90311	Oggetto richiesto
 90312	Non hai abbastanza Yang.
 90313	Congratulazioni! Il tuo cavallo è salito di livello.
+229001	Grotta delle Campane d'Inverno
+229002	GM: Grotta delle Campane d'Inverno
+229003	Prendi una Cioccolata Calda
+229004	%d sec
+229005	%d min
+229006	%d min %d sec
+229007	%d h
+229008	%d h %d min
+229009	Il dungeon è attualmente in manutenzione.[ENTER]Attendi che un GM ne annunci la riapertura.[ENTER]
+229010	Per richiedere l'accesso al dungeon devi[ENTER]trovarti nella mappa corretta.[ENTER]
+229011	Mappa corretta: %s.[ENTER]
+229012	Per richiedere l'accesso al dungeon[ENTER]devi lasciare il gruppo.[ENTER]
+229013	Per richiedere l'accesso al dungeon[ENTER]devi essere il capogruppo.[ENTER]
+229014	Per richiedere l'accesso al dungeon tutti i membri[ENTER]devono essere online e vicino a me.[ENTER]
+229015	Per richiedere l'accesso al dungeon il gruppo[ENTER]deve avere almeno %d membri.[ENTER]
+229016	Per richiedere l'accesso al dungeon[ENTER]devi far parte di un gruppo.[ENTER]
+229017	Stato del dungeon:
+229018	- Gli ingressi sono chiusi.[ENTER]
+229019	- Gli ingressi sono aperti.[ENTER]
+229020	Il dungeon è stato chiuso.[ENTER]
+229021	Il dungeon è stato aperto.[ENTER]
+229022	I tempi di attesa del tuo gruppo[ENTER]sono stati azzerati.[ENTER]
+229023	Il tempo di attesa è stato azzerato.[ENTER]
+229024	Livello minimo: %d, livello massimo: %d
+229025	Dopo uno scambio devi attendere 10 secondi
+229026	Ogni membro deve avere %dx %s
+229027	Devi avere %dx %s
+229028	Requisiti:
+229029	1. Nessuna restrizione.[ENTER]
+229030	[ENTER]Il gruppo soddisfa tutti i requisiti.[ENTER]
+229031	[ENTER]Questi membri non soddisfano i requisiti:
+229032	[ENTER]Soddisfi tutti i requisiti.[ENTER]
+229033	[ENTER]Non soddisfi i seguenti requisiti:
+229034	[Avviso dungeon]: %s e il suo gruppo sono entrati in `%s`.
+229035	[Avviso dungeon] %s ha fatto il suo ingresso in `%s`.
+229036	[Avviso dungeon] %s ha fatto il suo ingresso in `%s` in solitaria.
+229037	Questi membri hanno completato il dungeon di[ENTER]recente e devono attendere ancora:[ENTER]
+229038	Hai completato il dungeon di recente.[ENTER]Devi attendere ancora.[ENTER]
+229039	Tempo rimanente: %s.[ENTER]
+229040	Non posso usarlo fuori dal dungeon.
+229041	Qui non c'è nessun Effetto Gelo, non serve a nulla.
+229042	Non hai alcun Effetto Gelo, il tuo danno è già al massimo.
+229043	Ti scaldi: l'Effetto Gelo è svanito, il tuo danno è di nuovo al massimo!
+229044	Ti scaldi: Effetto Gelo ridotto, il tuo danno aumenta. (Effetto Gelo: %d)
+229045	Regalo rosso: Effetto Gelo -%d, il tuo danno aumenta! (Effetto Gelo: %d)
+229046	Regalo dorato fortunato: Effetto Gelo -%d, il tuo danno aumenta! (Effetto Gelo: %d)
+229047	<Dungeon> %s ha avuto fortuna con un regalo dorato, Effetto Gelo ridotto!
+229048	Carbone nel regalo dorato: Effetto Gelo +%d, il tuo danno cala! (Effetto Gelo: %d)
+229049	<Dungeon> %s ha trovato carbone in un regalo dorato, Effetto Gelo aumentato!
+229050	<Dungeon> Regali non distrutti in tempo e congelati: %d! Effetto Gelo di tutti +%d, il vostro danno cala.
+229051	Hai già abbastanza Cioccolata Calda.[ENTER]Prima bevila nella grotta.[ENTER]
+229052	La cioccolata si sta ancora scaldando.
+229053	Torna tra %s.[ENTER]
+229054	Ecco, prendi %d tazza/e di Cioccolata Calda.
+229055	Ogni tazza protegge il tuo gruppo da un[ENTER]Colpo di Gelo del %s.[ENTER]
+229056	Conservalo per il Colpo di Gelo del %s.
+229057	Al momento non c'è nulla da cui proteggersi.
+229058	Il gruppo è già protetto.
+229059	<Dungeon> %s ha bevuto la Cioccolata Calda e ha protetto il gruppo dal Colpo di Gelo!
+229060	<Dungeon> Si comincia tra %s. Preparatevi.
+229061	<Dungeon> Il giocatore '%s' è rientrato nel dungeon.
+229062	Ti do di nuovo il benvenuto.
+229063	Questa istanza chiuderà a breve! Raccogli il tuo bottino, presto!
+229064	Tempo rimanente: %s.
+229065	<Dungeon> Il giocatore '%s' non soddisfaceva tutti i requisiti ed è stato espulso dal dungeon.
+229066	Istanza del dungeon non trovata.
+229067	Il teletrasporto ti porterà fuori dal dungeon.
+229068	Avete %s per completare il dungeon.
+229069	<Dungeon> La grotta sta gelando: l'Effetto Gelo sale col tempo e riduce il vostro danno. Distruggete i regali per abbassarlo!
+229070	<Dungeon> Fase 1: Le Caverne Ghiacciate
+229071	<Dungeon> Uccidete tutti i mostri per proseguire.
+229072	<Dungeon> Finite entro %s per sbloccare il piano bonus!
+229073	<Dungeon> La campana è pronta a suonare di nuovo!
+229074	<Dungeon> Stavolta troppo lenti per il piano bonus. Finite comunque il dungeon!
+229075	<Dungeon> Sono caduti dei regali! Distruggerne uno abbassa il tuo Effetto Gelo. Se restano lì troppo a lungo, sale quello di tutti.
+229076	<Dungeon> Mostri rimanenti: %d
+229077	<Dungeon> Sono apparsi %d x %s!
+229078	<Dungeon> Fase 2: Distruggeteli tutti per recuperare i frammenti del cuore della campana.
+229079	<Dungeon> Il %s è ricoperto di ghiaccio! Subisce il %d%% di danni in meno.
+229080	<Dungeon> Il %s sparge ovunque regali rubati!
+229081	<Dungeon> Soffio gelido! Effetto Gelo di tutti +%d, il vostro danno cala. Le guardie accorrono!
+229082	<Dungeon> Frammento del cuore della campana recuperato (%d/%d).
+229083	<Dungeon> Il %s si risveglia sulla scogliera!
+229084	<Dungeon> Fase 3: Sconfiggete il guardiano della discesa.
+229085	<Dungeon> La via verso il basso si apre tra %d secondi!
+229086	<Dungeon> La campana è di nuovo intera! Una sola pietra sorveglia la via: tirate a indovinare o suonate la campana.
+229087	<Dungeon> Piano 2: La Piattaforma delle Campane d'Inverno
+229088	<Dungeon> Fase 1: Trovate e distruggete la pietra giusta.
+229089	<Dungeon> Una pietra sbagliata alza l'Effetto Gelo di tutti di +%d e richiama le guardie.
+229090	<Dungeon> Pietra sbagliata! Effetto Gelo di tutti +%d, il vostro danno cala. Le guardie si risvegliano!
+229091	<Dungeon> La pietra giusta! Il %s si risveglia!
+229092	<Dungeon> Fase 2: Sconfiggete il %s.
+229093	La campana sta ancora tremando. Pronta tra %s.
+229094	<Dungeon> %s ha suonato la campana. La sua eco indica la pietra giusta!
+229095	<Dungeon> %s ha suonato la campana! Il guscio di ghiaccio va in frantumi, ma il %s va su tutte le furie!
+229096	<Dungeon> %s ha suonato la campana! L'Effetto Gelo di tutti è azzerato, il vostro danno è al massimo... ma il rintocco risveglia i pupazzi di neve!
+229097	La campana è completamente congelata. Non suonerà più.
+229098	<Dungeon> Il %s scuote i rami. Cadono regali dappertutto!
+229099	<Dungeon> Il %s richiama le sue radici! È immune finché non muoiono tutte!
+229100	<Dungeon> Le radici sono sparite! Il %s è di nuovo vulnerabile!
+229101	<Dungeon> Il %s chiama il suo esercito!
+229102	<Dungeon> Il %s si nasconde in un guscio di ghiaccio! Suonate la campana per frantumarlo!
+229103	<Dungeon> Il %s ha congelato la campana! Non si può più suonare e l'Effetto Gelo salirà molto più in fretta!
+229104	<Dungeon> La campana rintocca... il %s si risveglia!
+229105	<Dungeon> Il %s appare tra %s.
+229106	<Dungeon> Il %s è apparso!
+229107	<Dungeon> Fase 3: Sconfiggete il %s.
+229108	<Dungeon> Attenti al suo Colpo di Gelo! Bevete una Cioccolata Calda mentre lo prepara per proteggere il gruppo.
+229109	<Dungeon> Il %s sta caricando un Colpo di Gelo! Bevete una Cioccolata Calda!
+229110	<Dungeon> Il Colpo di Gelo si infrange contro il calore. Il gruppo è protetto!
+229111	<Dungeon> Il Colpo di Gelo colpisce il gruppo! La vostra velocità di movimento e di attacco crolla per un po'!
+229112	[Dungeon] %s e il suo gruppo hanno completato `%s` in %s.
+229113	[Dungeon] %s ha completato `%s` in solitaria in %s.
+229114	[Dungeon] %s ha completato `%s` in %s.
+229115	<Dungeon> Nessuno di voi potrà rientrare in questo dungeon per %s.
+229116	<Dungeon> Non potrai rientrare in questo dungeon per %s.
+229117	<Dungeon> Il %s è caduto! Il cuore della campana è libero!
+229118	<Dungeon> Cliccate sul %s per ottenere la ricompensa!
+229119	<Dungeon> Siete stati abbastanza veloci! Aprite il piano bonus dal %s.
+229120	<Dungeon> Sarete teletrasportati fuori tra %s.
+229121	Il %s è caduto.
+229122	Cosa vuoi fare?[ENTER]
+229123	Prendo la ricompensa
+229124	Entro nel piano bonus
+229125	Esco dal dungeon
+229126	Chiudi
+229127	Hai già ricevuto la tua ricompensa.
+229128	<Dungeon> %s ha aperto il piano bonus! Distruggete tutte le pietre entro %s!
+229129	<Dungeon> Pietre bonus distrutte: %d/%d.
+229130	<Dungeon> Tutte le pietre bonus distrutte! Sarete teletrasportati fuori tra %s.
+229131	<Dungeon> Il tempo bonus è scaduto.
+229132	<Dungeon> Il giocatore '%s' ha lasciato il dungeon.
+229133	Ciao, %s.
+229134	Apri il dungeon
+229135	Chiudi il dungeon
+229136	Azzera il tempo di attesa
+229137	Niente, grazie
+229138	Solo per te o per tutto il tuo gruppo?[ENTER]
+229139	Per tutto il mio gruppo
+229140	Per me
+229141	Ho cambiato idea
+229142	Vuoi entrare nel dungeon?[ENTER]
+229143	Sì, certo
+229144	No, grazie
+229145	Non posso usarlo dentro il dungeon.
+229146	Puoi già entrare nel dungeon.
+229147	Il tempo di attesa è stato azzerato con successo.
+229148	<Dungeon> Tempo rimanente: %s.
+229149	<Dungeon> Tempo scaduto. Sarete teletrasportati fuori dal dungeon.
+229150	<Dungeon> State per essere teletrasportati fuori dal dungeon.
+229151	<Dungeon> L'Effetto Gelo aumenta! (Effetto Gelo: %d/%d) Il tuo danno: -%d%%

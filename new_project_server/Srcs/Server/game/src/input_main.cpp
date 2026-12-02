@@ -53,6 +53,12 @@
 #ifdef ENABLE_PHANTOM_METIN_TRAP
 #include "phantom_metin_trap.h"
 #endif
+#ifdef ENABLE_COMBO_MULTIHIT_DETECT
+#include "combo_multihit.h"
+#endif
+#ifdef ENABLE_QUICKSELL_DRIP_DETECT
+#include "quicksell_drip.h"
+#endif
 #include "../../common/PulseManager.h"
 
 #ifdef ENABLE_CHARACTER_CHEST
@@ -260,7 +266,10 @@ EVENTFUNC(block_chat_by_ip_event)
 
 bool SpamBlockCheck(LPCHARACTER ch, const char* const buf, const size_t buflen)
 {
-	if (ch->GetLevel() < g_iSpamBlockMaxLevel)
+	// GM'ler muaf. spam_block_max_level 0 (varsayilan) = tum seviyeler kontrol edilir; >0 ise yalniz
+	// o seviyenin altindakiler (eski davranis). Eski varsayilan 10 idi, bagirma ise 15 seviye istedigi
+	// icin bagirma spam'i hic kontrol edilmiyordu.
+	if (ch->GetGMLevel() == GM_PLAYER && (g_iSpamBlockMaxLevel <= 0 || ch->GetLevel() < g_iSpamBlockMaxLevel))
 	{
 		auto it = spam_score_of_ip.find(ch->GetDesc()->GetHostName());
 
@@ -1206,7 +1215,15 @@ void CInputMain::ItemDelete(LPCHARACTER ch, const char* data)
 	struct command_item_delete* pinfo = (struct command_item_delete*) data;
 
 	if (ch)
-		ch->DeleteItem(pinfo->Cell);
+	{
+		const bool bOk = ch->DeleteItem(pinfo->Cell);
+#ifdef ENABLE_QUICKSELL_DRIP_DETECT
+		// F5 penceresinden tek tek satis/silme tespiti (yalniz log; quicksell_drip.cpp)
+		QuickSellDrip_OnPacket(ch, false, bOk);
+#else
+		(void) bOk;
+#endif
+	}
 }
 
 void CInputMain::ItemSell(LPCHARACTER ch, const char* data)
@@ -1214,7 +1231,14 @@ void CInputMain::ItemSell(LPCHARACTER ch, const char* data)
 	struct command_item_sell* pinfo = (struct command_item_sell*) data;
 
 	if (ch)
-		ch->SellItem(pinfo->Cell);
+	{
+		const bool bOk = ch->SellItem(pinfo->Cell);
+#ifdef ENABLE_QUICKSELL_DRIP_DETECT
+		QuickSellDrip_OnPacket(ch, true, bOk);
+#else
+		(void) bOk;
+#endif
+	}
 }
 #endif
 void CInputMain::ItemMove(LPCHARACTER ch, const char * data) const
@@ -2216,6 +2240,12 @@ void CInputMain::Move(LPCHARACTER ch, const char * data) const
 			}
 		}
 
+#ifdef ENABLE_COMBO_MULTIHIT_DETECT
+		// yeni kombo penceresi: ayni hedefe kombo basina cift vurus tespiti (clientless bot imzasi)
+		if (pinfo->bFunc == FUNC_COMBO || pinfo->bFunc == FUNC_ATTACK)
+			ComboMultiHit_OnCombo(ch);
+#endif
+
 		if (pinfo->bFunc == FUNC_COMBO && g_bCheckMultiHack)
 		{
 			CheckComboHack(ch, pinfo->bArg, pinfo->dwTime, CheckSpeedHack);
@@ -2381,6 +2411,11 @@ void CInputMain::Attack(LPCHARACTER ch, const BYTE header, const char* data) con
 						return;
 					}
 				}
+
+#ifdef ENABLE_COMBO_MULTIHIT_DETECT
+				if (packMelee->bType == 0)
+					ComboMultiHit_OnAttack(ch, victim);
+#endif
 
 				ch->Attack(victim, packMelee->bType);
 			}
@@ -2650,7 +2685,15 @@ void CInputMain::Target(LPCHARACTER ch, const char * pcData) const
 		ch->GetDesc()->Packet(&pckTarget, sizeof(TPacketGCTarget));
 	}
 	else
-		ch->SetTarget(CHARACTER_MANAGER::instance().Find(p->dwVID));
+	{
+		LPCHARACTER pkTarget = CHARACTER_MANAGER::instance().Find(p->dwVID);
+#ifdef ENABLE_GM_STEALTH
+		// gizli GM hedef alinamaz: VID taramasiyla (hedef paketi cevabindan) varligi anlasilmasin
+		if (pkTarget && pkTarget->IsHiddenFrom(ch))
+			pkTarget = nullptr;
+#endif
+		ch->SetTarget(pkTarget);
+	}
 }
 
 void CInputMain::Warp(LPCHARACTER ch, const char * pcData) const

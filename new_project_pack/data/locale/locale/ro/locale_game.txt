@@ -3850,3 +3850,8 @@ LUCKYDRAW_CLOSED	Evenimentul este închis momentan.
 LUCKYDRAW_TIME_HEADER	Timp rãmas
 LUCKYDRAW_YANG_NEEDED	Yang necesar:
 LUCKYDRAW_WINNER_TICKETS	%s (%s Bilete)
+FROST_TITLE	Efect de Ger
+FROST_LEVEL	Efect de Ger: %d/%d
+FROST_DAMAGE	Daunele tale: -%d%%
+FROST_VISUAL	Cu cât e mai mare, cu atât faci daune mai mici. Distruge cadouri, trage clopotul sau bea Elixirul Gerului.
+CAST_BAR_FROST_SHOT	Loviturã de Ger

@@ -977,6 +977,16 @@ VNUM	LOCALE_NAME
 5207	Hladový hnìdý medvìd
 5208	Tygr
 5209	Bílý tygr
+5735	Rváè v palèácích
+5736	Støelec rampouchù
+5737	Plenitel v kulichu
+5738	Šermíø v cylindru
+5739	Dárkový ïábel
+5740	Cukrový ent
+5741	Ledový drtiè
+5742	Ent hvìzdné koruny
+5743	Behemot mrazivé koruny
+5744	Král mrazivého zvonu
 6001	Duch žhavých plamenù
 6002	Tygr žhavých plamenù
 6003	Žhavý plamen
@@ -1682,6 +1692,11 @@ VNUM	LOCALE_NAME
 8644	Invazní portál Sung Ma
 8645	Invazní portál Sung Ma
 8646	Invazní portál Sung Ma
+8888	Metin vánoèní baòky
+8889	Metin dárkù
+8890	Metin cukroví
+8891	Metin èerveného dárku
+8892	Metin zlatého dárku
 9001	Obchodník se zbranìmi
 9002	Obchodník s výzbrojí
 9003	Obchodnice smíš. zbožím
@@ -1704,6 +1719,10 @@ VNUM	LOCALE_NAME
 9105	Kvìtina síly vìtru
 9106	Kvìtina síly Zemì
 9107	Kvìtina síly temnoty
+9720	Strážce bludištì
+9721	Truhla s odmìnou
+9722	Zvonice
+9723	Zamrzlá zvonice
 10001	Oblast_Jayang 4002 8995
 10002	Oblast_Yongan 4503 9050
 10003	Oblast_Bokjung 1118 2161
