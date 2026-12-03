@@ -4,11 +4,13 @@
 -- ve canavarlara karsi guc (AFFECT_COLLECT, giriste/60 sn'de bir senkron) = N * 2 %.
 -- Yeni kademe oncekinin yerine gecer, sureyi 48 saate yeniler. 50.000'de sayac sifirlanir,
 -- tur numarasi artar, bonus bitene kadar teslim kapanir.
--- Siralama: oyuncunun turdaki teslimi quest flag "given_<tur>" (player.quest tablosu) ->
+-- Siralama kalicidir (tur sifirlaninca sifirlanmaz): oyuncunun her turdaki teslimi quest flag
+-- "given_<tur>" (player.quest tablosu), siralama bunlarin oyuncu basina toplami ->
 -- mysql_direct_query ile ilk 10; sonuc cekirdek basina 60 sn onbellekte. Quest flag'leri DB'ye
 -- gecikmeli yazildigi icin siralama birkac dakika geriden gelebilir.
--- Elle odul icin (player DB): SELECT p.name, q.lValue FROM quest q JOIN player p ON p.id=q.dwPID
---   WHERE q.szName='xmas_sock' AND q.szState='given_0' ORDER BY q.lValue DESC;
+-- Siralama ekrani metinleri simdilik dosyada Turkce (cp1254), locale_quest.txt'te degil.
+-- Elle odul icin (player DB): SELECT p.name, SUM(q.lValue) AS toplam FROM quest q JOIN player p ON p.id=q.dwPID
+--   WHERE q.szName='xmas_sock' AND q.szState LIKE 'given\_%' GROUP BY q.dwPID ORDER BY toplam DESC;
 -- Metinler client locale_quest.txt (21610-21623, 21629-21631, 21633-21640).
 -- Event flag'ler: xs_count, xs_round, xs_tier, xs_bonus, xs_end, xs_lock
 quest xmas_sock begin
@@ -101,18 +103,19 @@ quest xmas_sock begin
 			xmas_sock.sync_monster()
 		end
 
-		-- Turun ilk N oyuncusu: { {name=, cnt=}, ... }, cekirdek basina onbellekli.
-		function get_rank(round)
+		-- Genel (kalici) siralama: tum turlarin given_<tur> toplami, oyuncu basina ilk N.
+		-- Tur sifirlansa da eski teslimler sayilir. { {name=, cnt=}, ... }, cekirdek basina onbellekli.
+		function get_rank()
 			local c = xmas_sock.cfg()
-			XMAS_SOCK_RANK = XMAS_SOCK_RANK or {}
-			local cached = XMAS_SOCK_RANK[round]
+			local cached = XMAS_SOCK_RANK_ALL
 			if cached ~= nil and get_time() - cached.t < c.rank_cache_sec then
 				return cached.rows
 			end
 
-			local q = "SELECT p.name AS name, q.lValue AS cnt FROM quest q JOIN player p ON p.id = q.dwPID" ..
-				" WHERE q.szName = 'xmas_sock' AND q.szState = 'given_" .. round .. "' AND q.lValue > 0" ..
-				" ORDER BY q.lValue DESC LIMIT " .. c.rank_size
+			local q = "SELECT p.name AS name, CAST(SUM(q.lValue) AS UNSIGNED) AS cnt" ..
+				" FROM quest q JOIN player p ON p.id = q.dwPID" ..
+				" WHERE q.szName = 'xmas_sock' AND q.szState LIKE 'given\\_%' AND q.lValue > 0" ..
+				" GROUP BY q.dwPID, p.name ORDER BY cnt DESC LIMIT " .. c.rank_size
 			local n, res = mysql_direct_query(q)
 
 			local rows = {}
@@ -122,24 +125,34 @@ quest xmas_sock begin
 				end
 			end
 
-			XMAS_SOCK_RANK[round] = { t = get_time(), rows = rows }
+			XMAS_SOCK_RANK_ALL = { t = get_time(), rows = rows }
 			return rows
 		end
 
-		function show_rank(round, header_id)
+		-- Oyuncunun tum turlardaki toplam teslimi.
+		function my_total()
+			local total = 0
+			for r = 0, game.get_event_flag("xs_round") do
+				total = total + pc.getqf("given_" .. r)
+			end
+			return total
+		end
+
+		-- Siralama metinleri simdilik locale_quest.txt yerine dogrudan Turkce (cp1254).
+		function show_rank()
 			xmas_sock.title()
-			say(LC(header_id)) -- This round's / last round's top deliverers:
-			local rows = xmas_sock.get_rank(round)
+			say("En çok çorap teslim edenler (tüm turlar):")
+			local rows = xmas_sock.get_rank()
 			if table.getn(rows) == 0 then
-				say(LC(21637)) -- Nobody has delivered stockings yet.
+				say("Henüz kimse çorap teslim etmedi.")
 			else
 				for i = 1, table.getn(rows) do
-					say(LC(21634, i, rows[i].name, xmas_sock.fmt_num(rows[i].cnt))) -- %d. %s - %s
+					say(string.format("%d. %s - %s", i, rows[i].name, xmas_sock.fmt_num(rows[i].cnt)))
 				end
 			end
 			say("")
-			say(LC(21617, xmas_sock.fmt_num(pc.getqf("given_" .. round)))) -- You delivered: %s
-			say(LC(21638)) -- The ranking updates with a few minutes delay.
+			say("Toplam teslimin: " .. xmas_sock.fmt_num(xmas_sock.my_total()))
+			say("Sýralama birkaç dakika gecikmeyle güncellenir.")
 		end
 
 		function deliver()
@@ -239,7 +252,7 @@ quest xmas_sock begin
 				say(LC(21617, xmas_sock.fmt_num(pc.getqf("given_" .. round)))) -- You delivered: %s
 			end
 
-			-- Secenekler: teslim (acikken ve corap varken), bu tur / onceki tur siralamasi, kapat.
+			-- Secenekler: teslim (acikken ve corap varken), genel siralama (her zaman), kapat.
 			local have = pc.count_item(c.item)
 			local opts = {}
 			local acts = {}
@@ -247,14 +260,8 @@ quest xmas_sock begin
 				table.insert(opts, LC(21622, have)) -- Deliver all (%d)
 				table.insert(acts, "deliver")
 			end
-			if not locked then
-				table.insert(opts, LC(21633)) -- Ranking: this round
-				table.insert(acts, "rank_now")
-			end
-			if round > 0 then
-				table.insert(opts, LC(21635)) -- Ranking: last round
-				table.insert(acts, "rank_prev")
-			end
+			table.insert(opts, "Sýralama")
+			table.insert(acts, "rank")
 			table.insert(opts, LC(21623)) -- Close
 			table.insert(acts, "close")
 
@@ -266,10 +273,8 @@ quest xmas_sock begin
 			local act = acts[s]
 			if act == "deliver" then
 				xmas_sock.deliver()
-			elseif act == "rank_now" then
-				xmas_sock.show_rank(round, 21639)
-			elseif act == "rank_prev" then
-				xmas_sock.show_rank(round - 1, 21640)
+			elseif act == "rank" then
+				xmas_sock.show_rank()
 			end
 		end
 	end

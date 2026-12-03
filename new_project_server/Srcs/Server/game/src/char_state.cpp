@@ -520,6 +520,7 @@ void CHARACTER::__StateIdle_NPC()
 	}
 	else
 	{
+#ifndef ENABLE_SANTA_STATIC
 		if (GetRaceNum() == xmas::MOB_SANTA_VNUM)
 		{
 			if (get_dword_time() > m_dwPlayStartTime)
@@ -551,6 +552,7 @@ void CHARACTER::__StateIdle_NPC()
 				return;
 			}
 		}
+#endif
 
 		if (!IS_SET(m_pointsInstant.dwAIFlag, AIFLAG_NOMOVE))
 		{

@@ -1610,10 +1610,10 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 
 		const int iDropPerKill[MOB_RANK_MAX_NUM] =
 		{
-			2000,
 			1000,
-			300,
-			50,
+			700,
+			600,
+			500,
 			0,
 			0,
 		};

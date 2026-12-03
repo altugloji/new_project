@@ -308,3 +308,9 @@ enum eCommonDefines {
 #define ENABLE_DUNGEON_UNIQUE_MOTION								// d.unique_motion(unique_key [, special_index 0..5]): unique mob/NPC'ye SPECIAL motion oynatir (FUNC_MOB_SKILL hareket paketi; client C++ degisikligi yok, modelin motlist.txt'sinde SPECIAL satiri olmali)
 #define ENABLE_DUNGEON_AFFECT_ALL									// d.add_affect_all(apply, deger, sn [, yuzde]) / d.remove_affect_all(): zindandaki her canli oyuncuya sureli (istege bagli % bazli) afekt; AFFECT_DUNGEON_TIMED (310), DB'ye kaydedilmez, yenilenince ust uste binmez
 #define ENABLE_FROST_SYSTEM											// Frost: oyuncu basina yigin (0..max, en fazla 10) -> oyuncunun canavara verdigi hasarda % azalma (istege bagli yalniz boss/metin); pc.frost_* / d.frost_*; DB'ye kaydedilmez; HUD: CHAT_TYPE_COMMAND "frost_state <yigin> <max> <yuzde>" (client: game.py + uiaffectshower.py)
+
+// ---- Noel Baba (20031) sabit ----
+// Stok xmas kodu 20031'i dogduktan 30 sn sonra siler ve 50 dk sonra 61-64/3/23/43'ten rastgele birinde yeniden dogurur
+// (xmas_santa event flag'i 0 ise hic dogurmaz). Bu define acikken bu gezme kapali: /m ya da regen ile konan Noel Baba yerinde kalir.
+// /xmas_santa 0 ile silme ve /xmas_santa 1 ile 61'de dogurma aynen calisir. (yalnizca game rebuild)
+#define ENABLE_SANTA_STATIC											// Noel Baba (20031) haritalar arasi gezmez / kendiliginden kaybolmaz (char_state.cpp)
