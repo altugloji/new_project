@@ -13599,3 +13599,36 @@
 229149	<Fangehul> Tiden er udløbet. I bliver teleporteret ud af fangehullet.
 229150	<Fangehul> I bliver teleporteret ud af fangehullet.
 229151	<Fangehul> Frosteffekten stiger! (Frosteffekt: %d/%d) Din skade: -%d%%
+21600	Nytårsgave
+21601	Ho ho ho! Godt nytår, min ven!
+21602	Må det nye år bringe dig sundhed, held
+21603	og masser af bytte. Jeg har en gave til dig!
+21604	Du har allerede fået din gave.
+21605	Vi ses næste år!
+21606	Dit inventar er fyldt.
+21607	Gør lidt plads og kom tilbage til mig.
+21608	Her er din gave. Pas godt på den!
+21610	Aflever sokker
+21611	Ho ho ho! Jeg samler mine tabte sokker.
+21612	Hver %d sokker hæver alles bonus med %d%%:
+21613	dropchance, EXP og styrke mod monstre.
+21614	Indsamlede sokker: %s / %s
+21615	Aktiv bonus: %d%% (%d t %d min tilbage)
+21616	Der er ingen aktiv bonus lige nu.
+21617	Afleveret i denne runde: %s
+21618	Du har ingen sokker at aflevere.
+21619	Du afleverede %d sokker. Tak!
+21620	Målet er nået! Ingen sokker før bonussen slutter.
+21621	Ny runde om %d t %d min.
+21622	Aflever alle (%d)
+21623	Luk
+21629	<Julemanden> %s sokker indsamlet! I 48 timer får alle %d%% dropchance, EXP og styrke mod monstre!
+21630	<Julemanden> Målet på %s sokker er nået! En ny runde starter om 48 timer.
+21631	Resten kunne jeg ikke tage, runden er fuld.
+21633	Rangliste: denne runde
+21634	%d. %s - %s
+21635	Rangliste: forrige runde
+21637	Ingen har afleveret sokker endnu.
+21638	Ranglisten er nogle minutter forsinket.
+21639	Flest afleverede i denne runde:
+21640	Flest afleverede i forrige runde:

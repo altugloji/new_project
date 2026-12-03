@@ -13599,3 +13599,36 @@
 229149	<Mazmorra> Se ha acabado el tiempo. Se os teletransportará fuera de la mazmorra.
 229150	<Mazmorra> Se os está teletransportando fuera de la mazmorra.
 229151	<Mazmorra> ¡El Efecto de Escarcha aumenta! (Efecto de Escarcha: %d/%d) Tu daño: -%d%%
+21600	Regalo de Año Nuevo
+21601	¡Jo jo jo! ¡Feliz Año Nuevo, amigo!
+21602	Que el año nuevo te traiga salud, suerte
+21603	y mucho botín. ¡Tengo un regalo para ti!
+21604	Ya has recibido tu regalo.
+21605	¡Nos vemos el año que viene!
+21606	Tu inventario está lleno.
+21607	Haz algo de espacio y vuelve a verme.
+21608	Aquí tienes tu regalo. ¡Cuídalo bien!
+21610	Entregar calcetines
+21611	¡Jo jo jo! Estoy reuniendo mis calcetines perdidos.
+21612	Cada %d calcetines suben el bono de todos un %d%%:
+21613	botín, EXP y fuerza contra monstruos.
+21614	Calcetines reunidos: %s / %s
+21615	Bono activo: %d%% (quedan %d h %d min)
+21616	Ahora mismo no hay ningún bono activo.
+21617	Entregados esta ronda: %s
+21618	No tienes calcetines para entregar.
+21619	Has entregado %d calcetines. ¡Gracias!
+21620	¡Meta alcanzada! No acepto más calcetines ahora.
+21621	Nueva ronda en %d h %d min.
+21622	Entregar todos (%d)
+21623	Cerrar
+21629	<Papá Noel> ¡%s calcetines reunidos! Durante 48 horas todos reciben un %d%% de botín, EXP y fuerza contra monstruos.
+21630	<Papá Noel> ¡Se alcanzó la meta de %s calcetines! Una nueva ronda empieza en 48 horas.
+21631	No pude aceptar el resto, esta ronda está completa.
+21633	Ranking: esta ronda
+21634	%d. %s - %s
+21635	Ranking: ronda anterior
+21637	Nadie ha entregado calcetines todavía.
+21638	El ranking se actualiza con unos minutos de retraso.
+21639	Los que más entregaron esta ronda:
+21640	Los que más entregaron la ronda anterior:

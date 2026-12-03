@@ -13599,3 +13599,36 @@
 229149	<Dungeon> Time expired. You'll be teleported out of the dungeon.
 229150	<Dungeon> You are getting teleported out of the dungeon.
 229151	<Dungeon> Frost Effect increased! (Frost Effect: %d/%d) Your damage: -%d%%
+21600	New Year's Gift
+21601	Ho ho ho! Happy New Year, my friend!
+21602	May the new year bring you health, luck
+21603	and plenty of loot. I have a gift for you!
+21604	You have already received your gift.
+21605	See you next year!
+21606	Your inventory is full.
+21607	Make some room and come back to me.
+21608	Here is your gift. Take good care of it!
+21610	Deliver Stockings
+21611	Ho ho ho! I am collecting my lost stockings.
+21612	Every %d stockings raise everyone's bonus by %d%%:
+21613	item drop, EXP and strength against monsters.
+21614	Stockings collected: %s / %s
+21615	Active bonus: %d%% (%d h %d min left)
+21616	No bonus is active right now.
+21617	You delivered this round: %s
+21618	You have no stockings to deliver.
+21619	You delivered %d stockings. Thank you!
+21620	Goal reached! No stockings until the bonus ends.
+21621	A new round starts in %d h %d min.
+21622	Deliver all (%d)
+21623	Close
+21629	<Santa Claus> %s stockings collected! For 48 hours everyone gets %d%% item drop, EXP and strength against monsters!
+21630	<Santa Claus> The goal of %s stockings is reached! A new round starts in 48 hours.
+21631	I could not take the rest, this round is full.
+21633	Ranking: this round
+21634	%d. %s - %s
+21635	Ranking: last round
+21637	Nobody has delivered stockings yet.
+21638	The ranking updates with a few minutes delay.
+21639	Top deliverers of this round:
+21640	Top deliverers of the last round:

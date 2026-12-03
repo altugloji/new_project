@@ -13599,3 +13599,36 @@
 229149	<Donjon> Le temps est écoulé. Vous allez être téléportés hors du donjon.
 229150	<Donjon> Vous êtes téléportés hors du donjon.
 229151	<Donjon> L'Effet de givre augmente ! (Effet de givre : %d/%d) Vos dégâts : -%d%%
+21600	Cadeau du Nouvel An
+21601	Ho ho ho ! Bonne année, mon ami !
+21602	Que la nouvelle année vous apporte santé, chance
+21603	et un riche butin. J'ai un cadeau pour vous !
+21604	Vous avez déjà reçu votre cadeau.
+21605	À l'année prochaine !
+21606	Votre inventaire est plein.
+21607	Faites de la place et revenez me voir.
+21608	Voici votre cadeau. Prenez-en bien soin !
+21610	Remettre des chaussettes
+21611	Ho ho ho ! Je rassemble mes chaussettes perdues.
+21612	Toutes les %d chaussettes : bonus de tous +%d%%
+21613	chance de butin, EXP et force contre les monstres.
+21614	Chaussettes récoltées : %s / %s
+21615	Bonus actif : %d%% (encore %d h %d min)
+21616	Aucun bonus n'est actif pour le moment.
+21617	Remises ce tour : %s
+21618	Vous n'avez aucune chaussette à remettre.
+21619	Vous avez remis %d chaussettes. Merci !
+21620	Objectif atteint ! Je n'en prends plus.
+21621	Nouveau tour dans %d h %d min.
+21622	Tout remettre (%d)
+21623	Fermer
+21629	<Père Noël> %s chaussettes récoltées ! Pendant 48 heures, tout le monde reçoit %d%% de chance de butin, d'EXP et de force contre les monstres !
+21630	<Père Noël> L'objectif de %s chaussettes est atteint ! Un nouveau tour commence dans 48 heures.
+21631	Je n'ai pas pu prendre le reste.
+21633	Classement : ce tour
+21634	%d. %s - %s
+21635	Classement : tour précédent
+21637	Personne n'a encore remis de chaussettes.
+21638	Le classement a quelques minutes de retard.
+21639	Meilleurs donateurs de ce tour :
+21640	Meilleurs donateurs du tour précédent :

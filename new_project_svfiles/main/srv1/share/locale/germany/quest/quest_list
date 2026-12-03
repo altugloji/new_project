@@ -65,3 +65,5 @@ systems/items/ejderha_tilsimi.lua
 systems/warps/isinlanma_yuzugu.lua
 systems/warps/check_trans_ticket.quest
 systems/warps/spider_dungeon_2floor.quest
+events/new_year_gift.quest
+events/xmas_sock.quest

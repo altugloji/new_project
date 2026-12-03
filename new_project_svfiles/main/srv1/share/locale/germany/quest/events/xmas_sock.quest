@@ -1,0 +1,276 @@
+-- Yilbasi corap teslimi (Noel Baba 20031).
+-- Tum oyuncular 50010'u teslim eder; ortak sayac her 10.000'de bir kademe atlar.
+-- Kademe N (1-5): tum krallilara 48 saat esya dusurme + EXP (krallik bonusu, krallik 0 = hepsi)
+-- ve canavarlara karsi guc (AFFECT_COLLECT, giriste/60 sn'de bir senkron) = N * 2 %.
+-- Yeni kademe oncekinin yerine gecer, sureyi 48 saate yeniler. 50.000'de sayac sifirlanir,
+-- tur numarasi artar, bonus bitene kadar teslim kapanir.
+-- Siralama: oyuncunun turdaki teslimi quest flag "given_<tur>" (player.quest tablosu) ->
+-- mysql_direct_query ile ilk 10; sonuc cekirdek basina 60 sn onbellekte. Quest flag'leri DB'ye
+-- gecikmeli yazildigi icin siralama birkac dakika geriden gelebilir.
+-- Elle odul icin (player DB): SELECT p.name, q.lValue FROM quest q JOIN player p ON p.id=q.dwPID
+--   WHERE q.szName='xmas_sock' AND q.szState='given_0' ORDER BY q.lValue DESC;
+-- Metinler client locale_quest.txt (21610-21623, 21629-21631, 21633-21640).
+-- Event flag'ler: xs_count, xs_round, xs_tier, xs_bonus, xs_end, xs_lock
+quest xmas_sock begin
+	state start begin
+		function cfg()
+			return {
+				item = 50010,
+				step = 10000,			-- kademe basina corap
+				max_tier = 5,			-- 5 * 10.000 = 50.000
+				pct_per_tier = 2,		-- kademe basina %
+				duration = 48 * 60 * 60,
+				rank_size = 10,
+				rank_cache_sec = 60,
+			}
+		end
+
+		function fmt_num(n)
+			local s = tostring(n)
+			local out = ""
+			while string.len(s) > 3 do
+				out = "." .. string.sub(s, -3) .. out
+				s = string.sub(s, 1, -4)
+			end
+			return s .. out
+		end
+
+		-- Kalan sure -> saat, dakika (LC argumani olarak; ic ice LC etiketi kullanilamaz).
+		function time_hm(sec)
+			if sec < 0 then sec = 0 end
+			return math.floor(sec / 3600), math.floor(math.mod(sec, 3600) / 60)
+		end
+
+		function title()
+			say_title(string.format("%s:[ENTER]", mob_name(npc.get_race())))
+		end
+
+		-- Ortak sayac. Event flag yerel kopyasi DB'den geri donunce guncellenir; ayni cekirdekte
+		-- arka arkaya iki teslimde eski degeri okumamak icin son yazilan deger kisa sure tutulur.
+		function get_count()
+			local round = game.get_event_flag("xs_round")
+			local v = game.get_event_flag("xs_count")
+			local m = XMAS_SOCK_MIRROR
+			if m ~= nil and m.round == round and get_time() - m.t <= 3 and m.val > v then
+				v = m.val
+			end
+			return v
+		end
+
+		function set_count(v)
+			XMAS_SOCK_MIRROR = { round = game.get_event_flag("xs_round"), val = v, t = get_time() }
+			game.set_event_flag("xs_count", v)
+		end
+
+		-- Canavar bonusunu ortak duruma esitler (giris + 60 sn'lik dongu).
+		function sync_monster()
+			local bonus = game.get_event_flag("xs_bonus")
+			local bonus_end = game.get_event_flag("xs_end")
+			local now = get_time()
+			local active = bonus > 0 and now < bonus_end
+
+			local have = pc.getqf("mon_val")
+			local have_end = pc.getqf("mon_end")
+
+			if have > 0 and (not active or have ~= bonus or have_end ~= bonus_end) then
+				affect.remove_collect(apply.ATTBONUS_MONSTER, have)
+				pc.setqf("mon_val", 0)
+				pc.setqf("mon_end", 0)
+				have = 0
+			end
+
+			if active and have == 0 then
+				affect.add_collect(apply.ATTBONUS_MONSTER, bonus, bonus_end - now)
+				pc.setqf("mon_val", bonus)
+				pc.setqf("mon_end", bonus_end)
+			end
+		end
+
+		function on_tier(tier)
+			local c = xmas_sock.cfg()
+			local bonus = tier * c.pct_per_tier
+
+			game.set_event_flag("xs_tier", tier)
+			game.set_event_flag("xs_bonus", bonus)
+			game.set_event_flag("xs_end", get_time() + c.duration)
+
+			__give_empire_priv(0, 1, bonus, c.duration)	-- PRIV_ITEM_DROP
+			__give_empire_priv(0, 4, bonus, c.duration)	-- PRIV_EXP_PCT
+
+			notice_all(LC(21629, xmas_sock.fmt_num(tier * c.step), bonus)) -- <Santa> %s stockings! 48h +%d%% ...
+			xmas_sock.sync_monster()
+		end
+
+		-- Turun ilk N oyuncusu: { {name=, cnt=}, ... }, cekirdek basina onbellekli.
+		function get_rank(round)
+			local c = xmas_sock.cfg()
+			XMAS_SOCK_RANK = XMAS_SOCK_RANK or {}
+			local cached = XMAS_SOCK_RANK[round]
+			if cached ~= nil and get_time() - cached.t < c.rank_cache_sec then
+				return cached.rows
+			end
+
+			local q = "SELECT p.name AS name, q.lValue AS cnt FROM quest q JOIN player p ON p.id = q.dwPID" ..
+				" WHERE q.szName = 'xmas_sock' AND q.szState = 'given_" .. round .. "' AND q.lValue > 0" ..
+				" ORDER BY q.lValue DESC LIMIT " .. c.rank_size
+			local n, res = mysql_direct_query(q)
+
+			local rows = {}
+			if n ~= nil and n > 0 and n < 1000 and res ~= nil then
+				for i = 1, table.getn(res) do
+					table.insert(rows, { name = res[i].name, cnt = res[i].cnt })
+				end
+			end
+
+			XMAS_SOCK_RANK[round] = { t = get_time(), rows = rows }
+			return rows
+		end
+
+		function show_rank(round, header_id)
+			xmas_sock.title()
+			say(LC(header_id)) -- This round's / last round's top deliverers:
+			local rows = xmas_sock.get_rank(round)
+			if table.getn(rows) == 0 then
+				say(LC(21637)) -- Nobody has delivered stockings yet.
+			else
+				for i = 1, table.getn(rows) do
+					say(LC(21634, i, rows[i].name, xmas_sock.fmt_num(rows[i].cnt))) -- %d. %s - %s
+				end
+			end
+			say("")
+			say(LC(21617, xmas_sock.fmt_num(pc.getqf("given_" .. round)))) -- You delivered: %s
+			say(LC(21638)) -- The ranking updates with a few minutes delay.
+		end
+
+		function deliver()
+			local c = xmas_sock.cfg()
+			local goal = c.step * c.max_tier
+			local now = get_time()
+
+			-- Diyalog beklerken baskasi hedefi doldurmus olabilir: tekrar oku.
+			local lock = game.get_event_flag("xs_lock")
+			if now < lock then
+				xmas_sock.title()
+				say(LC(21620))
+				local h, m = xmas_sock.time_hm(lock - now)
+				say(LC(21621, h, m))
+				return
+			end
+
+			local round = game.get_event_flag("xs_round")
+			local total = xmas_sock.get_count()
+			local n = math.min(pc.count_item(c.item), goal - total)
+			if n <= 0 then
+				return
+			end
+
+			pc.remove_item(c.item, n)
+			local qf = "given_" .. round
+			pc.setqf(qf, pc.getqf(qf) + n)
+
+			local new_total = total + n
+			local old_tier = game.get_event_flag("xs_tier")
+			local new_tier = math.min(math.floor(new_total / c.step), c.max_tier)
+
+			if new_total >= goal then
+				-- Tur bitti: son kademeyi ver, sayaci sifirla, bonus bitene kadar teslimi kapat.
+				xmas_sock.set_count(0)
+				game.set_event_flag("xs_round", round + 1)
+				xmas_sock.on_tier(c.max_tier)
+				game.set_event_flag("xs_tier", 0)
+				game.set_event_flag("xs_lock", get_time() + c.duration)
+				notice_all(LC(21630, xmas_sock.fmt_num(goal))) -- <Santa> Goal of %s reached! New round in 48 hours.
+			else
+				xmas_sock.set_count(new_total)
+				if new_tier > old_tier then
+					xmas_sock.on_tier(new_tier)
+				end
+			end
+
+			xmas_sock.title()
+			say(LC(21619, n)) -- You delivered %d stockings. Thank you!
+			if pc.count_item(c.item) > 0 then
+				say(LC(21631)) -- I could not take the rest: this round is full.
+			end
+			if new_total < goal then
+				say(LC(21614, xmas_sock.fmt_num(new_total), xmas_sock.fmt_num(goal)))
+			end
+		end
+
+		when login begin
+			xmas_sock.sync_monster()
+			loop_timer("xmas_sock_sync", 60)
+		end
+
+		when xmas_sock_sync.timer begin
+			xmas_sock.sync_monster()
+		end
+
+		when 20031.chat.LC(21610) begin -- Deliver Stockings
+			local c = xmas_sock.cfg()
+			local goal = c.step * c.max_tier
+			local now = get_time()
+			local round = game.get_event_flag("xs_round")
+			local lock = game.get_event_flag("xs_lock")
+			local locked = now < lock
+
+			xmas_sock.title()
+			say(LC(21611)) -- Ho ho ho! I am collecting my lost stockings.
+			say(LC(21612, c.step, c.pct_per_tier)) -- Every %d stockings raise everyone's bonus by %d%%:
+			say(LC(21613)) -- item drop, EXP and strength against monsters (48h).
+			say("")
+
+			if locked then
+				say(LC(21620)) -- The goal is reached! I accept no stockings
+				local h, m = xmas_sock.time_hm(lock - now)
+				say(LC(21621, h, m)) -- until the bonus ends. New round in %d h %d min.
+			else
+				say(LC(21614, xmas_sock.fmt_num(xmas_sock.get_count()), xmas_sock.fmt_num(goal))) -- Collected: %s / %s
+			end
+			local bonus = game.get_event_flag("xs_bonus")
+			local bonus_end = game.get_event_flag("xs_end")
+			if bonus > 0 and now < bonus_end then
+				local h, m = xmas_sock.time_hm(bonus_end - now)
+				say(LC(21615, bonus, h, m)) -- Active bonus: %d%% (%d h %d min left)
+			else
+				say(LC(21616)) -- No bonus is active right now.
+			end
+			if not locked then
+				say(LC(21617, xmas_sock.fmt_num(pc.getqf("given_" .. round)))) -- You delivered: %s
+			end
+
+			-- Secenekler: teslim (acikken ve corap varken), bu tur / onceki tur siralamasi, kapat.
+			local have = pc.count_item(c.item)
+			local opts = {}
+			local acts = {}
+			if not locked and have > 0 then
+				table.insert(opts, LC(21622, have)) -- Deliver all (%d)
+				table.insert(acts, "deliver")
+			end
+			if not locked then
+				table.insert(opts, LC(21633)) -- Ranking: this round
+				table.insert(acts, "rank_now")
+			end
+			if round > 0 then
+				table.insert(opts, LC(21635)) -- Ranking: last round
+				table.insert(acts, "rank_prev")
+			end
+			table.insert(opts, LC(21623)) -- Close
+			table.insert(acts, "close")
+
+			if not locked and have <= 0 then
+				say(LC(21618)) -- You have no stockings to deliver.
+			end
+
+			local s = select_table(opts)
+			local act = acts[s]
+			if act == "deliver" then
+				xmas_sock.deliver()
+			elseif act == "rank_now" then
+				xmas_sock.show_rank(round, 21639)
+			elseif act == "rank_prev" then
+				xmas_sock.show_rank(round - 1, 21640)
+			end
+		end
+	end
+end

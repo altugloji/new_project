@@ -13603,3 +13603,36 @@
 229149	<Zindan> Süre doldu. Zindanýn dýþýna ýþýnlanacaksýnýz.
 229150	<Zindan> Zindanýn dýþýna ýþýnlanýyorsunuz.
 229151	<Zindan> Don Etkisi arttý! (Don Etkisi: %d/%d) Verdiðin hasar: -%%%d
+21600	Yýlbaþý Hediyesi
+21601	Ho ho ho! Mutlu yýllar, dostum!
+21602	Yeni yýl sana saðlýk, þans
+21603	ve bol ganimet getirsin. Sana bir hediyem var!
+21604	Hediyeni zaten aldýn.
+21605	Seneye görüþmek üzere!
+21606	Envanterin dolu.
+21607	Biraz yer aç ve tekrar yanýma gel.
+21608	Ýþte hediyen. Ona iyi bak!
+21610	Çorap Teslim Et
+21611	Ho ho ho! Kayýp çoraplarýmý topluyorum.
+21612	Her %d çorapta herkesin bonusu %%%d artar:
+21613	eþya düþürme, EXP ve canavarlara karþý güç.
+21614	Toplanan çorap: %s / %s
+21615	Aktif bonus: %%%d (kalan %d sa %d dk)
+21616	Þu an aktif bonus yok.
+21617	Bu turda teslim ettiðin: %s
+21618	Teslim edecek çorabýn yok.
+21619	%d çorap teslim ettin. Teþekkürler!
+21620	Hedefe ulaþýldý! Bonus bitene kadar çorap almýyorum.
+21621	Yeni tur %d sa %d dk sonra baþlýyor.
+21622	Hepsini teslim et (%d)
+21623	Kapat
+21629	<Noel Baba> %s çorap toplandý! 48 saat boyunca herkese %%%d eþya düþürme, EXP ve canavarlara karþý güç!
+21630	<Noel Baba> %s çorap hedefine ulaþýldý! Yeni tur 48 saat sonra baþlýyor.
+21631	Kalanýný alamadým, bu tur doldu.
+21633	Sýralama: bu tur
+21634	%d. %s - %s
+21635	Sýralama: önceki tur
+21637	Henüz kimse çorap teslim etmedi.
+21638	Sýralama birkaç dakika gecikmeli güncellenir.
+21639	Bu turda en çok çorap teslim edenler:
+21640	Önceki turda en çok çorap teslim edenler:

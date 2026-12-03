@@ -28,12 +28,12 @@ window = {
 		## Board
 		{
 			"name" : "bg1", "type" : "expanded_image", "x" : 0, "y" : 0,
-			"x_scale" : float(SCREEN_WIDTH) / 1024.0, "y_scale" : float(SCREEN_HEIGHT) / 768.0,
+			"x_scale" : float(SCREEN_WIDTH) / 1672.0, "y_scale" : float(SCREEN_HEIGHT) / 941.0,
 			"image" : "locale/common/ui/serverlist.sub",
 		},
 		{
 			"name" : "bg2", "type" : "expanded_image", "x" : 0, "y" : 0,
-			"x_scale" : float(SCREEN_WIDTH) / 1024.0, "y_scale" : float(SCREEN_HEIGHT) / 768.0,
+			"x_scale" : float(SCREEN_WIDTH) / 1672.0, "y_scale" : float(SCREEN_HEIGHT) / 941.0,
 			"image" : "locale/common/ui/login.sub",
 		},
 

@@ -13599,3 +13599,36 @@
 229149	<Temniþã> Timpul a expirat. Veþi fi teleportaþi în afara temniþei.
 229150	<Temniþã> Sunteþi teleportaþi în afara temniþei.
 229151	<Temniþã> Efectul de Ger creºte! (Efect de Ger: %d/%d) Daunele tale: -%d%%
+21600	Cadou de Anul Nou
+21601	Ho ho ho! La mulþi ani, prietene!
+21602	Sã-þi aducã noul an sãnãtate, noroc
+21603	ºi pradã bogatã. Am un cadou pentru tine!
+21604	Þi-ai primit deja cadoul.
+21605	Ne vedem la anul!
+21606	Inventarul tãu este plin.
+21607	Fã puþin loc ºi întoarce-te la mine.
+21608	Iatã cadoul tãu. Ai grijã de el!
+21610	Predã ºosete
+21611	Ho ho ho! Îmi adun ºosetele pierdute.
+21612	La fiecare %d ºosete bonusul tuturor creºte cu %d%%:
+21613	drop, EXP ºi putere împotriva monºtrilor.
+21614	ªosete adunate: %s / %s
+21615	Bonus activ: %d%% (mai sunt %d h %d min)
+21616	Momentan nu existã niciun bonus activ.
+21617	Predate în aceastã rundã: %s
+21618	Nu ai ºosete de predat.
+21619	Ai predat %d ºosete. Mulþumesc!
+21620	Obiectiv atins! Deocamdatã nu primesc ºosete.
+21621	Runda nouã începe în %d h %d min.
+21622	Predã tot (%d)
+21623	Închide
+21629	<Moº Crãciun> S-au adunat %s ºosete! Timp de 48 de ore toþi primesc %d%% drop, EXP ºi putere împotriva monºtrilor!
+21630	<Moº Crãciun> Obiectivul de %s ºosete a fost atins! O rundã nouã începe în 48 de ore.
+21631	Restul nu l-am putut primi, runda este plinã.
+21633	Clasament: runda aceasta
+21634	%d. %s - %s
+21635	Clasament: runda trecutã
+21637	Încã nimeni nu a predat ºosete.
+21638	Clasamentul are câteva minute întârziere.
+21639	Cei mai darnici din aceastã rundã:
+21640	Cei mai darnici din runda trecutã:

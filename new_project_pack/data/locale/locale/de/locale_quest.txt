@@ -13599,3 +13599,36 @@
 229149	<Dungeon> Die Zeit ist abgelaufen. Ihr werdet aus dem Dungeon teleportiert.
 229150	<Dungeon> Ihr werdet aus dem Dungeon teleportiert.
 229151	<Dungeon> Frost-Effekt gestiegen! (Frost-Effekt: %d/%d) Dein Schaden: -%d%%
+21600	Neujahrsgeschenk
+21601	Ho ho ho! Frohes neues Jahr, mein Freund!
+21602	Möge dir das neue Jahr Gesundheit, Glück
+21603	und viel Beute bringen. Ein Geschenk für dich!
+21604	Du hast dein Geschenk bereits erhalten.
+21605	Bis nächstes Jahr!
+21606	Dein Inventar ist voll.
+21607	Schaffe etwas Platz und komm wieder zu mir.
+21608	Hier ist dein Geschenk. Pass gut darauf auf!
+21610	Socken abgeben
+21611	Ho ho ho! Ich sammle meine verlorenen Socken.
+21612	Je %d Socken steigt der Bonus aller um %d%%:
+21613	Dropchance, EP und Stark gegen Monster.
+21614	Gesammelte Socken: %s / %s
+21615	Aktiver Bonus: %d%% (noch %d Std. %d Min.)
+21616	Zurzeit ist kein Bonus aktiv.
+21617	Diese Runde abgegeben: %s
+21618	Du hast keine Socken zum Abgeben.
+21619	Du hast %d Socken abgegeben. Danke!
+21620	Ziel erreicht! Bis zum Bonusende keine Socken.
+21621	Neue Runde in %d Std. %d Min.
+21622	Alle abgeben (%d)
+21623	Schließen
+21629	<Weihnachtsmann> %s Socken gesammelt! 48 Stunden lang erhalten alle %d%% Dropchance, EP und Stark gegen Monster!
+21630	<Weihnachtsmann> Das Ziel von %s Socken ist erreicht! Eine neue Runde beginnt in 48 Stunden.
+21631	Den Rest konnte ich nicht nehmen.
+21633	Rangliste: diese Runde
+21634	%d. %s - %s
+21635	Rangliste: letzte Runde
+21637	Noch niemand hat Socken abgegeben.
+21638	Die Rangliste ist einige Minuten verzögert.
+21639	Die fleißigsten Sammler dieser Runde:
+21640	Die fleißigsten Sammler der letzten Runde:

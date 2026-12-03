@@ -1,0 +1,38 @@
+-- Yilbasi hediyesi: Noel Baba (20031) her karaktere bir kez rastgele bir evcil hayvan verir.
+-- Metinler client locale_quest.txt (216xx).
+quest new_year_gift begin
+	state start begin
+		when 20031.chat.LC(21600) begin -- New Year's Gift
+			local GIFT_ITEMS = {53224, 53225}
+
+			say_title(string.format("%s:[ENTER]", mob_name(npc.get_race())))
+
+			if pc.getqf("gift_taken") == 1 then
+				say(LC(21604)) -- You have already received your gift.
+				say(LC(21605)) -- See you next year!
+				return
+			end
+
+			say(LC(21601)) -- Ho ho ho! Happy New Year, my friend!
+			say(LC(21602)) -- May the new year bring you health, luck
+			say(LC(21603)) -- and plenty of loot. I have a gift for you!
+			wait()
+
+			local vnum = GIFT_ITEMS[number(1, table.getn(GIFT_ITEMS))]
+
+			if not pc.enough_inventory(vnum) then
+				say_title(string.format("%s:[ENTER]", mob_name(npc.get_race())))
+				say(LC(21606)) -- Your inventory is full.
+				say(LC(21607)) -- Make some room and come back to me.
+				return
+			end
+
+			pc.setqf("gift_taken", 1)
+			pc.give_item2(vnum, 1)
+
+			say_title(string.format("%s:[ENTER]", mob_name(npc.get_race())))
+			say(LC(21608)) -- Here is your gift. Take good care of it!
+			say_item_vnum(vnum)
+		end
+	end
+end

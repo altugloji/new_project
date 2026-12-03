@@ -7,6 +7,6 @@ ViewRadius	128
 
 MapSize	4	5
 BasePosition	0	102400
-TextureSet	textureset\metin2_B1.txt
-Environment	B1.msenv
+TextureSet	textureset\plechito_christmas2025_cities.txt
+Environment	plechito_christmas2025_cities.msenv
 

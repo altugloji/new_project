@@ -13599,3 +13599,36 @@
 229149	<Loch> Czas min¹³. Zostaniecie przeniesieni poza loch.
 229150	<Loch> Zostajecie przeniesieni poza loch.
 229151	<Loch> Efekt Mrozu roœnie! (Efekt Mrozu: %d/%d) Twoje obra¿enia: -%d%%
+21600	Prezent noworoczny
+21601	Ho ho ho! Szczêœliwego Nowego Roku, przyjacielu!
+21602	Niech nowy rok przyniesie ci zdrowie, szczêœcie
+21603	i mnóstwo ³upów. Mam dla ciebie prezent!
+21604	Ju¿ odebra³eœ swój prezent.
+21605	Do zobaczenia za rok!
+21606	Twój ekwipunek jest pe³ny.
+21607	Zrób trochê miejsca i wróæ do mnie.
+21608	Oto twój prezent. Dbaj o niego!
+21610	Oddaj skarpety
+21611	Ho ho ho! Zbieram moje zgubione skarpety.
+21612	Ka¿de %d skarpet zwiêksza bonus wszystkich o %d%%:
+21613	szansa na drop, PD i si³a przeciw potworom.
+21614	Zebrane skarpety: %s / %s
+21615	Aktywny bonus: %d%% (zosta³o %d godz. %d min)
+21616	Obecnie ¿aden bonus nie jest aktywny.
+21617	Oddane w tej rundzie: %s
+21618	Nie masz skarpet do oddania.
+21619	Oddano skarpety: %d. Dziêkujê!
+21620	Cel osi¹gniêty! Na razie nie przyjmujê skarpet.
+21621	Nowa runda za %d godz. %d min.
+21622	Oddaj wszystkie (%d)
+21623	Zamknij
+21629	<Œwiêty Miko³aj> Zebrano skarpety: %s! Przez 48 godzin wszyscy otrzymuj¹ %d%% szansy na drop, PD i si³y przeciw potworom!
+21630	<Œwiêty Miko³aj> Cel osi¹gniêty, zebrano skarpety: %s! Nowa runda za 48 godzin.
+21631	Reszty nie mog³em przyj¹æ, ta runda jest pe³na.
+21633	Ranking: ta runda
+21634	%d. %s - %s
+21635	Ranking: poprzednia runda
+21637	Nikt jeszcze nie odda³ skarpet.
+21638	Ranking ma kilka minut opóŸnienia.
+21639	Najwiêcej oddanych w tej rundzie:
+21640	Najwiêcej oddanych w poprzedniej rundzie:

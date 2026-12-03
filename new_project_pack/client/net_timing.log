@@ -1,0 +1,307 @@
+
+==== client start pid=15196 ====
+11:52:26.570 PHASE HandShake (onceki=-, surdu=0ms)
+11:52:26.588 HANDSHAKE round=1 server_delta=0
+11:52:26.719 HANDSHAKE round=2 server_delta=79
+11:52:26.851 HANDSHAKE round=3 server_delta=60
+11:52:27.000 PHASE Login (onceki=HandShake, surdu=437ms)
+11:52:27.345 PHASE Select (onceki=Login, surdu=344ms)
+11:52:27.546 CHARLIST direct_enter=0
+11:52:28.006 CONNECT_GAME slot=0 charlist -> connect = 453ms
+11:52:28.171 PHASE HandShake (onceki=Select, surdu=828ms)
+11:52:28.188 HANDSHAKE round=1 server_delta=0
+11:52:28.321 HANDSHAKE round=2 server_delta=79
+11:52:28.451 HANDSHAKE round=3 server_delta=60
+11:52:28.617 PHASE Login (onceki=HandShake, surdu=438ms)
+11:52:28.947 PHASE Select (onceki=Login, surdu=328ms)
+11:52:28.963 CHARLIST direct_enter=1
+11:52:29.098 SELECT_SENT index=0 select_phase -> select_sent = 156ms
+11:52:29.557 PHASE Loading (onceki=Select, surdu=609ms)
+11:52:32.135 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 2578ms
+11:52:32.706 PHASE Game (onceki=Loading, surdu=3156ms)
+11:52:32.706   entergame_sent -> game_phase = 578ms
+11:52:57.078 GAME_SUMMARY leave elapsed=24s attack=0 sync_packets=0 sync_victims=0 ownership=0 ownership_mine=0 timesync=0
+11:52:57.078 PHASE HandShake (onceki=Game, surdu=24375ms)
+11:52:57.095 HANDSHAKE round=1 server_delta=0
+11:52:57.228 HANDSHAKE round=2 server_delta=79
+11:52:57.359 HANDSHAKE round=3 server_delta=60
+11:52:57.508 PHASE Login (onceki=HandShake, surdu=422ms)
+11:52:57.855 PHASE Select (onceki=Login, surdu=344ms)
+11:52:57.871 CHARLIST direct_enter=1
+11:52:58.096 SELECT_SENT index=0 select_phase -> select_sent = 250ms
+11:52:58.497 PHASE Loading (onceki=Select, surdu=641ms)
+11:52:58.881 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 390ms
+11:52:59.000 PHASE Game (onceki=Loading, surdu=515ms)
+11:52:59.000   entergame_sent -> game_phase = 125ms
+11:55:57.045 TIMESYNC_REPLY server_delta=0
+11:55:57.192 TIMESYNC_REPLY server_delta=60
+11:58:57.043 TIMESYNC_REPLY server_delta=0
+11:58:57.159 TIMESYNC_REPLY server_delta=40
+12:01:57.058 TIMESYNC_REPLY server_delta=0
+12:01:57.207 TIMESYNC_REPLY server_delta=60
+12:04:57.057 TIMESYNC_REPLY server_delta=0
+12:04:57.171 TIMESYNC_REPLY server_delta=39
+12:07:57.072 TIMESYNC_REPLY server_delta=0
+12:07:57.220 TIMESYNC_REPLY server_delta=60
+12:08:16.806 GAME_SUMMARY tick elapsed=917s attack=0 sync_packets=0 sync_victims=0 ownership=1 ownership_mine=0 timesync=10
+12:09:21.551 GAME_SUMMARY tick elapsed=982s attack=0 sync_packets=0 sync_victims=0 ownership=2 ownership_mine=0 timesync=10
+12:10:57.070 TIMESYNC_REPLY server_delta=0
+12:10:57.252 TIMESYNC_REPLY server_delta=60
+12:13:57.069 TIMESYNC_REPLY server_delta=0
+12:13:57.251 TIMESYNC_REPLY server_delta=40
+12:13:57.398 TIMESYNC_REPLY server_delta=60
+12:15:10.542 GAME_SUMMARY leave elapsed=1331s attack=0 sync_packets=0 sync_victims=0 ownership=3 ownership_mine=0 timesync=15
+12:15:10.542 PHASE HandShake (onceki=Game, surdu=1331532ms)
+12:15:10.560 HANDSHAKE round=1 server_delta=0
+12:15:10.707 HANDSHAKE round=2 server_delta=80
+12:15:10.865 PHASE Login (onceki=HandShake, surdu=328ms)
+12:15:11.203 PHASE Select (onceki=Login, surdu=343ms)
+12:15:11.220 CHARLIST direct_enter=1
+12:15:11.450 SELECT_SENT index=0 select_phase -> select_sent = 235ms
+12:15:11.863 PHASE Loading (onceki=Select, surdu=657ms)
+12:15:12.246 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 375ms
+12:15:12.506 PHASE Game (onceki=Loading, surdu=640ms)
+12:15:12.506   entergame_sent -> game_phase = 265ms
+12:16:28.820 GAME_SUMMARY leave elapsed=76s attack=0 sync_packets=0 sync_victims=0 ownership=0 ownership_mine=0 timesync=0
+12:16:28.820 PHASE HandShake (onceki=Game, surdu=76313ms)
+12:16:28.835 HANDSHAKE round=1 server_delta=0
+12:16:28.983 HANDSHAKE round=2 server_delta=79
+12:16:29.133 PHASE Login (onceki=HandShake, surdu=312ms)
+12:16:29.480 PHASE Select (onceki=Login, surdu=344ms)
+12:16:29.496 CHARLIST direct_enter=1
+12:16:29.722 SELECT_SENT index=0 select_phase -> select_sent = 250ms
+12:16:30.123 PHASE Loading (onceki=Select, surdu=641ms)
+12:16:30.504 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 390ms
+12:16:30.731 PHASE Game (onceki=Loading, surdu=609ms)
+12:16:30.731   entergame_sent -> game_phase = 219ms
+12:19:28.785 TIMESYNC_REPLY server_delta=0
+12:19:28.900 TIMESYNC_REPLY server_delta=60
+12:19:29.016 TIMESYNC_REPLY server_delta=39
+
+==== client start pid=23316 ====
+12:20:04.066 PHASE HandShake (onceki=-, surdu=0ms)
+12:20:04.081 HANDSHAKE round=1 server_delta=0
+12:20:04.214 HANDSHAKE round=2 server_delta=80
+12:20:04.330 HANDSHAKE round=3 server_delta=60
+12:20:04.462 PHASE Login (onceki=HandShake, surdu=390ms)
+12:20:04.791 PHASE Select (onceki=Login, surdu=329ms)
+12:20:04.980 CHARLIST direct_enter=0
+12:20:05.451 CONNECT_GAME slot=0 charlist -> connect = 484ms
+12:20:05.632 PHASE HandShake (onceki=Select, surdu=843ms)
+12:20:05.649 HANDSHAKE round=1 server_delta=0
+12:20:05.781 HANDSHAKE round=2 server_delta=79
+12:20:05.913 HANDSHAKE round=3 server_delta=60
+12:20:06.061 PHASE Login (onceki=HandShake, surdu=438ms)
+12:20:06.408 PHASE Select (onceki=Login, surdu=344ms)
+12:20:06.424 CHARLIST direct_enter=1
+12:20:06.558 SELECT_SENT index=0 select_phase -> select_sent = 140ms
+12:20:06.969 PHASE Loading (onceki=Select, surdu=562ms)
+12:20:08.884 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 1906ms
+12:20:09.372 PHASE Game (onceki=Loading, surdu=2391ms)
+12:20:09.372   entergame_sent -> game_phase = 485ms
+12:23:05.597 TIMESYNC_REPLY server_delta=0
+12:23:05.828 TIMESYNC_REPLY server_delta=100
+12:24:48.772 GAME_SUMMARY leave elapsed=279s attack=0 sync_packets=0 sync_victims=0 ownership=0 ownership_mine=0 timesync=2
+12:24:48.772 PHASE HandShake (onceki=Game, surdu=279406ms)
+12:24:48.788 HANDSHAKE round=1 server_delta=0
+12:24:48.938 HANDSHAKE round=2 server_delta=79
+12:24:49.052 HANDSHAKE round=3 server_delta=60
+12:24:49.184 PHASE Login (onceki=HandShake, surdu=406ms)
+12:24:49.513 PHASE Select (onceki=Login, surdu=328ms)
+12:24:49.530 CHARLIST direct_enter=1
+12:24:49.763 SELECT_SENT index=0 select_phase -> select_sent = 250ms
+12:24:50.159 PHASE Loading (onceki=Select, surdu=657ms)
+12:24:50.540 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 375ms
+12:24:50.695 PHASE Game (onceki=Loading, surdu=531ms)
+12:24:50.695   entergame_sent -> game_phase = 156ms
+12:27:48.737 TIMESYNC_REPLY server_delta=0
+12:27:48.870 TIMESYNC_REPLY server_delta=40
+12:27:49.050 TIMESYNC_REPLY server_delta=40
+12:27:49.184 TIMESYNC_REPLY server_delta=40
+12:27:49.348 TIMESYNC_REPLY server_delta=40
+12:27:49.530 TIMESYNC_REPLY server_delta=40
+12:27:49.662 TIMESYNC_REPLY server_delta=40
+12:30:48.752 TIMESYNC_REPLY server_delta=0
+12:30:48.902 TIMESYNC_REPLY server_delta=60
+12:33:48.751 TIMESYNC_REPLY server_delta=0
+12:33:48.883 TIMESYNC_REPLY server_delta=40
+12:33:49.031 TIMESYNC_REPLY server_delta=40
+12:36:48.766 TIMESYNC_REPLY server_delta=0
+12:36:48.914 TIMESYNC_REPLY server_delta=60
+12:39:48.764 TIMESYNC_REPLY server_delta=0
+12:39:48.880 TIMESYNC_REPLY server_delta=40
+12:42:48.779 TIMESYNC_REPLY server_delta=0
+12:42:48.928 TIMESYNC_REPLY server_delta=60
+12:45:48.778 TIMESYNC_REPLY server_delta=0
+12:45:48.893 TIMESYNC_REPLY server_delta=40
+12:48:48.793 TIMESYNC_REPLY server_delta=0
+12:48:48.941 TIMESYNC_REPLY server_delta=60
+12:51:48.792 TIMESYNC_REPLY server_delta=0
+12:51:48.973 TIMESYNC_REPLY server_delta=60
+12:51:49.155 TIMESYNC_REPLY server_delta=40
+12:51:49.353 TIMESYNC_REPLY server_delta=60
+12:51:49.568 TIMESYNC_REPLY server_delta=40
+12:51:49.715 TIMESYNC_REPLY server_delta=40
+12:51:49.913 TIMESYNC_REPLY server_delta=60
+12:51:50.113 TIMESYNC_REPLY server_delta=40
+12:51:50.359 TIMESYNC_REPLY server_delta=80
+12:54:48.801 TIMESYNC_REPLY server_delta=0
+12:54:48.949 TIMESYNC_REPLY server_delta=60
+12:57:48.799 TIMESYNC_REPLY server_delta=0
+12:57:48.916 TIMESYNC_REPLY server_delta=40
+
+==== client start pid=30396 ====
+12:59:55.384 PHASE HandShake (onceki=-, surdu=0ms)
+12:59:55.400 HANDSHAKE round=1 server_delta=0
+12:59:55.533 HANDSHAKE round=2 server_delta=80
+12:59:55.697 PHASE Login (onceki=HandShake, surdu=313ms)
+12:59:56.044 PHASE Select (onceki=Login, surdu=344ms)
+12:59:56.231 CHARLIST direct_enter=0
+12:59:56.705 CONNECT_GAME slot=0 charlist -> connect = 484ms
+12:59:56.903 PHASE HandShake (onceki=Select, surdu=859ms)
+12:59:56.918 HANDSHAKE round=1 server_delta=0
+12:59:57.050 HANDSHAKE round=2 server_delta=79
+12:59:57.215 PHASE Login (onceki=HandShake, surdu=312ms)
+12:59:57.545 PHASE Select (onceki=Login, surdu=344ms)
+12:59:57.562 CHARLIST direct_enter=1
+12:59:57.697 SELECT_SENT index=0 select_phase -> select_sent = 141ms
+12:59:58.123 PHASE Loading (onceki=Select, surdu=563ms)
+13:00:00.057 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 1937ms
+13:00:00.509 PHASE Game (onceki=Loading, surdu=2390ms)
+13:00:00.509   entergame_sent -> game_phase = 453ms
+
+==== client start pid=29072 ====
+13:01:30.449 PHASE HandShake (onceki=-, surdu=0ms)
+13:01:30.466 HANDSHAKE round=1 server_delta=0
+13:01:30.597 HANDSHAKE round=2 server_delta=79
+13:01:30.731 HANDSHAKE round=3 server_delta=60
+13:01:30.879 PHASE Login (onceki=HandShake, surdu=437ms)
+13:01:31.225 PHASE Select (onceki=Login, surdu=344ms)
+13:01:31.410 CHARLIST direct_enter=0
+13:01:31.886 CONNECT_GAME slot=0 charlist -> connect = 468ms
+13:01:32.050 PHASE HandShake (onceki=Select, surdu=828ms)
+13:01:32.066 HANDSHAKE round=1 server_delta=0
+13:01:32.216 HANDSHAKE round=2 server_delta=80
+13:01:32.381 HANDSHAKE round=3 server_delta=0
+13:01:32.528 HANDSHAKE round=4 server_delta=80
+13:01:32.660 HANDSHAKE round=5 server_delta=60
+13:01:32.809 PHASE Login (onceki=HandShake, surdu=750ms)
+13:01:33.155 PHASE Select (onceki=Login, surdu=360ms)
+13:01:33.172 CHARLIST direct_enter=1
+13:01:33.306 SELECT_SENT index=0 select_phase -> select_sent = 140ms
+13:01:33.766 PHASE Loading (onceki=Select, surdu=609ms)
+13:01:35.702 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 1937ms
+13:01:36.143 PHASE Game (onceki=Loading, surdu=2375ms)
+13:01:36.143   entergame_sent -> game_phase = 438ms
+13:02:01.292 GAME_SUMMARY leave elapsed=120s attack=0 sync_packets=0 sync_victims=0 ownership=0 ownership_mine=0 timesync=0
+13:02:01.292 PHASE HandShake (onceki=Game, surdu=120782ms)
+13:02:01.309 HANDSHAKE round=1 server_delta=0
+13:02:01.440 HANDSHAKE round=2 server_delta=80
+13:02:01.606 PHASE Login (onceki=HandShake, surdu=312ms)
+13:02:01.986 PHASE Select (onceki=Login, surdu=391ms)
+13:02:02.023 CHARLIST direct_enter=0
+13:02:02.646 CONNECT_GAME slot=0 charlist -> connect = 625ms
+13:02:02.859 PHASE HandShake (onceki=Select, surdu=875ms)
+13:02:02.877 HANDSHAKE round=1 server_delta=0
+13:02:03.009 HANDSHAKE round=2 server_delta=79
+13:02:03.140 HANDSHAKE round=3 server_delta=60
+13:02:03.288 PHASE Login (onceki=HandShake, surdu=422ms)
+13:02:03.636 PHASE Select (onceki=Login, surdu=343ms)
+13:02:03.652 CHARLIST direct_enter=1
+13:02:03.786 SELECT_SENT index=0 select_phase -> select_sent = 157ms
+13:02:04.196 PHASE Loading (onceki=Select, surdu=563ms)
+13:02:04.641 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 453ms
+13:02:04.975 PHASE Game (onceki=Loading, surdu=781ms)
+13:02:04.975   entergame_sent -> game_phase = 328ms
+13:05:02.840 TIMESYNC_REPLY server_delta=0
+13:05:02.973 TIMESYNC_REPLY server_delta=60
+13:05:03.057 TIMESYNC_REPLY server_delta=0
+13:05:03.221 TIMESYNC_REPLY server_delta=60
+13:06:49.201 GAME_SUMMARY tick elapsed=284s attack=0 sync_packets=0 sync_victims=0 ownership=1 ownership_mine=0 timesync=4
+13:07:06.014 GAME_SUMMARY leave elapsed=301s attack=0 sync_packets=0 sync_victims=0 ownership=1 ownership_mine=0 timesync=4
+13:07:06.014 PHASE HandShake (onceki=Game, surdu=301047ms)
+13:07:06.030 HANDSHAKE round=1 server_delta=0
+13:07:06.179 HANDSHAKE round=2 server_delta=80
+13:07:06.327 PHASE Login (onceki=HandShake, surdu=312ms)
+13:07:06.676 PHASE Select (onceki=Login, surdu=344ms)
+13:07:06.689 CHARLIST direct_enter=1
+13:07:06.919 SELECT_SENT index=0 select_phase -> select_sent = 235ms
+13:07:07.367 PHASE Loading (onceki=Select, surdu=688ms)
+13:07:07.749 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 390ms
+13:07:08.225 PHASE Game (onceki=Loading, surdu=859ms)
+13:07:08.225   entergame_sent -> game_phase = 469ms
+13:07:34.344 GAME_SUMMARY leave elapsed=26s attack=0 sync_packets=0 sync_victims=0 ownership=0 ownership_mine=0 timesync=0
+13:07:34.344 PHASE HandShake (onceki=Game, surdu=26125ms)
+13:07:34.361 HANDSHAKE round=1 server_delta=0
+13:07:34.494 HANDSHAKE round=2 server_delta=80
+13:07:34.626 HANDSHAKE round=3 server_delta=59
+13:07:34.774 PHASE Login (onceki=HandShake, surdu=422ms)
+13:07:35.153 PHASE Select (onceki=Login, surdu=375ms)
+13:07:35.170 CHARLIST direct_enter=1
+13:07:35.401 SELECT_SENT index=0 select_phase -> select_sent = 250ms
+13:07:35.764 PHASE Loading (onceki=Select, surdu=625ms)
+13:07:36.146 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 375ms
+13:07:36.381 PHASE Game (onceki=Loading, surdu=609ms)
+13:07:36.381   entergame_sent -> game_phase = 234ms
+13:08:06.453 GAME_SUMMARY tick elapsed=30s attack=241 sync_packets=61 sync_victims=150 ownership=492 ownership_mine=304 timesync=0
+13:08:36.566 GAME_SUMMARY tick elapsed=60s attack=312 sync_packets=74 sync_victims=170 ownership=664 ownership_mine=330 timesync=0
+13:09:10.260 GAME_SUMMARY tick elapsed=93s attack=371 sync_packets=74 sync_victims=170 ownership=665 ownership_mine=330 timesync=0
+13:09:40.388 GAME_SUMMARY tick elapsed=124s attack=433 sync_packets=91 sync_victims=187 ownership=717 ownership_mine=330 timesync=0
+13:10:10.401 GAME_SUMMARY tick elapsed=154s attack=501 sync_packets=97 sync_victims=193 ownership=789 ownership_mine=330 timesync=0
+13:10:34.359 TIMESYNC_REPLY server_delta=0
+13:10:34.525 TIMESYNC_REPLY server_delta=80
+13:10:43.302 GAME_SUMMARY tick elapsed=186s attack=572 sync_packets=97 sync_victims=193 ownership=809 ownership_mine=330 timesync=2
+13:11:13.498 GAME_SUMMARY tick elapsed=217s attack=652 sync_packets=98 sync_victims=194 ownership=880 ownership_mine=339 timesync=2
+13:11:43.975 GAME_SUMMARY tick elapsed=247s attack=693 sync_packets=99 sync_victims=195 ownership=906 ownership_mine=342 timesync=2
+13:12:14.051 GAME_SUMMARY tick elapsed=277s attack=769 sync_packets=105 sync_victims=201 ownership=974 ownership_mine=356 timesync=2
+13:12:44.925 GAME_SUMMARY tick elapsed=308s attack=839 sync_packets=111 sync_victims=207 ownership=1160 ownership_mine=389 timesync=2
+13:13:14.922 GAME_SUMMARY tick elapsed=338s attack=946 sync_packets=111 sync_victims=207 ownership=1296 ownership_mine=495 timesync=2
+13:13:34.325 TIMESYNC_REPLY server_delta=0
+13:13:34.490 TIMESYNC_REPLY server_delta=60
+13:13:44.984 GAME_SUMMARY tick elapsed=368s attack=1106 sync_packets=124 sync_victims=223 ownership=1539 ownership_mine=662 timesync=4
+13:14:14.998 GAME_SUMMARY tick elapsed=398s attack=1249 sync_packets=132 sync_victims=235 ownership=1755 ownership_mine=808 timesync=4
+13:14:45.027 GAME_SUMMARY tick elapsed=428s attack=1362 sync_packets=133 sync_victims=236 ownership=2053 ownership_mine=921 timesync=4
+13:15:23.985 GAME_SUMMARY tick elapsed=467s attack=1438 sync_packets=134 sync_victims=237 ownership=2355 ownership_mine=996 timesync=4
+13:15:54.130 GAME_SUMMARY tick elapsed=497s attack=1507 sync_packets=134 sync_victims=237 ownership=2356 ownership_mine=996 timesync=4
+13:16:24.292 GAME_SUMMARY tick elapsed=527s attack=1606 sync_packets=134 sync_victims=237 ownership=2356 ownership_mine=996 timesync=4
+13:16:34.308 TIMESYNC_REPLY server_delta=0
+13:16:34.390 TIMESYNC_REPLY server_delta=40
+13:16:34.587 TIMESYNC_REPLY server_delta=39
+13:16:34.753 TIMESYNC_REPLY server_delta=41
+13:16:34.967 TIMESYNC_REPLY server_delta=58
+13:16:35.148 TIMESYNC_REPLY server_delta=42
+13:16:49.305 GAME_SUMMARY leave elapsed=552s attack=1660 sync_packets=134 sync_victims=237 ownership=2356 ownership_mine=996 timesync=10
+13:16:49.305 PHASE HandShake (onceki=Game, surdu=552922ms)
+13:16:49.321 HANDSHAKE round=1 server_delta=0
+13:16:49.470 HANDSHAKE round=2 server_delta=100
+13:16:49.586 HANDSHAKE round=3 server_delta=59
+13:16:49.718 PHASE Login (onceki=HandShake, surdu=422ms)
+13:16:50.099 PHASE Select (onceki=Login, surdu=375ms)
+13:16:50.114 CHARLIST direct_enter=1
+13:16:50.347 SELECT_SENT index=0 select_phase -> select_sent = 250ms
+13:16:50.741 PHASE Loading (onceki=Select, surdu=641ms)
+13:16:51.123 ENTERGAME_SENT phase=Loading loading_phase -> entergame = 390ms
+13:16:51.428 PHASE Game (onceki=Loading, surdu=687ms)
+13:16:51.428   entergame_sent -> game_phase = 297ms
+13:18:11.658 GAME_SUMMARY tick elapsed=80s attack=0 sync_packets=0 sync_victims=0 ownership=1 ownership_mine=0 timesync=0
+13:18:54.425 GAME_SUMMARY tick elapsed=123s attack=0 sync_packets=0 sync_victims=0 ownership=6 ownership_mine=0 timesync=0
+13:19:24.521 GAME_SUMMARY tick elapsed=153s attack=0 sync_packets=0 sync_victims=0 ownership=14 ownership_mine=0 timesync=0
+13:19:49.321 TIMESYNC_REPLY server_delta=0
+13:19:49.486 TIMESYNC_REPLY server_delta=99
+13:19:49.668 TIMESYNC_REPLY server_delta=81
+13:19:49.800 TIMESYNC_REPLY server_delta=80
+13:19:49.914 TIMESYNC_REPLY server_delta=60
+13:22:49.319 TIMESYNC_REPLY server_delta=0
+13:22:49.451 TIMESYNC_REPLY server_delta=100
+13:22:49.665 TIMESYNC_REPLY server_delta=60
+13:22:49.764 TIMESYNC_REPLY server_delta=40
+13:22:49.963 TIMESYNC_REPLY server_delta=60
+13:22:50.144 TIMESYNC_REPLY server_delta=40
+13:22:50.243 TIMESYNC_REPLY server_delta=59
+13:22:50.358 TIMESYNC_REPLY server_delta=40
+13:22:50.574 TIMESYNC_REPLY server_delta=59
+13:23:56.359 GAME_SUMMARY tick elapsed=424s attack=0 sync_packets=0 sync_victims=0 ownership=15 ownership_mine=0 timesync=14
+13:25:00.493 GAME_SUMMARY tick elapsed=489s attack=0 sync_packets=0 sync_victims=0 ownership=32 ownership_mine=0 timesync=14
+13:25:49.269 TIMESYNC_REPLY server_delta=0
+13:25:49.417 TIMESYNC_REPLY server_delta=60
+13:28:00.163 GAME_SUMMARY tick elapsed=668s attack=0 sync_packets=0 sync_victims=0 ownership=33 ownership_mine=0 timesync=16

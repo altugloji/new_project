@@ -13599,3 +13599,36 @@
 229149	<Kazamata> Lejárt az idõ. Ki lesztek teleportálva a kazamatából.
 229150	<Kazamata> Most ki lesztek teleportálva a kazamatából.
 229151	<Kazamata> Nõ a Fagyhatás! (Fagyhatás: %d/%d) A sebzésed: -%d%%
+21600	Újévi ajándék
+21601	Ho ho ho! Boldog új évet, barátom!
+21602	Hozzon neked az új év egészséget, szerencsét
+21603	és sok zsákmányt. Van egy ajándékom számodra!
+21604	Az ajándékodat már megkaptad.
+21605	Viszlát jövõre!
+21606	A tárgylistád megtelt.
+21607	Csinálj egy kis helyet, és gyere vissza hozzám.
+21608	Itt az ajándékod. Vigyázz rá!
+21610	Zoknik leadása
+21611	Ho ho ho! Az elveszett zoknijaimat gyûjtöm.
+21612	Minden %d zokni %d%%-kal növeli mindenki bónuszát:
+21613	tárgyesés, TP és erõ szörnyek ellen.
+21614	Összegyûjtött zoknik: %s / %s
+21615	Aktív bónusz: %d%% (még %d óra %d perc)
+21616	Jelenleg nincs aktív bónusz.
+21617	Ebben a körben leadtál: %s
+21618	Nincs leadható zoknid.
+21619	Leadott zoknik: %d. Köszönöm!
+21620	Cél elérve! A bónusz végéig nem fogadok zoknit.
+21621	Új kör %d óra %d perc múlva.
+21622	Mindet leadom (%d)
+21623	Bezár
+21629	<Mikulás> Összegyûlt zoknik: %s! 48 órán át mindenki %d%% tárgyesést, TP-t és erõt kap szörnyek ellen!
+21630	<Mikulás> Elérték a célt, összegyûlt zoknik: %s! Új kör 48 óra múlva.
+21631	A maradékot nem tudtam átvenni, ez a kör megtelt.
+21633	Rangsor: ez a kör
+21634	%d. %s - %s
+21635	Rangsor: elõzõ kör
+21637	Még senki sem adott le zoknit.
+21638	A rangsor néhány perces késéssel frissül.
+21639	A legtöbbet leadók ebben a körben:
+21640	A legtöbbet leadók az elõzõ körben:

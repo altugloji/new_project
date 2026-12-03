@@ -13599,3 +13599,36 @@
 229149	<Masmorra> O tempo acabou. Serão teletransportados para fora da masmorra.
 229150	<Masmorra> Estão a ser teletransportados para fora da masmorra.
 229151	<Masmorra> O Efeito de Geada aumenta! (Efeito de Geada: %d/%d) O teu dano: -%d%%
+21600	Presente de Ano Novo
+21601	Ho ho ho! Feliz Ano Novo, meu amigo!
+21602	Que o ano novo te traga saúde, sorte
+21603	e muito saque. Tenho um presente para ti!
+21604	Já recebeste o teu presente.
+21605	Até ao próximo ano!
+21606	O teu inventário está cheio.
+21607	Liberta algum espaço e volta a falar comigo.
+21608	Aqui está o teu presente. Cuida bem dele!
+21610	Entregar meias
+21611	Ho ho ho! Estou a juntar as minhas meias perdidas.
+21612	A cada %d meias o bónus de todos sobe %d%%:
+21613	drop de itens, EXP e força contra monstros.
+21614	Meias recolhidas: %s / %s
+21615	Bónus ativo: %d%% (faltam %d h %d min)
+21616	Neste momento não há bónus ativo.
+21617	Entregaste nesta ronda: %s
+21618	Não tens meias para entregar.
+21619	Entregaste %d meias. Obrigado!
+21620	Meta atingida! Não aceito meias até o bónus acabar.
+21621	Nova ronda dentro de %d h %d min.
+21622	Entregar todas (%d)
+21623	Fechar
+21629	<Pai Natal> %s meias recolhidas! Durante 48 horas todos recebem %d%% de drop de itens, EXP e força contra monstros!
+21630	<Pai Natal> A meta de %s meias foi atingida! Uma nova ronda começa dentro de 48 horas.
+21631	Não consegui aceitar o resto, esta ronda está cheia.
+21633	Ranking: esta ronda
+21634	%d. %s - %s
+21635	Ranking: ronda anterior
+21637	Ainda ninguém entregou meias.
+21638	O ranking é atualizado com alguns minutos de atraso.
+21639	Quem mais entregou nesta ronda:
+21640	Quem mais entregou na ronda anterior:

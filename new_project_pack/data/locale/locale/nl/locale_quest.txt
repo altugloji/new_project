@@ -13599,3 +13599,36 @@
 229149	<Kerker> De tijd is om. Jullie worden uit de kerker geteleporteerd.
 229150	<Kerker> Jullie worden uit de kerker geteleporteerd.
 229151	<Kerker> Vorsteffect gestegen! (Vorsteffect: %d/%d) Je schade: -%d%%
+21600	Nieuwjaarscadeau
+21601	Ho ho ho! Gelukkig Nieuwjaar, mijn vriend!
+21602	Moge het nieuwe jaar je gezondheid, geluk
+21603	en veel buit brengen. Ik heb een cadeau voor je!
+21604	Je hebt je cadeau al ontvangen.
+21605	Tot volgend jaar!
+21606	Je inventaris is vol.
+21607	Maak wat ruimte en kom terug naar mij.
+21608	Hier is je cadeau. Zorg er goed voor!
+21610	Sokken inleveren
+21611	Ho ho ho! Ik verzamel mijn verloren sokken.
+21612	Elke %d sokken verhogen ieders bonus met %d%%:
+21613	dropkans, EXP en kracht tegen monsters.
+21614	Verzamelde sokken: %s / %s
+21615	Actieve bonus: %d%% (nog %d u %d min)
+21616	Er is momenteel geen bonus actief.
+21617	Deze ronde ingeleverd: %s
+21618	Je hebt geen sokken om in te leveren.
+21619	Je hebt %d sokken ingeleverd. Bedankt!
+21620	Doel bereikt! Geen sokken tot de bonus voorbij is.
+21621	Nieuwe ronde over %d u %d min.
+21622	Alles inleveren (%d)
+21623	Sluiten
+21629	<Kerstman> %s sokken verzameld! 48 uur lang krijgt iedereen %d%% dropkans, EXP en kracht tegen monsters!
+21630	<Kerstman> Het doel van %s sokken is bereikt! Over 48 uur begint een nieuwe ronde.
+21631	De rest kon ik niet aannemen, deze ronde is vol.
+21633	Ranglijst: deze ronde
+21634	%d. %s - %s
+21635	Ranglijst: vorige ronde
+21637	Nog niemand heeft sokken ingeleverd.
+21638	De ranglijst loopt enkele minuten achter.
+21639	Grootste inleveraars van deze ronde:
+21640	Grootste inleveraars van de vorige ronde:

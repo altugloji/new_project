@@ -13599,3 +13599,36 @@
 229149	<Bludištì> Èas vypršel. Budete teleportováni ven z bludištì.
 229150	<Bludištì> Právì jste teleportováni ven z bludištì.
 229151	<Bludištì> Efekt mrazu roste! (Efekt mrazu: %d/%d) Tvé poškození: -%d%%
+21600	Novoroèní dárek
+21601	Ho ho ho! Šastnı novı rok, pøíteli!
+21602	A ti novı rok pøinese zdraví, štìstí
+21603	a spoustu koøisti. Mám pro tebe dárek!
+21604	Svùj dárek jsi u dostal.
+21605	Uvidíme se pøíští rok!
+21606	Tvùj inventáø je plnı.
+21607	Udìlej trochu místa a vra se ke mnì.
+21608	Tady je tvùj dárek. Dobøe se o nìj starej!
+21610	Odevzdat ponoky
+21611	Ho ho ho! Sbírám své ztracené ponoky.
+21612	Kadıch %d ponoek zvıší bonus všech o %d%%:
+21613	šance na drop, EXP a síla proti netvorùm.
+21614	Sebrané ponoky: %s / %s
+21615	Aktivní bonus: %d%% (zbıvá %d h %d min)
+21616	Momentálnì není aktivní ádnı bonus.
+21617	Odevzdáno v tomto kole: %s
+21618	Nemáš ádné ponoky k odevzdání.
+21619	Odevzdané ponoky: %d. Dìkuji!
+21620	Cíl splnìn! Do konce bonusu ponoky nepøijímám.
+21621	Nové kolo za %d h %d min.
+21622	Odevzdat vše (%d)
+21623	Zavøít
+21629	<Santa Claus> Sebráno ponoek: %s! Na 48 hodin dostávají všichni %d%% šanci na drop, EXP a sílu proti netvorùm!
+21630	<Santa Claus> Cíl splnìn, sebráno ponoek: %s! Nové kolo zaène za 48 hodin.
+21631	Zbytek jsem nemohl pøijmout, toto kolo je plné.
+21633	ebøíèek: toto kolo
+21634	%d. %s - %s
+21635	ebøíèek: minulé kolo
+21637	Zatím nikdo neodevzdal ponoky.
+21638	ebøíèek má nìkolik minut zpodìní.
+21639	Nejvíce odevzdali v tomto kole:
+21640	Nejvíce odevzdali v minulém kole:

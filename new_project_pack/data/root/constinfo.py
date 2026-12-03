@@ -94,7 +94,7 @@ ENABLE_SELF_STACK_SCROLLS = True # enable self stack of scrolls, etc
 ENABLE_UI_DEBUG_WINDOW = False # load DebugWindow.py from client folder instead of login window
 ENABLE_SPECIAL_CAMERA_MODE = True # GM only: free camera Numpad / PgUp-PgDn (client rebuild required)
 ENABLE_CENTER_SKILL_ERROR_NOTIFY = True # skill/shot errors: center screen bar instead of character tail
-ENABLE_MAP_INTERACTIVE_LOGIN = True # load a list of maps in the login window
+ENABLE_MAP_INTERACTIVE_LOGIN = False # load a list of maps in the login window
 # EXTRA END
 
 # enable save account

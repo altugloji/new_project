@@ -13599,3 +13599,36 @@
 229149	<Dungeon> Tempo scaduto. Sarete teletrasportati fuori dal dungeon.
 229150	<Dungeon> State per essere teletrasportati fuori dal dungeon.
 229151	<Dungeon> L'Effetto Gelo aumenta! (Effetto Gelo: %d/%d) Il tuo danno: -%d%%
+21600	Regalo di Capodanno
+21601	Oh oh oh! Buon anno, amico mio!
+21602	Che il nuovo anno ti porti salute, fortuna
+21603	e tanto bottino. Ho un regalo per te!
+21604	Hai già ricevuto il tuo regalo.
+21605	Ci vediamo l'anno prossimo!
+21606	Il tuo inventario è pieno.
+21607	Fai un po' di spazio e torna da me.
+21608	Ecco il tuo regalo. Abbine cura!
+21610	Consegna calze
+21611	Oh oh oh! Sto raccogliendo le mie calze perse.
+21612	Ogni %d calze il bonus di tutti sale del %d%%:
+21613	drop oggetti, EXP e forza contro i mostri.
+21614	Calze raccolte: %s / %s
+21615	Bonus attivo: %d%% (restano %d h %d min)
+21616	Al momento non c'è nessun bonus attivo.
+21617	Consegnate in questo turno: %s
+21618	Non hai calze da consegnare.
+21619	Hai consegnato %d calze. Grazie!
+21620	Obiettivo raggiunto! Niente calze per ora.
+21621	Nuovo turno tra %d h %d min.
+21622	Consegna tutte (%d)
+21623	Chiudi
+21629	<Babbo Natale> %s calze raccolte! Per 48 ore tutti ricevono il %d%% di drop oggetti, EXP e forza contro i mostri!
+21630	<Babbo Natale> L'obiettivo di %s calze è stato raggiunto! Un nuovo turno inizia tra 48 ore.
+21631	Non ho potuto prendere il resto.
+21633	Classifica: questo turno
+21634	%d. %s - %s
+21635	Classifica: turno precedente
+21637	Nessuno ha ancora consegnato calze.
+21638	La classifica ha qualche minuto di ritardo.
+21639	I migliori di questo turno:
+21640	I migliori del turno precedente:
