@@ -4025,11 +4025,46 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									if (item2->IsExchanging() || item2->IsEquipped())
 										return false;
 
+									// Tek kullanim hakki (socket2) yalnizca Nazar Tilsimi icin gecerli
+									bool bSealOneShot = true;
+
+#ifdef ENABLE_EXTENSION_SEAL_COSTUME
+									// Muhur kostumlerde de calisir (binek kostumu haric); kostumlerde hak siniri yok
+									if (GLOVE_RANDOM_ATTR_VNUM != item2->GetVnum())
+									{
+										if (ITEM_COSTUME != item2->GetType())
+										{
+											ChatPacket(CHAT_TYPE_INFO, "Bu esya sadece kostumler ve Nazar Tilsimi uzerinde kullanilabilir.");
+											return false;
+										}
+
+#ifdef ENABLE_MOUNT_COSTUME_SYSTEM
+										if (COSTUME_MOUNT == item2->GetSubType())
+										{
+											ChatPacket(CHAT_TYPE_INFO, "Bu esya bineklerde kullanilamaz.");
+											return false;
+										}
+#endif
+
+										if (COSTUME_BODY != item2->GetSubType() && COSTUME_HAIR != item2->GetSubType()
+#ifdef ENABLE_WEAPON_COSTUME_SYSTEM
+											&& COSTUME_WEAPON != item2->GetSubType()
+#endif
+											)
+										{
+											ChatPacket(CHAT_TYPE_INFO, "Bu esya sadece kostumler ve Nazar Tilsimi uzerinde kullanilabilir.");
+											return false;
+										}
+
+										bSealOneShot = false;
+									}
+#else
 									if (GLOVE_RANDOM_ATTR_VNUM != item2->GetVnum())
 									{
 										ChatPacket(CHAT_TYPE_INFO, "Bu esya sadece Nazar Tilsimi uzerinde kullanilabilir.");
 										return false;
 									}
+#endif
 
 									if (item2->GetSocket(0) == 0)
 									{
@@ -4037,7 +4072,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										return false;
 									}
 
-									if (item2->GetSocket(2) >= 1)
+									if (bSealOneShot && item2->GetSocket(2) >= 1)
 									{
 										ChatPacket(CHAT_TYPE_INFO, "Bu esyanin uzatma hakki kalmadi.");
 										return false;
@@ -4050,10 +4085,11 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									}
 
 									item2->SetSocket(0, item2->GetSocket(0) + 60 * 60 * 24 * 7);
-									item2->SetSocket(2, 1); // uzatma hakki tuketildi (tek kullanim)
+									if (bSealOneShot)
+										item2->SetSocket(2, 1); // uzatma hakki tuketildi (tek kullanim)
 									ChatPacket(CHAT_TYPE_INFO, "Esyanizin suresi 7 gun uzatildi.");
 
-									LogManager::instance().ItemLog(this, item, "TILSIM_DURATION", std::to_string(item2->GetID()).c_str());
+									LogManager::instance().ItemLog(this, item, bSealOneShot ? "TILSIM_DURATION" : "SEAL_COSTUME_DURATION", std::to_string(item2->GetID()).c_str());
 									item->SetCount(item->GetCount() - 1);
 								}
 								break;

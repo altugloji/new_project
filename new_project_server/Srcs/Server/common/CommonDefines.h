@@ -35,6 +35,7 @@
 	#define GLOVE_RANDOM_ATTR_COUNT	5
 #endif
 #define ENABLE_COSTUME_PERMA_AND_REFRESHING // Kostum/tilsim sure uzatma + perma sistemi (itemler 71400-71407; hak sayaci socket2, perma=socket2>=4; GLOVE_RANDOM_ATTR ile 71202 de kapsanir; CreateItem REAL_TIME socket0 guard'i bu define ile geri geldi)
+#define ENABLE_EXTENSION_SEAL_COSTUME // Uzatma Muhru (38103) kostumlerde de calisir: BODY/HAIR/WEAPON, hak siniri yok; COSTUME_MOUNT haric; 71202 tek kullanim kalir. Kapatilirsa muhur sadece 71202'de calisir (COSTUME_PERMA_AND_REFRESHING + GLOVE_RANDOM_ATTR gerekir)
 #define ENABLE_MOVE_CHANNEL
 // #define ENABLE_QUIVER_SYSTEM
 #define ENABLE_REDUCED_ENTITY_VIEW
