@@ -331,6 +331,57 @@ PyObject* miniMapGetGuildAreaID(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildValue("i", dwGuildID);
 }
 
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+// GM Atlas Oyunculari: atlasta gosterilen oyuncu sayisi (GM degilse / atlas kapaliyken 0)
+PyObject * miniMapGetAtlasPlayerCount(PyObject * poSelf, PyObject * poArgs)
+{
+	return Py_BuildValue("i", (int) CPythonMiniMap::Instance().GetAtlasPlayerCount());
+}
+
+// GM Atlas Oyunculari: imlec altindaki oyuncular
+// donus: (toplam, [(isim, seviye, imparatorluk, gmMi, x, y, renk), ...])  - liste yakindan uzaga, en fazla ATLAS_PLAYER_PICK_MAX
+PyObject * miniMapGetAtlasPlayerPickList(PyObject * poSelf, PyObject * poArgs)
+{
+	float fScreenX;
+	if (!PyTuple_GetFloat(poArgs, 0, &fScreenX))
+		return Py_BuildException();
+
+	float fScreenY;
+	if (!PyTuple_GetFloat(poArgs, 1, &fScreenY))
+		return Py_BuildException();
+
+	std::vector<CPythonMiniMap::TAtlasPlayerPickInfo> kVec_kPick;
+	const DWORD dwTotal = CPythonMiniMap::Instance().GetAtlasPlayerPickList(fScreenX, fScreenY, kVec_kPick);
+
+	PyObject * poList = PyList_New(0);
+	if (!poList)
+		return Py_BuildException();
+
+	for (size_t i = 0; i < kVec_kPick.size(); ++i)
+	{
+		const CPythonMiniMap::TAtlasPlayerPickInfo & rkPick = kVec_kPick[i];
+
+		PyObject * poTuple = Py_BuildValue("(siiiiil)",
+			rkPick.strName.c_str(),
+			(int) rkPick.bLevel,
+			(int) rkPick.bEmpire,
+			rkPick.bGM ? 1 : 0,
+			rkPick.iX / 100,
+			rkPick.iY / 100,
+			(long) (signed) rkPick.dwColor);
+		if (!poTuple)
+			continue;
+
+		PyList_Append(poList, poTuple);
+		Py_DECREF(poTuple);
+	}
+
+	PyObject * poResult = Py_BuildValue("(iO)", (int) dwTotal, poList);
+	Py_DECREF(poList);
+	return poResult;
+}
+#endif
+
 void initMiniMap()
 {
 	static PyMethodDef s_methods[] =
@@ -375,6 +426,11 @@ void initMiniMap()
 		{ "UnregisterAtlasWindow",			miniMapUnregisterAtlasWindow,					METH_VARARGS },
 
 		{ "GetGuildAreaID",					miniMapGetGuildAreaID,							METH_VARARGS },
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+		{ "GetAtlasPlayerCount",			miniMapGetAtlasPlayerCount,						METH_VARARGS },
+		{ "GetAtlasPlayerPickList",			miniMapGetAtlasPlayerPickList,					METH_VARARGS },
+#endif
 
 		{nullptr, nullptr},
 	};

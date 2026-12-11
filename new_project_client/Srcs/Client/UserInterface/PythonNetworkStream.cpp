@@ -225,6 +225,9 @@ class CMainPacketHeaderMap : public CNetworkPacketHeaderMap
 			Set(HEADER_GC_WS_TOURNAMENT, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCWSTournament), DYNAMIC_SIZE_PACKET));
 			Set(HEADER_GC_SKILL_COOLDOWN, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCSkillCooldown), STATIC_SIZE_PACKET));
 #endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+			Set(HEADER_GC_GM_ATLAS_PLAYERS, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCGMAtlasPlayers), DYNAMIC_SIZE_PACKET));
+#endif
 #ifdef __GEM_SHOP__
 			Set(HEADER_GC_GEM, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCGem), DYNAMIC_SIZE_PACKET));
 #endif

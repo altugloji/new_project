@@ -189,6 +189,7 @@
 #define ENABLE_PLAYER_STATISTICS										// Oyun ici siralama sistemi (server ile ayni; POINT 163-168 paritesi sart)
 #define ENABLE_SOULBIND_SYSTEM											// Ruha baglama (soulbind): Baglama Parsomeni 50263 / Ayirma Parsomeni 50264; server ENABLE_SOULBIND_SYSTEM ile ayni; wire +4 bayt (ITEM_SET/ITEM_UPDATE/SAFEBOX_SET/MALL_SET) -> server+client rebuild + repack birlikte
 #define ENABLE_ORB_EVENT												// Kure Avi etkinligi (server ENABLE_ORB_EVENT ile ayni): effect.CreateWorld/MoveWorld/IsAlive + root uiorbevent.py; rebuild+repack birlikte
+#define ENABLE_GM_ATLAS_PLAYERS											// GM Atlas Oyunculari (server ENABLE_GM_ATLAS_PLAYERS ile ayni): GM buyuk haritayi (M) acik tutarken haritadaki oyuncularin konumu 1 sn'de bir istenir ve atlasta imparatorluk renginde nokta olarak cizilir; isim listesi root uiminimap.py'de (CG 236 / GC 248; rebuild+repack birlikte)
 
 #define METIN35_ADMIN_PANEL												// Yönetim Paneli
 #ifdef METIN35_ADMIN_PANEL

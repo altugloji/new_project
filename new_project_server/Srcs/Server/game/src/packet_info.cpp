@@ -239,6 +239,9 @@ CPacketInfoCG::CPacketInfoCG()
 #ifdef ENABLE_WS_TOURNAMENT
 	Set(HEADER_CG_WS_TOURNAMENT, sizeof(TPacketCGWSTournament), "WSTournamentPanel", true);
 #endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	Set(HEADER_CG_GM_ATLAS_PLAYERS, sizeof(TPacketCGGMAtlasPlayers), "GMAtlasPlayers", true);
+#endif
 #ifdef ENABLE_GIFT_SEND_SYSTEM
 	Set(HEADER_CG_GIFT_LIST, sizeof(TPacketCGGiftList), "GiftList", true);
 	Set(HEADER_CG_GIFT_FIND, sizeof(TPacketCGGiftFind), "GiftFind", true);

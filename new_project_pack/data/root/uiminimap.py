@@ -13,11 +13,21 @@ import colorInfo
 import constInfo
 import background
 import chr
+import grp
 from constInfo import TextColor
 
 ATLAS_ZOOM_BTN_ROOT = "d:/ymir work/ui/minimap/"
 ATLAS_ZOOM_BTN_Y = 10
 ATLAS_RESIZE_GRIP_IMAGE = "d:/ymir work/flags/im.png"
+
+# GM Atlas Oyunculari (client/server ENABLE_GM_ATLAS_PLAYERS): GM buyuk haritayi acinca haritadaki
+# oyuncular nokta olarak cizilir (cizim + 1 sn'lik istek client exe'de, bkz. PythonMiniMap.cpp).
+# Buradaki kisim: imlec altindaki oyuncularin isim listesi + baslikta oyuncu sayaci.
+# getattr: eski exe ile de acilsin (sabit yoksa ozellik kapali kalir).
+GM_ATLAS_PLAYERS_ENABLED = getattr(app, "ENABLE_GM_ATLAS_PLAYERS", 0)
+GM_ATLAS_PLAYER_LINE_HEIGHT = 14
+GM_ATLAS_COUNT_TEXT_X = 12
+GM_ATLAS_COUNT_TEXT_Y = 10
 
 class MapTextToolTip(ui.Window):
 	def __init__(self):
@@ -206,6 +216,9 @@ class AtlasWindow(ui.ScriptWindow):
 		self._atlasZoomRepeatLastMs = 0
 		self._atlasZoomCfgLastWriteMs = 0
 		self._atlasZoomUserDirty = False
+		self.gmAtlasToolTipList = []
+		self.gmAtlasCountText = None
+		self.gmAtlasCountLast = -1
 
 		ui.ScriptWindow.__init__(self)
 
@@ -540,11 +553,90 @@ class AtlasWindow(ui.ScriptWindow):
 			if chr.IsGameMaster(player.GetMainCharacterIndex()):
 				net.SendChatPacket("/goto {} {}".format(iPosX, iPosY))
 
+	# GM Atlas Oyunculari
+	def __GMAtlasIsGM(self):
+		try:
+			return chr.IsGameMaster(player.GetMainCharacterIndex())
+		except:
+			return False
+
+	def __GMAtlasHideToolTips(self):
+		for tip in self.gmAtlasToolTipList:
+			tip.Hide()
+
+	def __GMAtlasGetToolTip(self, index):
+		while len(self.gmAtlasToolTipList) <= index:
+			tip = MapTextToolTip()
+			tip.SetParent(self.board)
+			tip.Hide()
+			self.gmAtlasToolTipList.append(tip)
+		return self.gmAtlasToolTipList[index]
+
+	def __GMAtlasShowLine(self, line, text, color, posX, posY):
+		tip = self.__GMAtlasGetToolTip(line)
+		tip.SetText(text)
+		tip.SetTooltipPosition(posX, posY + line * GM_ATLAS_PLAYER_LINE_HEIGHT)
+		tip.SetTextColor(color)
+		tip.Show()
+		tip.SetTop()
+
+	def __GMAtlasRefreshCount(self):
+		if not self.board:
+			return
+
+		if not self.__GMAtlasIsGM():
+			if self.gmAtlasCountText:
+				self.gmAtlasCountText.Hide()
+			self.gmAtlasCountLast = -1
+			return
+
+		if not self.gmAtlasCountText:
+			countText = ui.TextLine()
+			countText.SetParent(self.board)
+			countText.SetPosition(GM_ATLAS_COUNT_TEXT_X, GM_ATLAS_COUNT_TEXT_Y)
+			countText.SetOutline()
+			countText.AddFlag("not_pick")
+			self.gmAtlasCountText = countText
+
+		count = miniMap.GetAtlasPlayerCount()
+		if count != self.gmAtlasCountLast:
+			self.gmAtlasCountLast = count
+			self.gmAtlasCountText.SetText("Oyuncu: %d" % count)
+		self.gmAtlasCountText.Show()
+
+	# imlec altinda oyuncu noktasi varsa isimlerini alt alta yazar; True donerse standart tooltip atlanir
+	def __GMAtlasShowPlayerToolTips(self, mouseX, mouseY):
+		(total, pickList) = miniMap.GetAtlasPlayerPickList(mouseX, mouseY)
+		if not pickList:
+			return False
+
+		(x, y) = self.GetGlobalPosition()
+		posX = mouseX - x
+		posY = mouseY - y
+
+		line = 0
+		for (name, level, empire, isGM, mapX, mapY, color) in pickList:
+			if isGM:
+				text = "[GM] %s Lv.%d (%d, %d)" % (name, level, mapX, mapY)
+			else:
+				text = "%s Lv.%d (%d, %d)" % (name, level, mapX, mapY)
+			self.__GMAtlasShowLine(line, text, color, posX, posY)
+			line += 1
+
+		if total > len(pickList):
+			self.__GMAtlasShowLine(line, "+%d oyuncu daha" % (total - len(pickList)), grp.GenerateColor(1.0, 1.0, 1.0, 1.0), posX, posY)
+
+		return True
+
 	@ui.WindowDestroy
 	def Destroy(self):
 		self.__PersistAtlasZoomToFile(1)
 		miniMap.UnregisterAtlasWindow()
 		self.__DestroyAtlasZoomControls()
+		# ui.WindowDestroy temizleyicisi listedeki pencereleri zaten yok etti; burada yalniz referanslar birakilir
+		self.gmAtlasToolTipList = []
+		self.gmAtlasCountText = None
+		self.gmAtlasCountLast = -1
 		self.ClearDictionary()
 		self.AtlasMainWindow = None
 		self.tooltipAtlasClose = 0
@@ -583,10 +675,19 @@ class AtlasWindow(ui.ScriptWindow):
 		self.infoGuildMark.Hide()
 		self.tooltipInfo.Hide()
 
+		if GM_ATLAS_PLAYERS_ENABLED:
+			self.__GMAtlasHideToolTips()
+			self.__GMAtlasRefreshCount()
+
 		if False == self.board.IsIn():
 			return
 
 		(mouseX, mouseY) = wndMgr.GetMousePosition()
+
+		# GM Atlas Oyunculari: oyuncu noktasi NPC/isinlanma noktasindan once gelir
+		if GM_ATLAS_PLAYERS_ENABLED and self.__GMAtlasShowPlayerToolTips(mouseX, mouseY):
+			return
+
 		(bFind, sName, iPosX, iPosY, dwTextColor, dwGuildID) = miniMap.GetAtlasInfo(mouseX, mouseY)
 
 		if False == bFind:

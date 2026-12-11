@@ -1053,6 +1053,91 @@ void SECTREE_MANAGER::InsertNPCPosition(long lMapIndex, BYTE bType, const char* 
 	m_mapNPCPosition[lMapIndex].emplace_back(npc_info(bType, szName, x, y));
 }
 
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+namespace
+{
+	// Istegi yapan GM ile ayni haritadaki (bu core'daki) oyunculari toplar
+	struct FCollectGMAtlasPlayer
+	{
+		LPCHARACTER							m_pkViewer;
+		long								m_lMapIndex;
+		std::vector<TGMAtlasPlayerInfo>&	m_vecInfo;
+
+		FCollectGMAtlasPlayer(LPCHARACTER pkViewer, std::vector<TGMAtlasPlayerInfo>& vecInfo)
+			: m_pkViewer(pkViewer), m_lMapIndex(pkViewer->GetMapIndex()), m_vecInfo(vecInfo)
+		{
+		}
+
+		void operator()(LPCHARACTER ch)
+		{
+			if (!ch || ch == m_pkViewer)
+				return;
+
+			if (m_vecInfo.size() >= GM_ATLAS_PLAYERS_MAX_ENTRIES)
+				return;
+
+			if (ch->GetMapIndex() != m_lMapIndex)
+				return;
+
+			// yukleme ekranindaki (henuz oyuna girmemis) karakterler haritada gosterilmez
+			const LPDESC d = ch->GetDesc();
+			if (!d || !d->IsPhase(PHASE_GAME))
+				return;
+
+			TGMAtlasPlayerInfo info;
+			memset(&info, 0, sizeof(info));
+			strlcpy(info.szName, ch->GetName(), sizeof(info.szName));
+			info.iX = (int) ch->GetX();
+			info.iY = (int) ch->GetY();
+			info.bEmpire = ch->GetEmpire();
+			info.bLevel = (BYTE) MINMAX(0, ch->GetLevel(), 255);
+			if (ch->IsGM())
+				info.bFlags |= GM_ATLAS_PLAYER_FLAG_GM;
+
+			m_vecInfo.push_back(info);
+		}
+	};
+}
+
+void SECTREE_MANAGER::SendGMAtlasPlayers(LPCHARACTER ch)
+{
+	// yetki: GM paneli (GmPlayerPanel) ile ayni kosul
+	if (!ch || !ch->IsGM() || ch->GetGMLevel() < GM_LOW_WIZARD)
+		return;
+
+	const LPDESC d = ch->GetDesc();
+	if (!d)
+		return;
+
+	// GM basina hiz siniri: client 1 sn'de bir ister, daha sik gelen istek sessizce dusurulur
+	const DWORD dwNow = get_dword_time();
+	const DWORD dwPID = ch->GetPlayerID();
+
+	const auto itLast = m_mapGMAtlasLastSend.find(dwPID);
+	if (itLast != m_mapGMAtlasLastSend.end() && dwNow - itLast->second < GM_ATLAS_PLAYERS_MIN_INTERVAL)
+		return;
+
+	m_mapGMAtlasLastSend[dwPID] = dwNow;
+
+	std::vector<TGMAtlasPlayerInfo> vecInfo;
+	vecInfo.reserve(128);
+	CHARACTER_MANAGER::instance().for_each_pc(FCollectGMAtlasPlayer(ch, vecInfo));
+
+	// oyuncu yoksa da (wCount = 0) gonderilir: client eski noktalari boylece siler
+	TPacketGCGMAtlasPlayers p;
+	p.bHeader = HEADER_GC_GM_ATLAS_PLAYERS;
+	p.wCount = (WORD) vecInfo.size();
+	p.wSize = (WORD) (sizeof(p) + vecInfo.size() * sizeof(TGMAtlasPlayerInfo));
+
+	TEMP_BUFFER buf;
+	buf.write(&p, sizeof(p));
+	if (!vecInfo.empty())
+		buf.write(vecInfo.data(), (int) (vecInfo.size() * sizeof(TGMAtlasPlayerInfo)));
+
+	d->Packet(buf.read_peek(), buf.size());
+}
+#endif
+
 BYTE SECTREE_MANAGER::GetEmpireFromMapIndex(long lMapIndex) const
 {
 	if (lMapIndex >= 1 && lMapIndex <= 20)

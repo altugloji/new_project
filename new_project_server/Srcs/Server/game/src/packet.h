@@ -148,6 +148,9 @@ enum
 #ifdef ENABLE_WS_TOURNAMENT
 	HEADER_CG_WS_TOURNAMENT				= 235,
 #endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	HEADER_CG_GM_ATLAS_PLAYERS			= 236,
+#endif
 #ifdef ENABLE_GIFT_SEND_SYSTEM
 	HEADER_CG_GIFT_LIST					= 226,
 	HEADER_CG_GIFT_FIND					= 227,
@@ -379,6 +382,9 @@ enum
 #ifdef ENABLE_WS_TOURNAMENT
 	HEADER_GC_WS_TOURNAMENT						= 247,
 	HEADER_GC_SKILL_COOLDOWN					= 231,	// WS turnuva: raunt basi skill sifirlama (Eski_A paritesi)
+#endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	HEADER_GC_GM_ATLAS_PLAYERS					= 248,
 #endif
 	/////////////////////////////////////////////////////////////////////////////
 
@@ -3076,6 +3082,38 @@ typedef struct SPacketGCGmPlayerPanel
 	BYTE	header;
 	WORD	wSize;
 } TPacketGCGmPlayerPanel;
+#endif
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+// client Packet.h ile BAYT-BIREBIR ayni olmali (CG 236 / GC 248)
+enum
+{
+	GM_ATLAS_PLAYERS_MAX_ENTRIES	= 1500,		// wSize WORD: 5 + 1500 * 36 = 54005 < 65535
+	GM_ATLAS_PLAYERS_MIN_INTERVAL	= 500,		// ms; ayni GM'e iki cevap arasindaki en kisa sure (client 1000 ms'de bir ister)
+	GM_ATLAS_PLAYER_FLAG_GM			= (1 << 0),	// listedeki oyuncu GM
+};
+
+typedef struct SPacketCGGMAtlasPlayers
+{
+	BYTE	bHeader;
+} TPacketCGGMAtlasPlayers;
+
+typedef struct SGMAtlasPlayerInfo
+{
+	char	szName[CHARACTER_NAME_MAX_LEN + 1];
+	int		iX;			// global koordinat (client harita tabanini kendisi cikarir)
+	int		iY;
+	BYTE	bEmpire;
+	BYTE	bLevel;
+	BYTE	bFlags;		// GM_ATLAS_PLAYER_FLAG_*
+} TGMAtlasPlayerInfo;
+
+typedef struct SPacketGCGMAtlasPlayers
+{
+	BYTE	bHeader;
+	WORD	wSize;		// baslik + wCount * sizeof(TGMAtlasPlayerInfo)
+	WORD	wCount;
+} TPacketGCGMAtlasPlayers;
 #endif
 
 #ifdef METIN35_ADMIN_PANEL

@@ -208,6 +208,9 @@ class CPythonNetworkStream : public CNetworkStream, public CSingleton<CPythonNet
 		bool RecvWSTournamentPacket();
 		bool RecvWSSkillCooldownPacket();
 #endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+		bool RecvGMAtlasPlayersPacket();
+#endif
 		bool SendShopSellPacketNew(BYTE bySlot, BYTE byCount);
 
 		// Exchange
@@ -875,6 +878,10 @@ public:
 #ifdef ENABLE_WS_TOURNAMENT
 public:
 	bool SendWSTournamentRequestPacket();
+#endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+public:
+	bool SendGMAtlasPlayersRequestPacket();
 #endif
 #ifdef ENABLE_LUCKY_DRAW
 public:

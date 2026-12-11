@@ -13,6 +13,11 @@
 
 #include "../eterPythonLib/PythonWindowManager.h"
 
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+#include <algorithm>
+#include "PythonNetworkStream.h"
+#endif
+
 void CPythonMiniMap::AddObserver(DWORD dwVID, float fSrcX, float fSrcY)
 {
 	const auto f=m_kMap_dwVID_kObserver.find(dwVID);
@@ -771,6 +776,166 @@ void CPythonMiniMap::RegisterAtlasMark(BYTE byType, const char * c_szName, long 
 	}
 }
 
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+//////////////////////////////////////////////////////////////////////////
+// GM Atlas Oyunculari
+
+void CPythonMiniMap::ClearAtlasPlayerInfo()
+{
+	m_AtlasPlayerInfoVector.clear();
+	m_AtlasPlayerInfoRecvVector.clear();
+}
+
+void CPythonMiniMap::BeginAtlasPlayerInfo()
+{
+	m_AtlasPlayerInfoRecvVector.clear();
+}
+
+void CPythonMiniMap::AddAtlasPlayerInfo(const char * c_szName, long lGlobalX, long lGlobalY, BYTE bEmpire, BYTE bLevel, BYTE bFlags)
+{
+	if (m_fAtlasMaxX <= 0.0f || m_fAtlasMaxY <= 0.0f)
+		return;
+
+	// server global koordinat yollar; atlas harita-yerel calisir (bkz. UpdateTarget)
+	const float fX = float(lGlobalX - long(m_dwAtlasBaseX));
+	const float fY = float(lGlobalY - long(m_dwAtlasBaseY));
+
+	if (fX < 0.0f || fY < 0.0f || fX > m_fAtlasMaxX || fY > m_fAtlasMaxY)
+		return;
+
+	TAtlasPlayerInfo kInfo;
+	kInfo.strName = c_szName;
+	kInfo.fX = fX;
+	kInfo.fY = fY;
+	kInfo.fScreenX = fX / m_fAtlasMaxX * m_fAtlasImageSizeX - (float)m_WhiteMark.GetWidth() / 2.0f;
+	kInfo.fScreenY = fY / m_fAtlasMaxY * m_fAtlasImageSizeY - (float)m_WhiteMark.GetHeight() / 2.0f;
+	kInfo.bEmpire = bEmpire;
+	kInfo.bLevel = bLevel;
+	kInfo.bFlags = bFlags;
+	m_AtlasPlayerInfoRecvVector.push_back(kInfo);
+}
+
+void CPythonMiniMap::EndAtlasPlayerInfo()
+{
+	// atlas kapandiktan sonra gelen gec cevap saklanmaz (tekrar acilista eski konum gorunmesin)
+	if (!m_bShowAtlas)
+	{
+		m_AtlasPlayerInfoRecvVector.clear();
+		return;
+	}
+
+	m_AtlasPlayerInfoVector.swap(m_AtlasPlayerInfoRecvVector);
+	m_AtlasPlayerInfoRecvVector.clear();
+	m_dwAtlasPlayerRecvTime = ELTimer_GetMSec();
+}
+
+DWORD CPythonMiniMap::GetAtlasPlayerCount() const
+{
+	return (DWORD) m_AtlasPlayerInfoVector.size();
+}
+
+DWORD CPythonMiniMap::__GetAtlasPlayerColor(const TAtlasPlayerInfo & c_rkInfo)
+{
+	// koyu atlas zemininde secilebilsin diye isim renkleri yerine parlak sabit renkler
+	static const DWORD s_adwEmpireColor[EMPIRE_NUM] =
+	{
+		0xFFFFFFFF,	// imparatorluk yok
+		0xFFFF4A4A,	// Shinsoo (kirmizi)
+		0xFFFFD83C,	// Chunjo (sari)
+		0xFF4FA3FF,	// Jinno (mavi)
+	};
+
+	if (c_rkInfo.bFlags & GM_ATLAS_PLAYER_FLAG_GM)
+		return 0xFFFF7BFF;	// GM (pembe)
+
+	if (c_rkInfo.bEmpire < EMPIRE_NUM)
+		return s_adwEmpireColor[c_rkInfo.bEmpire];
+
+	return s_adwEmpireColor[0];
+}
+
+void CPythonMiniMap::__UpdateAtlasPlayerInfo()
+{
+	const CInstanceBase * pkInstMain = CPythonCharacterManager::Instance().GetMainInstancePtr();
+	if (!m_bShowAtlas || !pkInstMain || !pkInstMain->IsGameMaster())
+	{
+		if (!m_AtlasPlayerInfoVector.empty())
+			m_AtlasPlayerInfoVector.clear();
+		return;
+	}
+
+	const DWORD dwNow = ELTimer_GetMSec();
+
+	// cevap kesildiyse (yetki kalkti / server define kapali) eski noktalar ekranda kalmasin
+	if (!m_AtlasPlayerInfoVector.empty() && dwNow - m_dwAtlasPlayerRecvTime > ATLAS_PLAYER_EXPIRE_MS)
+		m_AtlasPlayerInfoVector.clear();
+
+	if (0 != m_dwAtlasPlayerLastRequestTime && dwNow - m_dwAtlasPlayerLastRequestTime < ATLAS_PLAYER_REQUEST_INTERVAL_MS)
+		return;
+
+	m_dwAtlasPlayerLastRequestTime = dwNow;
+	CPythonNetworkStream::Instance().SendGMAtlasPlayersRequestPacket();
+}
+
+DWORD CPythonMiniMap::GetAtlasPlayerPickList(float fScreenX, float fScreenY, std::vector<TAtlasPlayerPickInfo> & rkVec_kPick) const
+{
+	rkVec_kPick.clear();
+
+	if (m_AtlasPlayerInfoVector.empty())
+		return 0;
+	if (m_fAtlasImageSizeX <= 0.0f || m_fAtlasImageSizeY <= 0.0f)
+		return 0;
+
+	// GetAtlasInfo ile ayni ekran -> harita donusumu
+	const float fAtlasZX = (m_fAtlasZoomX > 0.001f) ? m_fAtlasZoomX : 1.0f;
+	const float fAtlasZY = (m_fAtlasZoomY > 0.001f) ? m_fAtlasZoomY : 1.0f;
+	const float fRealX = (fScreenX - m_fAtlasScreenX) / fAtlasZX * (m_fAtlasMaxX / m_fAtlasImageSizeX);
+	const float fRealY = (fScreenY - m_fAtlasScreenY) / fAtlasZY * (m_fAtlasMaxY / m_fAtlasImageSizeY);
+
+	// noktanin merkezinden her yone 4 atlas pikseli
+	const float fCheckX = (m_fAtlasMaxX / m_fAtlasImageSizeX) * 4.0f;
+	const float fCheckY = (m_fAtlasMaxY / m_fAtlasImageSizeY) * 4.0f;
+
+	typedef std::pair<float, const TAtlasPlayerInfo *> TFound;
+	std::vector<TFound> kVec_kFound;
+
+	for (TAtlasPlayerInfoVector::const_iterator it = m_AtlasPlayerInfoVector.begin(); it != m_AtlasPlayerInfoVector.end(); ++it)
+	{
+		const TAtlasPlayerInfo & rkInfo = *it;
+		const float fDX = rkInfo.fX - fRealX;
+		const float fDY = rkInfo.fY - fRealY;
+
+		if (fabs(fDX) > fCheckX || fabs(fDY) > fCheckY)
+			continue;
+
+		kVec_kFound.push_back(TFound(fDX * fDX + fDY * fDY, &rkInfo));
+	}
+
+	std::sort(kVec_kFound.begin(), kVec_kFound.end(),
+		[](const TFound & c_rkLeft, const TFound & c_rkRight) { return c_rkLeft.first < c_rkRight.first; });
+
+	for (size_t i = 0; i < kVec_kFound.size() && i < ATLAS_PLAYER_PICK_MAX; ++i)
+	{
+		const TAtlasPlayerInfo & rkInfo = *kVec_kFound[i].second;
+
+		TAtlasPlayerPickInfo kPick;
+		kPick.strName = rkInfo.strName;
+		kPick.iX = int(rkInfo.fX);
+		kPick.iY = int(rkInfo.fY);
+		kPick.bEmpire = rkInfo.bEmpire;
+		kPick.bLevel = rkInfo.bLevel;
+		kPick.bGM = (rkInfo.bFlags & GM_ATLAS_PLAYER_FLAG_GM) ? true : false;
+		kPick.dwColor = __GetAtlasPlayerColor(rkInfo);
+		rkVec_kPick.push_back(kPick);
+	}
+
+	return (DWORD) kVec_kFound.size();
+}
+
+// GM Atlas Oyunculari
+//////////////////////////////////////////////////////////////////////////
+#endif
+
 void CPythonMiniMap::ClearGuildArea()
 {
 	m_GuildAreaInfoVector.clear();
@@ -1004,6 +1169,12 @@ bool CPythonMiniMap::LoadAtlas()
 
 	__LoadAtlasMarkInfo();
 
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	// harita degisti: onceki haritanin oyuncu noktalari gecersiz, ilk istek hemen gitsin
+	ClearAtlasPlayerInfo();
+	m_dwAtlasPlayerLastRequestTime = 0;
+#endif
+
 	if (m_bShowAtlas)
 		OpenAtlasWindow();
 
@@ -1046,6 +1217,10 @@ void CPythonMiniMap::UpdateAtlas()
 			__GlobalPositionToAtlasPosition(rInfo.lx+rInfo.lwidth, rInfo.ly+rInfo.lheight, &rInfo.fexRender, &rInfo.feyRender);
 		}
 	}
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	__UpdateAtlasPlayerInfo();
+#endif
 }
 
 void CPythonMiniMap::RenderAtlas(float fScreenX, float fScreenY)
@@ -1090,6 +1265,17 @@ void CPythonMiniMap::RenderAtlas(float fScreenX, float fScreenY)
 		m_WhiteMark.Render();
 		++m_AtlasMarkInfoVectorIterator;
 	}
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	// GM Atlas Oyunculari: NPC noktalariyla ayni isaret, imparatorluk renginde (liste yalniz GM'de dolu)
+	for (TAtlasPlayerInfoVector::const_iterator itPlayer = m_AtlasPlayerInfoVector.begin(); itPlayer != m_AtlasPlayerInfoVector.end(); ++itPlayer)
+	{
+		const TAtlasPlayerInfo & rkPlayerInfo = *itPlayer;
+		STATEMANAGER.SetRenderState(D3DRS_TEXTUREFACTOR, __GetAtlasPlayerColor(rkPlayerInfo));
+		m_WhiteMark.SetPosition(rkPlayerInfo.fScreenX, rkPlayerInfo.fScreenY);
+		m_WhiteMark.Render();
+	}
+#endif
 
 	STATEMANAGER.SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
 	STATEMANAGER.SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
@@ -1491,12 +1677,20 @@ bool CPythonMiniMap::IsAtlas() const
 
 void CPythonMiniMap::ShowAtlas()
 {
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	// atlas yeni acildiysa oyuncu listesi beklemeden hemen istensin
+	if (!m_bShowAtlas)
+		m_dwAtlasPlayerLastRequestTime = 0;
+#endif
 	m_bShowAtlas=true;
 }
 
 void CPythonMiniMap::HideAtlas()
 {
 	m_bShowAtlas=false;
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	ClearAtlasPlayerInfo();
+#endif
 }
 
 bool CPythonMiniMap::CanShowAtlas() const
@@ -1552,6 +1746,13 @@ void CPythonMiniMap::__Initialize()
 
 	m_bShow = false;
 	m_bShowAtlas = false;
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	m_AtlasPlayerInfoVector.clear();
+	m_AtlasPlayerInfoRecvVector.clear();
+	m_dwAtlasPlayerLastRequestTime = 0;
+	m_dwAtlasPlayerRecvTime = 0;
+#endif
 
 	D3DXMatrixIdentity(&m_matIdentity);
 	D3DXMatrixIdentity(&m_matWorld);

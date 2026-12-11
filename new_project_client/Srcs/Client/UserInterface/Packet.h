@@ -174,6 +174,9 @@ enum
 #ifdef ENABLE_WS_TOURNAMENT
 	HEADER_CG_WS_TOURNAMENT					= 235,
 #endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	HEADER_CG_GM_ATLAS_PLAYERS				= 236,
+#endif
 #ifdef ENABLE_SAFE_TRADE_SYSTEM
 	HEADER_CG_SAFETRADE						= 234,
 #endif
@@ -400,6 +403,9 @@ enum
 #ifdef ENABLE_WS_TOURNAMENT
 	HEADER_GC_WS_TOURNAMENT						= 247,
 	HEADER_GC_SKILL_COOLDOWN					= 231,	// WS turnuva: raunt basi skill sifirlama
+#endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	HEADER_GC_GM_ATLAS_PLAYERS					= 248,
 #endif
 
 
@@ -3456,6 +3462,36 @@ typedef struct SPacketGCGmPlayerPanel
 	BYTE	header;
 	WORD	wSize;
 } TPacketGCGmPlayerPanel;
+#endif
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+// server packet.h ile BAYT-BIREBIR ayni olmali (CG 236 / GC 248)
+enum
+{
+	GM_ATLAS_PLAYER_FLAG_GM			= (1 << 0),	// listedeki oyuncu GM
+};
+
+typedef struct SPacketCGGMAtlasPlayers
+{
+	BYTE	bHeader;
+} TPacketCGGMAtlasPlayers;
+
+typedef struct SGMAtlasPlayerInfo
+{
+	char	szName[CHARACTER_NAME_MAX_LEN + 1];
+	int		iX;			// global koordinat
+	int		iY;
+	BYTE	bEmpire;
+	BYTE	bLevel;
+	BYTE	bFlags;		// GM_ATLAS_PLAYER_FLAG_*
+} TGMAtlasPlayerInfo;
+
+typedef struct SPacketGCGMAtlasPlayers
+{
+	BYTE	bHeader;
+	WORD	wSize;		// baslik + wCount * sizeof(TGMAtlasPlayerInfo)
+	WORD	wCount;
+} TPacketGCGMAtlasPlayers;
 #endif
 
 #ifdef ENABLE_WS_TOURNAMENT

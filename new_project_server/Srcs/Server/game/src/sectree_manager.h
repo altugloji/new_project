@@ -159,6 +159,9 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 		TAreaMap&	GetDungeonArea(long lMapIndex);
 		void		SendNPCPosition(LPCHARACTER ch);
 		void		InsertNPCPosition(long lMapIndex, BYTE bType, const char* szName, long x, long y);
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+		void		SendGMAtlasPlayers(LPCHARACTER ch);	// GM'e bulundugu haritadaki oyuncu konumlarini yollar (atlas / M penceresi)
+#endif
 
 		BYTE		GetEmpireFromMapIndex(long lMapIndex) const;
 
@@ -185,6 +188,9 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 		std::map<int, TAreaMap>	m_map_pkArea;
 		std::vector<TMapRegion>		m_vec_mapRegion;
 		std::map<DWORD, std::vector<npc_info> > m_mapNPCPosition;
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+		std::map<DWORD, DWORD>		m_mapGMAtlasLastSend;	// GM PID -> son cevap zamani (ms); yalniz GM'ler girer, kucuk kalir
+#endif
 
 		// <Factor> Circular private map indexing
 		typedef TR1_NS::unordered_map<long, int> PrivateIndexMapType;

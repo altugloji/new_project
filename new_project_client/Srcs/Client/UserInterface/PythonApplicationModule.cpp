@@ -2223,6 +2223,12 @@ void initapp()
 	PyModule_AddIntConstant(poModule, "ENABLE_GM_PLAYER_PANEL", 0);
 #endif
 
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+	PyModule_AddIntConstant(poModule, "ENABLE_GM_ATLAS_PLAYERS", 1);
+#else
+	PyModule_AddIntConstant(poModule, "ENABLE_GM_ATLAS_PLAYERS", 0);
+#endif
+
 #ifdef ENABLE_WS_TOURNAMENT
 	PyModule_AddIntConstant(poModule, "ENABLE_WS_TOURNAMENT", 1);
 #else

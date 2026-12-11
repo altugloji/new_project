@@ -690,6 +690,11 @@ void CPythonNetworkStream::GamePhase()
 				ret = RecvWSSkillCooldownPacket();
 				break;
 #endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+			case HEADER_GC_GM_ATLAS_PLAYERS:
+				ret = RecvGMAtlasPlayersPacket();
+				break;
+#endif
 #ifdef __GEM_SHOP__
 		case HEADER_GC_GEM:
 			ret = RecvGem();
@@ -5485,6 +5490,67 @@ bool CPythonNetworkStream::SendGmPlayerPanelWarpPacket(const char* pszName)
 	}
 
 	return SendSequence();
+}
+#endif
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+// GM Atlas Oyunculari: istek CPythonMiniMap::UpdateAtlas'tan (atlas acik + ana karakter GM iken 1 sn'de bir) gelir
+bool CPythonNetworkStream::SendGMAtlasPlayersRequestPacket()
+{
+	if (!IsOnline() || m_strPhase != "Game")
+		return true;
+
+	TPacketCGGMAtlasPlayers kPacket;
+	kPacket.bHeader = HEADER_CG_GM_ATLAS_PLAYERS;
+
+	if (!Send(sizeof(kPacket), &kPacket))
+	{
+		Tracen("SendGMAtlasPlayersRequestPacket Error");
+		return false;
+	}
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::RecvGMAtlasPlayersPacket()
+{
+	TPacketGCGMAtlasPlayers kPacket;
+	if (!Recv(sizeof(kPacket), &kPacket))
+		return false;
+
+	// CheckPacket wSize kadar baytin tamponda oldugunu garanti eder; kayit sayisi wCount'a
+	// guvenmek yerine boyuttan turetilir ki tutarsiz bir paket akisi kaydirmasin
+	int iRestSize = int(kPacket.wSize) - int(sizeof(kPacket));
+	if (iRestSize < 0)
+		return false;
+
+	CPythonMiniMap& rkMiniMap = CPythonMiniMap::Instance();
+	rkMiniMap.BeginAtlasPlayerInfo();
+
+	while (iRestSize >= int(sizeof(TGMAtlasPlayerInfo)))
+	{
+		TGMAtlasPlayerInfo kInfo;
+		if (!Recv(sizeof(kInfo), &kInfo))
+			return false;
+
+		iRestSize -= int(sizeof(kInfo));
+
+		kInfo.szName[CHARACTER_NAME_MAX_LEN] = '\0';
+		rkMiniMap.AddAtlasPlayerInfo(kInfo.szName, kInfo.iX, kInfo.iY, kInfo.bEmpire, kInfo.bLevel, kInfo.bFlags);
+	}
+
+	// yapi boyutu server ile uyusmuyorsa artan baytlari tuket (sonraki paket bozulmasin)
+	while (iRestSize > 0)
+	{
+		BYTE bDummy;
+		if (!Recv(sizeof(bDummy), &bDummy))
+			return false;
+
+		--iRestSize;
+	}
+
+	rkMiniMap.EndAtlasPlayerInfo();
+	return true;
 }
 #endif
 

@@ -76,6 +76,9 @@
 #ifdef ENABLE_FFA_EVENT
 #include "ffa_event.h"
 #endif
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+#include "sectree_manager.h"
+#endif
 
 #if !defined(__BL_MULTI_LANGUAGE_PREMIUM__)
 #define ENABLE_CHAT_COLOR_SYSTEM
@@ -4195,6 +4198,12 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 		case HEADER_CG_GM_PLAYER_PANEL:
 			if (!ch->IsObserverMode())
 				GmPlayerPanel(ch, c_pData);
+			break;
+#endif
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+		case HEADER_CG_GM_ATLAS_PLAYERS:
+			SECTREE_MANAGER::instance().SendGMAtlasPlayers(ch);
 			break;
 #endif
 

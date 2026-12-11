@@ -1,7 +1,7 @@
 -- Yilbasi corap teslimi (Noel Baba 20031).
 -- Tum oyuncular 50010'u teslim eder; ortak sayac her 10.000'de bir kademe atlar.
 -- Kademe N (1-5): tum krallilara 48 saat esya dusurme + EXP (krallik bonusu, krallik 0 = hepsi)
--- ve canavarlara karsi guc (AFFECT_COLLECT, giriste/60 sn'de bir senkron) = N * 2 %.
+-- ve canavarlara karsi guc (AFFECT_COLLECT, giristen 10 sn sonra + 60 sn'de bir senkron) = N * 2 %.
 -- Yeni kademe oncekinin yerine gecer, sureyi 48 saate yeniler. 50.000'de sayac sifirlanir,
 -- tur numarasi artar, bonus bitene kadar teslim kapanir.
 -- Siralama kalicidir (tur sifirlaninca sifirlanmaz): oyuncunun her turdaki teslimi quest flag
@@ -64,28 +64,47 @@ quest xmas_sock begin
 			game.set_event_flag("xs_count", v)
 		end
 
-		-- Canavar bonusunu ortak duruma esitler (giris + 60 sn'lik dongu).
+		-- Canavar bonusunu ortak duruma esitler (giristen 10 sn sonra + 60 sn'lik dongu).
+		-- Giris tetikleyicisi afektler DB'den yuklenmeden once calisir: o anda silme bosa gider, eklenen
+		-- afekt de sonradan yuklenen eski satirlarin ustune biner. Bu yuzden giriste dogrudan
+		-- cagrilmaz. Durum degisince tek deger degil tum kademe degerleri temizlenir; boylece kayit
+		-- disi kalmis eski satirlar da gider. mon_fix: eski hatadan kalan yiginlari oyuncu basina
+		-- bir kez temizlemek icin. Durum ayniysa hicbir sey yapmaz (DB'ye yazmaz).
 		function sync_monster()
+			local c = xmas_sock.cfg()
 			local bonus = game.get_event_flag("xs_bonus")
 			local bonus_end = game.get_event_flag("xs_end")
 			local now = get_time()
-			local active = bonus > 0 and now < bonus_end
+
+			-- Olmasi gereken durum: bonus aktifse (deger, bitis), degilse (0, 0).
+			local want = 0
+			local want_end = 0
+			if bonus > 0 and now < bonus_end then
+				want = bonus
+				want_end = bonus_end
+			end
 
 			local have = pc.getqf("mon_val")
-			local have_end = pc.getqf("mon_end")
-
-			if have > 0 and (not active or have ~= bonus or have_end ~= bonus_end) then
-				affect.remove_collect(apply.ATTBONUS_MONSTER, have)
-				pc.setqf("mon_val", 0)
-				pc.setqf("mon_end", 0)
-				have = 0
+			if pc.getqf("mon_fix") >= 1 and have == want and pc.getqf("mon_end") == want_end then
+				return
 			end
 
-			if active and have == 0 then
-				affect.add_collect(apply.ATTBONUS_MONSTER, bonus, bonus_end - now)
-				pc.setqf("mon_val", bonus)
-				pc.setqf("mon_end", bonus_end)
+			-- remove_collect cagri basina tek afekt siler; ayni degerin kopyalari icin 3 tur.
+			for i = 1, 3 do
+				for tier = 1, c.max_tier do
+					affect.remove_collect(apply.ATTBONUS_MONSTER, tier * c.pct_per_tier)
+				end
+				if have > 0 then
+					affect.remove_collect(apply.ATTBONUS_MONSTER, have)
+				end
 			end
+
+			if want > 0 then
+				affect.add_collect(apply.ATTBONUS_MONSTER, want, want_end - now)
+			end
+			pc.setqf("mon_val", want)
+			pc.setqf("mon_end", want_end)
+			pc.setqf("mon_fix", 1)
 		end
 
 		function on_tier(tier)
@@ -211,8 +230,13 @@ quest xmas_sock begin
 		end
 
 		when login begin
-			xmas_sock.sync_monster()
+			-- Ilk senkron gecikmeli: afektlerin DB'den yuklenmesi beklenir (bkz. sync_monster).
+			timer("xmas_sock_first", 10)
 			loop_timer("xmas_sock_sync", 60)
+		end
+
+		when xmas_sock_first.timer begin
+			xmas_sock.sync_monster()
 		end
 
 		when xmas_sock_sync.timer begin

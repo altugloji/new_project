@@ -91,6 +91,36 @@ class CPythonMiniMap : public CScreen, public CSingleton<CPythonMiniMap>
 		void ClearAtlasMarkInfo();
 		void RegisterAtlasMark(BYTE byType, const char * c_szName, long lx, long ly);
 
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+		// GM Atlas Oyunculari (HEADER_GC_GM_ATLAS_PLAYERS): atlas acik + ana karakter GM iken
+		// UpdateAtlas haritadaki oyuncu konumlarini 1 sn'de bir ister, RenderAtlas nokta olarak cizer
+		enum
+		{
+			ATLAS_PLAYER_REQUEST_INTERVAL_MS	= 1000,	// istek araligi
+			ATLAS_PLAYER_EXPIRE_MS				= 5000,	// bu surede cevap gelmezse noktalar silinir
+			ATLAS_PLAYER_PICK_MAX				= 12,	// imlec altinda listelenen en fazla oyuncu
+		};
+
+		struct TAtlasPlayerPickInfo
+		{
+			std::string	strName;
+			int			iX;			// harita-yerel koordinat (cm)
+			int			iY;
+			BYTE		bEmpire;
+			BYTE		bLevel;
+			bool		bGM;
+			DWORD		dwColor;	// noktanin rengi (ARGB)
+		};
+
+		void BeginAtlasPlayerInfo();
+		void AddAtlasPlayerInfo(const char * c_szName, long lGlobalX, long lGlobalY, BYTE bEmpire, BYTE bLevel, BYTE bFlags);
+		void EndAtlasPlayerInfo();
+		void ClearAtlasPlayerInfo();
+		DWORD GetAtlasPlayerCount() const;
+		// imlec altindaki oyunculari yakindan uzaga doldurur (en fazla ATLAS_PLAYER_PICK_MAX); donus: imlec altindaki toplam oyuncu
+		DWORD GetAtlasPlayerPickList(float fScreenX, float fScreenY, std::vector<TAtlasPlayerPickInfo> & rkVec_kPick) const;
+#endif
+
 		// Guild
 		void ClearGuildArea();
 		void RegisterGuildArea(DWORD dwID, DWORD dwGuildID, long x, long y, long width, long height);
@@ -235,6 +265,29 @@ class CPythonMiniMap : public CScreen, public CSingleton<CPythonMiniMap>
 		TAtlasMarkInfoVectorIterator			m_AtlasMarkInfoVectorIterator;
 		TAtlasMarkInfoVector					m_AtlasNPCInfoVector;
 		TAtlasMarkInfoVector					m_AtlasWarpInfoVector;
+
+#ifdef ENABLE_GM_ATLAS_PLAYERS
+		struct TAtlasPlayerInfo
+		{
+			std::string	strName;
+			float		fX;			// harita-yerel konum
+			float		fY;
+			float		fScreenX;	// atlas resmi uzerindeki konum (zoom oncesi)
+			float		fScreenY;
+			BYTE		bEmpire;
+			BYTE		bLevel;
+			BYTE		bFlags;
+		};
+		typedef std::vector<TAtlasPlayerInfo>	TAtlasPlayerInfoVector;
+
+		void __UpdateAtlasPlayerInfo();
+		static DWORD __GetAtlasPlayerColor(const TAtlasPlayerInfo & c_rkInfo);
+
+		TAtlasPlayerInfoVector					m_AtlasPlayerInfoVector;		// ekranda cizilen liste
+		TAtlasPlayerInfoVector					m_AtlasPlayerInfoRecvVector;	// Begin..End arasinda dolan tampon
+		DWORD									m_dwAtlasPlayerLastRequestTime;
+		DWORD									m_dwAtlasPlayerRecvTime;
+#endif
 
 		// WayPoint
 		CGraphicExpandedImageInstance			m_MiniWayPointGraphicImageInstances[MINI_WAYPOINT_IMAGE_COUNT];
