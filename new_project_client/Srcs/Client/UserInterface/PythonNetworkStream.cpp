@@ -542,6 +542,21 @@ void CPythonNetworkStream::SetLoginKey(DWORD dwLoginKey)
 	m_dwLoginKey = dwLoginKey;
 }
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+void CPythonNetworkStream::SetCharSwitchSession(const char* c_szID, DWORD dwLoginKey, UINT uChrSlot, DWORD dwEmpireID)
+{
+	m_stID = c_szID;
+	m_stPassword = "";
+	m_dwLoginKey = dwLoginKey;
+
+	if (uChrSlot < PLAYER_PER_ACCOUNT4)
+		m_dwSelectedCharacterIndex = uChrSlot;
+
+	if (dwEmpireID)
+		m_dwEmpireID = dwEmpireID;
+}
+#endif
+
 bool CPythonNetworkStream::CheckPacket(TPacketHeader * pRetHeader)
 {
 	*pRetHeader = 0;

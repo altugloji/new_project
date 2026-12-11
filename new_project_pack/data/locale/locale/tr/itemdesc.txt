@@ -6603,7 +6603,6 @@
 71133	Siyah at	Asil bir kara yaðýz atý mührü. Hareket hýzýný 60 artýrýr.
 71134	Siyah at	Asil bir kara yaðýz atý mührü. Hareket hýzýný 60 artýrýr.
 71135	Hilal Yüzüðü	Sana þunlarý saðlar: | +%50 tecrübe puaný | +%20 saldýrý hýzý | +%20 sihir hýzý | +%30 fiziksel hasar | +%10 maksimum HP | +%10 maksimum SP | +%5 tüm kostüm bonuslarýna
-71136	Güçlü Lolipop	Gizli malzemelerden yapýlan lolipop sana | +%50 tecrübe puaný | +%30 fiziksel hasar | +20 saldýrý hýzý | +20 sihir hýzý | +%10 maksimum HP | +%10 maksimum SP saðlar
 71137	Kral kaplaný (mavi)	Mührün büyüsü, heybetli Kral Kaplaný bineðini (mavi) çaðýrýr. Tecrübe toplamayý %30 artýrýr.
 71138	Kral kaplaný (kýrmzý)	Mührün büyüsü, heybetli Kral Kaplaný bineðini (kýrmýzý) çaðýrýr. Tecrübe toplamayý %30 artýrýr.
 71139	Kral kaplaný (altýn)	Mührün büyüsü, heybetli Kral Kaplaný bineðini (altýn) çaðýrýr. Tecrübe toplamayý %30 artýrýr.

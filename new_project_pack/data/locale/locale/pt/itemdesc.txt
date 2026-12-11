@@ -6603,7 +6603,6 @@
 71133	Cavalo Preto	Selo de um Nobre Cavalo Negro. Aumenta a tua Rapidez de Movimento em 60.
 71134	Cavalo Preto	Selo de um Nobre Cavalo Negro. Aumenta a tua Rapidez de Movimento em 60.
 71135	Anel Lua Crescente	Ele proporciona-te: | +50% Pontos de Experiência | +20% Rapidez de Ataque | +20% Rapidez de Feitiço | +30% Dano Físico | +10% VD Máxima | +10% MN Máxima | +5% para todos os Bónus de Disfarces
-71136	Doce Poderoso	O Doce, feito de ingredientes secretos, proporciona-te | +50% Pontos de Experiência | +30% Dano Físico | +20 Rapidez de Ataque | +20 Rapidez de Feitiço | +10% VD Máxima | +10% MN Máxima
 71137	Tigre Real (Azul)	A magia deste selo invoca a tua montada, o majestoso Tigre Real (azul). Aumenta a experiência obtida em 30%.
 71138	Tigre Real (Vermelho)	A magia deste selo invoca a tua montada, o majestoso Tigre Real (vermelho). Aumenta a experiência obtida em 30%.
 71139	Tigre Real (Ouro)	A magia deste selo invoca a tua montada, o majestoso Tigre Real (ouro). Aumenta a experiência obtida em 30%.

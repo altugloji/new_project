@@ -12,6 +12,9 @@
 #include "p2p.h"
 #include "ClientPackageCryptInfo.h"
 #include "ban_ip.h"
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+#include "char_switch.h"
+#endif
 #include <msl/msl.h>
 #ifdef ENABLE_BUFFER_SECURITY
 #include <map>
@@ -332,11 +335,62 @@ void DESC_MANAGER::DestroyLoginKey(const LPDESC d) const
 	DestroyLoginKey(d->GetAccountTable().login);
 }
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+// Karakter gecisi: client soketini kapatir ama oturumu (DESC + karakter) silmez.
+// Baglanti sayaclari burada dusurulur; DestroyDesc ayni oturum icin tekrar dusurmez.
+void DESC_MANAGER::CharSwitchReleaseTransport(LPDESC d)
+{
+	if (!d || d->IsCSTransportReleased() || d->GetSocket() == INVALID_SOCKET)
+		return;
+
+#ifdef ENABLE_BUFFER_SECURITY
+	if (d->GetHostName() && *d->GetHostName())
+	{
+		auto it = s_ipConnectionCount.find(d->GetHostName());
+
+		if (it != s_ipConnectionCount.end())
+		{
+			if (--it->second <= 0)
+				s_ipConnectionCount.erase(it);
+		}
+	}
+#endif
+
+	if (d->GetHandshake())
+		m_map_handshake.erase(d->GetHandshake());
+
+	d->CharSwitchCloseTransport();
+	--m_iSocketsConnected;
+}
+
+// Karakter gecisi: soket baska bir oturuma tasindi, handshake kaydi yeni sahibini gostersin.
+void DESC_MANAGER::CharSwitchRebindHandshake(DWORD dwHandshake, LPDESC d)
+{
+	if (!dwHandshake || !d)
+		return;
+
+	const auto it = m_map_handshake.find(dwHandshake);
+
+	if (it != m_map_handshake.end())
+		it->second = d;
+	else
+		m_map_handshake.emplace(dwHandshake, d);
+}
+#endif
+
 void DESC_MANAGER::DestroyDesc(LPDESC d, bool bEraseFromSet)
 {
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// bekleyen oturumun soketi daha once birakildi: IP ve soket sayaclari o zaman dusuruldu
+	const bool bTransportReleased = d->IsCSTransportReleased();
+#endif
 #ifdef ENABLE_BUFFER_SECURITY
 	// --- Decrement per-IP connection count ---
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	if (!bTransportReleased && d->GetHostName() && *d->GetHostName())
+#else
 	if (d->GetHostName() && *d->GetHostName())
+#endif
 	{
 		auto it = s_ipConnectionCount.find(d->GetHostName());
 
@@ -363,7 +417,12 @@ void DESC_MANAGER::DestroyDesc(LPDESC d, bool bEraseFromSet)
 	d->Destroy();
 
 	M2_DELETE(d);
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	if (!bTransportReleased)
+		--m_iSocketsConnected;
+#else
 	--m_iSocketsConnected;
+#endif
 }
 
 void DESC_MANAGER::DestroyClosed()
@@ -378,6 +437,11 @@ void DESC_MANAGER::DestroyClosed()
 		LPDESC d = *i;
 		const auto ci = i;
 		++i;
+
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+		// soketi kopmus ama karakteri oyunda kalacak oturum: soketi kapat, oturumu beklet
+		charswitch::OnDestroyClosedTick(d);
+#endif
 
 #ifdef ENABLE_BUFFER_SECURITY
 		if (d->IsPhase(PHASE_HANDSHAKE))

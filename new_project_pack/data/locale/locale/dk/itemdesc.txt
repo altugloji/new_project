@@ -6603,7 +6603,6 @@
 71133	Sort Hest	Segl til en Adelig Sort Hest. Den øger din bevægelseshastighed med 60.
 71134	Sort Hest	Segl til en Adelig Sort Hest. Den øger din bevægelseshastighed med 60.
 71135	Halvmåne Ring	Den giver dig: | +50% erfaringspoint | +20% angrebshastighed | +20% tryllehastighed | +30% fysisk skade | +10% maksimum HP | +10% maksimum MP | +5% til alle dragt bonusserne
-71136	Mægtige Slikkepind	Slikkepinden som er lavet af hemmelige ingredienser giver dig | +50% erfaringspoint | +30% fysisk skade | +20 angrebshastighed | +20 tryllehastighed | +10% maksimum HP | +10% maksimum MP
 71137	Royal Tiger (blå)	Dette segls magi påkalder din ganger, den majestætiske Royal Tiger (blå). Den øger erfaring med 30%.
 71138	Royal Tiger (rød)	Dette segls magi påkalder din ganger, den majestætiske Royal Tiger (rød). Den øger erfaring med 30%.
 71139	Royal Tiger (guld)	Dette segls magi påkalder din ganger, den majestætiske Royal Tiger (guld). Den øger erfaring med 30%.

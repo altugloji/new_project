@@ -6603,7 +6603,6 @@
 71133	Cal Negru	Sigiliu pentru un Cal Negru Nobil. Creºte viteza de miºcare cu 60.
 71134	Cal Negru	Sigiliu pentru un Cal Negru Nobil. Creºte viteza de miºcare cu 60.
 71135	Inel Semiluna	Îþi oferã: | +50% puncte de experienþã | +20% vitezã de atac | +20% viteza farmecului | +30% daune fizice | +10% maxim PV | +10% maxim PM | +5% la toate bonusurile de echipament
-71136	Acadea Poznasã	Acadeaua facutã din ingrediente secrete îþi oferã | +50% puncte de experienþã | +30% daune fizice| +20 vitezã de atac | +20 viteza farmecului | +10% maxim PV | +10% maxim PM
 71137	Tigru Regal (albastru)	Magia acestui sigiliu va invoca mountul tãu, maiestuosul Tigru Regal (albastru). Mãreºte experienþa colectatã cu 30%.
 71138	Tigru Regal (roºu)	Magia acestui sigiliu va invoca mountul tãu, maiestuosul Tigru Regal (roºu). Mãreºte experienþa colectatã cu 30%.
 71139	Tigru Regal (aur)	Magia acestui sigiliu va invoca mountul tãu, maiestuosul Tigru Regal (auriu). Mãreºte experienþa colectatã cu 30%.

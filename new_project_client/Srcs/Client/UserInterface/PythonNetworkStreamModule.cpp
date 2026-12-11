@@ -380,6 +380,46 @@ PyObject* netSetLoginInfo(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildNone();
 }
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+// Karakter gecisi: su anki oturumun giris anahtari (isaretsiz 32 bit -> python long)
+PyObject* netGetLoginKey(PyObject* poSelf, PyObject* poArgs)
+{
+	return PyLong_FromUnsignedLong(CPythonNetworkStream::Instance().GetLoginKey());
+}
+
+// Karakter gecisi: net.SetCharSwitchSession(hesapAdi, girisAnahtari, karakterSlotu, imparatorluk)
+PyObject* netSetCharSwitchSession(PyObject* poSelf, PyObject* poArgs)
+{
+	char* szID;
+	if (!PyTuple_GetString(poArgs, 0, &szID))
+		return Py_BuildException();
+
+	unsigned long ulLoginKey;
+	if (!PyTuple_GetUnsignedLong(poArgs, 1, &ulLoginKey))
+		return Py_BuildException();
+
+	int iChrSlot;
+	if (!PyTuple_GetInteger(poArgs, 2, &iChrSlot))
+		return Py_BuildException();
+
+	int iEmpireID;
+	if (!PyTuple_GetInteger(poArgs, 3, &iEmpireID))
+		return Py_BuildException();
+
+	if (PyErr_Occurred())
+	{
+		PyErr_Clear();
+		return Py_BuildException();
+	}
+
+	if (iChrSlot < 0 || iEmpireID < 0)
+		return Py_BuildException();
+
+	CPythonNetworkStream::Instance().SetCharSwitchSession(szID, (DWORD) ulLoginKey, (UINT) iChrSlot, (DWORD) iEmpireID);
+	return Py_BuildNone();
+}
+#endif
+
 PyObject* netSetOfflinePhase(PyObject* poSelf, PyObject* poArgs)
 {
 	CPythonNetworkStream& rkNetStream=CPythonNetworkStream::Instance();
@@ -2030,6 +2070,10 @@ void initnet()
 
 		{ "ToggleGameDebugInfo",				netToggleGameDebugInfo,					METH_VARARGS },
 		{ "SetLoginInfo",						netSetLoginInfo,						METH_VARARGS },
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+		{ "GetLoginKey",						netGetLoginKey,							METH_VARARGS },
+		{ "SetCharSwitchSession",				netSetCharSwitchSession,				METH_VARARGS },
+#endif
 		{ "SetPhaseWindow",						netSetPhaseWindow,						METH_VARARGS },
 		{ "ClearPhaseWindow",					netClearPhaseWindow,					METH_VARARGS },
 		{ "SetServerCommandParserWindow",		netSetServerCommandParserWindow,		METH_VARARGS },

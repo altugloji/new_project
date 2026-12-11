@@ -82,6 +82,15 @@ bool CHARACTER::ExchangeStart(LPCHARACTER victim)
 	if (victim->IsNPC())
 		return false;
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// CHARSWITCH_EXCHANGE: bekleyen karakterin basinda oyuncu yok, ticaret istegi acilmaz
+	if (victim->IsCharSwitchGhost())
+	{
+		ChatPacket(CHAT_TYPE_INFO, "Bu oyuncu su an diger karakterinde, ticaret yapilamaz.");
+		return false;
+	}
+#endif
+
 #ifdef ENABLE_FFA_EVENT
 	// FFA haritasinda ticaret kapali (kimlik + kill-feeding onlemi)
 	if (CFFAManager::instance().BlocksInteraction(this, victim))

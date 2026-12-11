@@ -283,6 +283,24 @@ class MainStream(ui.NoWindow):
 			import exception
 			exception.Abort("networkModule.SetLoadingPhase")
 
+	# --- ENABLE_CHAR_SWITCH_LINGER:BEGIN karakter gecisi (baglanti kopmadan) yukleme fazi; bkz. uicharswitch.py ---
+	def SetCharSwitchLoadingPhase(self):
+		# Oyun penceresi kapanir, yukleme penceresi acilir; yukleme penceresi karakter secme paketi
+		# yerine "/charswitch commit" gonderir ve sunucu ayni baglantida diger karakteri yukletir.
+		# Donus: True = faz degisikligi baslatildi.
+		if not getattr(app, "ENABLE_CHAR_SWITCH_LINGER", 0):
+			return False
+		try:
+			import introLoading
+			loadingPhaseWindow = introLoading.LoadingWindow(self)
+			loadingPhaseWindow.charSwitchMode = 1
+			self.SetPhaseWindow(loadingPhaseWindow)
+		except:
+			dbg.TraceError("networkModule.SetCharSwitchLoadingPhase basarisiz")
+			return False
+		return True
+	# --- ENABLE_CHAR_SWITCH_LINGER:END ---
+
 	def SetGamePhase(self):
 		try:
 			import game

@@ -158,6 +158,15 @@ void CPythonNetworkStream::LoadingPhase()
 			RecvHybridCryptSDBPacket();
 			return;
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+		// Karakter gecisi: sunucu, gecilen hesabin karakter listesini ve lonca isareti anahtarini
+		// yukleme fazinda yeniler (normalde yalniz giris fazinda gelir)
+		case HEADER_GC_LOGIN_SUCCESS4:
+			if (__RecvLoginSuccessPacket4())
+				return;
+			break;
+#endif
+
 		default:
 			GamePhase();
 			return;

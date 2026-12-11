@@ -58,6 +58,16 @@ if app.KYGN_CHEST_INFO:
 if app.__GEM_SHOP__:
 	import gem
 
+# Karakter Gecisi (bkz. uicharswitch.py; exe app.ENABLE_CHAR_SWITCH_LINGER, server ENABLE_CHAR_SWITCH_LINGER).
+# Toleransli import: dosya pack'te eksik/hataliysa oyuna giris kilitlenmesin, ozellik kapali calissin.
+uicharswitch = None
+if getattr(app, "ENABLE_CHAR_SWITCH_LINGER", 0):
+	try:
+		import uicharswitch
+	except Exception:
+		uicharswitch = None
+		dbg.TraceError("uicharswitch import basarisiz")
+
 from _weakref import proxy
 
 # SCREENSHOT_CWDSAVE
@@ -270,6 +280,10 @@ class GameWindow(ui.ScriptWindow):
 		app.ShowCursor()
 
 		net.SendEnterGamePacket()
+
+		# Karakter Gecisi: oturum bilgisini kaydet, bekleyen karakterle eslemeyi planla (bkz. uicharswitch.py)
+		if uicharswitch:
+			uicharswitch.GetState().OnGameStart(self.stream)
 
 		# Kure Avi: client hazir bildirimi (server ENABLE_ORB_EVENT; bkz. uiorbevent.py)
 		if getattr(app, "ENABLE_ORB_EVENT", 0):
@@ -848,6 +862,9 @@ class GameWindow(ui.ScriptWindow):
 	# END_OF_UNKNOWN_UPDATE
 
 	def BINARY_NEW_CurrentChannel(self, channelID):
+		# Karakter Gecisi: diger hesaba giris bulunulan kanaldan yapilir
+		if uicharswitch:
+			uicharswitch.GetState().OnChannel(channelID)
 		if self.interface and self.interface.wndMiniMap:
 			self.interface.wndMiniMap.UpdateCurrentChannel(channelID)
 		if self.interface.wndMoveChannel:
@@ -1744,6 +1761,10 @@ class GameWindow(ui.ScriptWindow):
 			import uiChat
 			uiChat.UpdateAutoChat()
 
+		# Karakter Gecisi: zamanlayicilar + ertelenmis faz degisikligi (paket isleme disinda)
+		if uicharswitch:
+			uicharswitch.GetState().Tick()
+
 	def UpdateDebugInfo(self):
 		#
 		(x, y, z) = player.GetMainCharacterPosition()
@@ -2438,6 +2459,16 @@ class GameWindow(ui.ScriptWindow):
 				"RankingData"		: self.__RankingData,
 			})
 
+		# Karakter Gecisi (bkz. uicharswitch.py; server ENABLE_CHAR_SWITCH_LINGER gonderir, eski server hic gondermez)
+		if uicharswitch:
+			serverCommandList.update({
+				"charswitch_ok"		: self.__CharSwitch_Ok,
+				"charswitch_relog"	: self.__CharSwitch_Relog,
+				"charswitch_fail"	: self.__CharSwitch_Fail,
+				"charswitch_state"	: self.__CharSwitch_State,
+				"charswitch_done"	: self.__CharSwitch_Done,
+			})
+
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in serverCommandList.items():
 			self.serverCommander.SAFE_RegisterCallBack(
@@ -2465,6 +2496,27 @@ class GameWindow(ui.ScriptWindow):
 
 	def PartyHealReady(self):
 		self.interface.PartyHealReady()
+
+	# Karakter Gecisi: sunucu cevaplari (protokol: uicharswitch.py basi)
+	def __CharSwitch_Ok(self, empire = "0"):
+		if uicharswitch:
+			uicharswitch.GetState().OnOk(empire)
+
+	def __CharSwitch_Relog(self, token1 = "0", token2 = "0"):
+		if uicharswitch:
+			uicharswitch.GetState().OnRelog(token1, token2)
+
+	def __CharSwitch_Fail(self):
+		if uicharswitch:
+			uicharswitch.GetState().OnFail()
+
+	def __CharSwitch_State(self, linked = "0", name = "-", ttl = "0", token1 = "0", token2 = "0"):
+		if uicharswitch:
+			uicharswitch.GetState().OnStateMsg(linked, name, ttl, token1, token2)
+
+	def __CharSwitch_Done(self, swapped = "0"):
+		if uicharswitch:
+			uicharswitch.GetState().OnDone(swapped)
 
 	def AskSafeboxPassword(self):
 		self.interface.AskSafeboxPassword()

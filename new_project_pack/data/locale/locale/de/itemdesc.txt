@@ -6603,7 +6603,6 @@
 71133	Rappe	Pferdesiegel für einen edlen Rappen.
 71134	Rappe	Pferdesiegel für einen edlen Rappen.
 71135	Halbmondring	Einzigartiges Schmuckstück mit einer kunstvoll gearbeiteten Gravur in der Form eines Halbmondes. Spüre wie seine unglaubliche Macht dich durchströmt.
-71136	Lolli der Stärke	Der Lolli aus geheimen Zutaten verleiht dir | +50% Erfahrungspunkte | +30% physischen Schaden | +20 Angriffsgeschwindigkeit | +20 Zaubergeschwindigkeit | +10% Maximum-TP | +10% Maximum-MP
 71137	Königstiger (blau)	Der Zauber des Siegels ruft dein Reittier, den majestätischen Königstiger (blau), herbei.
 71138	Königstiger (rot)	Der Zauber des Siegels ruft dein Reittier, den majestätischen Königstiger (rot), herbei.
 71139	Königstiger (gold)	Der Zauber des Siegels ruft dein Reittier, den majestätischen Königstiger (gold), herbei.

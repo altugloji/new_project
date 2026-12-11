@@ -1553,6 +1553,7 @@ class ItemToolTip(ToolTip):
 				self.AppendTextLine("BLEND_POTION_NO_INFO")
 
 		elif item.ITEM_TYPE_UNIQUE == itemType:
+			self.__AppendAffectInformation() # proto apply bonuslari (or. 71136 kostum yuzugu: EXP / canavar / HP)
 			self.__AppendAttributeInformation(attrSlot)
 
 			if 0 != metinSlot:

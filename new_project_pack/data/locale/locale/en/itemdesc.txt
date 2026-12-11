@@ -6603,7 +6603,6 @@
 71133	Black Horse	Seal for a Noble Black Horse. It increases your movement speed by 60.
 71134	Black Horse	Seal for a Noble Black Horse. It increases your movement speed by 60.
 71135	Crescent Moon Ring	It grants you: | +50% experience points | +20% attack speed | +20% casting speed | +30% physical damage | +10% maximum HP | +10% maximum SP | +5% to all outfit bonuses
-71136	Mighty Lolly	The lolly made of secret ingredients grants you | +50% experience points | +30% physical damage | +20 attack speed | +20 casting speed | +10% maximum HP | +10% maximum SP
 71137	Royal Tiger (blue)	The magic of this seal summons your mount, the majestic Royal Tiger (blue). It increases experience gain by 30%.
 71138	Royal Tiger (red)	The magic of this seal summons your mount, the majestic Royal Tiger (red). It increases experience gain by 30%.
 71139	Royal Tiger (gold)	The magic of this seal summons your mount, the majestic Royal Tiger (gold). It increases experience gain by 30%.

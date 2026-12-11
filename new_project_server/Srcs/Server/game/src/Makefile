@@ -156,7 +156,7 @@ CPPFILE = FSM.cpp MarkConvert.cpp MarkImage.cpp MarkManager.cpp OXEvent.cpp ani.
 		  buff_on_attributes.cpp dragon_soul_table.cpp DragonSoul.cpp\
 		  group_text_parse_tree.cpp char_dragonsoul.cpp questlua_dragonsoul.cpp\
 		  shop_manager.cpp shopEx.cpp item_manager_read_tables.cpp\
-		  questlua_dnd.cpp beran_setaou.cpp ikashop_search.cpp LuckyDraw.cpp ws_tournament.cpp questlua_ws.cpp ffa_event.cpp statistics_rank.cpp boss_ranking.cpp orb_event.cpp gm_decoy.cpp combo_multihit.cpp fishing_guard.cpp quicksell_drip.cpp
+		  questlua_dnd.cpp beran_setaou.cpp ikashop_search.cpp LuckyDraw.cpp ws_tournament.cpp questlua_ws.cpp ffa_event.cpp statistics_rank.cpp boss_ranking.cpp orb_event.cpp gm_decoy.cpp combo_multihit.cpp fishing_guard.cpp quicksell_drip.cpp char_switch.cpp
 # PROJECT_SRC_FILES END
 
 # PROJECT_OBJ_FILES BEGIN

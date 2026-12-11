@@ -6603,7 +6603,6 @@
 71133	Fekete ló	Egy nemes Fekete ló pecsétje. Megnöveli mozgási sebességedet 60-nal.
 71134	Fekete ló	Egy nemes Fekete ló pecsétje. Megnöveli mozgási sebességedet 60-nal.
 71135	Holdsarló gyûrû	Ezeket biztosítja számodra: | +50% tapasztalati pont | +20% támadósebesség | +20% varázssebesség | +30% fizikai támadás | +10% maximum TP | +10% maximum MP | +5% minden öltözék bónuszhoz
-71136	Erõteljes nyalóka	A titkos összetevõkbõl készült nyalóka ad neked: | +50% tapasztalati pont | +30% fizikai sebzés | +20 támadósebesség | +20 varázssebesség | +10% maximum TP | +10% maximum MP
 71137	Királytigris (kék)	Ez a mágikus pecsét megidézi hátasod, a fenséges Királytigrist (kék). Megnöveli a tapasztalat szerzést 30%-kal.
 71138	Királytigris (vörös)	Ez a mágikus pecsét megidézi hátasod, a fenséges Királytigrist (vörös). Megnöveli a tapasztalat szerzést 30%-kal.
 71139	Királytigris (arany)	Ez a mágikus pecsét megidézi hátasod, a fenséges Királytigrist (arany). Megnöveli a tapasztalat szerzést 30%-kal.

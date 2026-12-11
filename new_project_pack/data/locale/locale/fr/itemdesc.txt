@@ -6603,7 +6603,6 @@
 71133	Cheval noir	Voici le sceau chevalin d'un noble cheval noir. Cet animal augmente votre vitesse de déplacement de 60.
 71134	Cheval noir	Voici le sceau chevalin d'un noble cheval noir. Cet animal augmente votre vitesse de déplacement de 60.
 71135	Anneau croissant de lune	Il vous confère : | +50 % de points d'expérience | +20 % de vitesse d'attaque | +20 % de vitesse de sort | +30 % de dégâts physiques | +10 % de PV maximums | +10 % de PM maximums | +5 % sur tous les bonus de costume
-71136	Sucette de la force	La sucette aux ingrédients secrets vous confère | +50 % de points d'expérience | +30 % de dégâts physiques | +20 % de vitesse d'attaque | +20 % de vitesse de sort | +10 % de PV maximums | +10 % de PM maximums
 71137	Tigre royal (bleu)	Ce sceau magique appelle votre monture, le majestueux tigre royal (bleu). Cet animal augmente le gain d'expérience de 30 %.
 71138	Tigre royal (rouge)	Ce sceau magique appelle votre monture, le majestueux tigre royal (rouge). Cet animal augmente le gain d'expérience de 30 %.
 71139	Tigre royal (or)	Ce sceau magique appelle votre monture, le majestueux tigre royal (or). Cet animal augmente le gain d'expérience de 30 %.

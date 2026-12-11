@@ -14,7 +14,7 @@ if app.ENABLE_WEAPON_COSTUME_SYSTEM:
 		"style" : ("movable", "float",),
 
 		"width" : 140,
-		"height" : (180 + 90),
+		"height" : (180 + 123),	# 38 (ust bosluk) + 247 (new_costume_bg.jpg) + 18 (alt bosluk)
 
 		"children" :
 		(
@@ -27,7 +27,7 @@ if app.ENABLE_WEAPON_COSTUME_SYSTEM:
 				"y" : 0,
 
 				"width" : 140,
-				"height" : (180 + 90),
+				"height" : (180 + 123),
 
 				"children" :
 				(
@@ -70,13 +70,14 @@ if app.ENABLE_WEAPON_COSTUME_SYSTEM:
 								"y" : 3,
 
 								"width" : 127,
-								"height" : 175+30,
+								"height" : 244,
 
 								"slot" : (
 											{"index":COSTUME_START_INDEX+0, "x":37, "y":51, "width":32, "height":64},	#zırh
 											{"index":COSTUME_START_INDEX+1, "x":37, "y":14, "width":32, "height":32},	#kask
 											{"index":COSTUME_START_INDEX+2, "x":37, "y":126, "width":32, "height":32},	#binek
-											{"index":180+25, "x":37, "y":126+37, "width":32, "height":32},
+											{"index":180+25, "x":37, "y":126+37, "width":32, "height":32},	#nazar tilsimi (WEAR_GLOVE)
+											{"index":180+26, "x":37, "y":126+74, "width":32, "height":32},	#kostum yuzugu (WEAR_COSTUME_RING, 71136)
 																						# {"index":COSTUME_START_INDEX+3, "x":37, "y":126, "width":32, "height":32},
 											# {"index":item.COSTUME_SLOT_WEAPON, "x":13, "y":13, "width":32, "height":96}, #silah
 										),

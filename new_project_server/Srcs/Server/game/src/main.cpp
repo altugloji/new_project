@@ -6,6 +6,9 @@
 #include "minilzo.h"
 #include "packet.h"
 #include "desc_manager.h"
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+#include "char_switch.h"
+#endif
 #include "item_manager.h"
 #include "char.h"
 #include "char_manager.h"
@@ -898,7 +901,13 @@ int io_loop(LPFDWATCH fdw)
 				}
 				else if (d->ProcessInput() < 0)
 				{
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+					// CHARSWITCH_IO_READ: client soketi koptu; gecis icin isaretli oturum kapanmaz, karakteri oyunda bekler
+					if (!charswitch::OnSocketDead(d))
+						d->SetPhase(PHASE_CLOSE);
+#else
 					d->SetPhase(PHASE_CLOSE);
+#endif
 				}
 				break;
 
@@ -920,13 +929,25 @@ int io_loop(LPFDWATCH fdw)
 				}
 				else if (d->ProcessOutput() < 0)
 				{
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+					// CHARSWITCH_IO_WRITE
+					if (!charswitch::OnSocketDead(d))
+						d->SetPhase(PHASE_CLOSE);
+#else
 					d->SetPhase(PHASE_CLOSE);
+#endif
 				}
 				break;
 
 			case FDW_EOF:
 				{
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+					// CHARSWITCH_IO_EOF
+					if (!charswitch::OnSocketDead(d))
+						d->SetPhase(PHASE_CLOSE);
+#else
 					d->SetPhase(PHASE_CLOSE);
+#endif
 				}
 				break;
 

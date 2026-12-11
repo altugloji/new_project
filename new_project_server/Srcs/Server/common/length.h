@@ -161,7 +161,10 @@ enum EWearPositions
 #endif
 
 	WEAR_PENDANT,		// 25
-	WEAR_GLOVE,			// 26
+	WEAR_GLOVE,			// 26 (PENDANT ifdef'siz oldugu icin fiilen 25)
+#ifdef ENABLE_COSTUME_RING_SLOT
+	WEAR_COSTUME_RING,	// fiilen 26 -> client hucre 206 (kostum penceresi en alt slot)
+#endif
 
 	WEAR_MAX = 32
 };

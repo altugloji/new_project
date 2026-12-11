@@ -6603,7 +6603,6 @@
 71133	Caballo negro	Un sello para un caballo negro de pura raza. Aumenta tu velocidad de movimiento en 60.
 71134	Caballo negro	Un sello para un caballo negro de pura raza. Aumenta tu velocidad de movimiento en 60.
 71135	Anillo de la Medialuna	Te otorga | +50% de puntos de experiencia | +20% de velocidad de ataque | +20% de velocidad de hechizo | +30% de daño físico | +10% de HP máximos | +10% de SP máximos | +5% a todas las bonificaciones de atuendo
-71136	Piruleta potente	La piruleta de ingredientes secretos otorga | +50% de puntos de experiencia | +30% de daño físico | +20 de velocidad de ataque | +20 de velocidad de hechizo | +10% de HP máximos | +10% de SP máximos
 71137	Tigre real (azul)	La magia del sello invoca a tu montura, el majestuoso Tigre real (azul). Aumenta la ganancia de experiencia en un 30%.
 71138	Tigre real (rojo)	La magia del sello invoca a tu montura, el majestuoso Tigre real (rojo). Aumenta la ganancia de experiencia en un 30%.
 71139	Tigre real (oro)	La magia del sello invoca a tu montura, el majestuoso Tigre real (dorado). Aumenta la ganancia de experiencia en un 30%.

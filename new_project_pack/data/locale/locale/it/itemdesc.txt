@@ -6603,7 +6603,6 @@
 71133	Cavallo nero	Sigillo equino per un cavallo nero nobile. Aumenta la velocità di movimento di 60.
 71134	Cavallo nero	Sigillo equino per un cavallo nero nobile. Aumenta la velocità di movimento di 60.
 71135	Anello mezzaluna	Ti conferisce | +50% punti esperienza | +20% velocità di attacco | +20% velocità magia | +30% di danno fisico |+10% HP max. | +10% MP max. | +5% su tutti i bonus dei costumi
-71136	Leccalecca della forza	Il leccalecca fatto con ingredienti segreti ti conferisce | +50% punti esperienza | +30% danni fisici | +20 velocità di attacco | +20 velocità magia | +10% HP max. | +10% MP max.
 71137	Tigre reale (blu)	La magia del sigillo richiama la tua cavalcatura, la maestosa Tigre Reale (blu). Aumenta la raccolta di esperienza del 30%.
 71138	Tigre reale (rosso)	La magia del sigillo richiama la tua cavalcatura, la maestosa Tigre Reale (rossa). Aumenta la raccolta di esperienza del 30%.
 71139	Tigre reale (oro)	La magia del sigillo richiama la tua cavalcatura, la maestosa Tigre Reale (oro). Aumenta la raccolta di esperienza del 30%.

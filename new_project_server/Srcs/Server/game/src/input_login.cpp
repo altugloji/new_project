@@ -124,6 +124,14 @@ static void _send_bonus_info(LPCHARACTER ch)
 	}
 }
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+// Karakter gecisi: oyuna yeniden esitlenen client'a etkinlik bonus duyurularini gonderir (char_switch.cpp cagirir)
+void CharSwitch_SendBonusInfo(LPCHARACTER ch)
+{
+	_send_bonus_info(ch);
+}
+#endif
+
 void CInputLogin::Login(LPDESC d, const char * data) const
 {
 	const auto pinfo = (TPacketCGLogin *) data;

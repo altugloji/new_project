@@ -64,6 +64,9 @@ ACMD(do_emotion);
 ACMD(do_transfer);
 ACMD(do_set);
 ACMD(do_cmd);
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+ACMD(do_charswitch);
+#endif
 ACMD(do_reset);
 ACMD(do_greset);
 ACMD(do_mount);
@@ -798,6 +801,11 @@ struct command_info cmd_info[] =
 	{ "orb_admin",		do_orb_admin,			0,			POS_DEAD,	GM_IMPLEMENTOR	},
 #endif
 	
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// Karakter gecisi (client butonu gonderir): go | commit | link <t1> <t2> | drop | state
+	{ "charswitch",		do_charswitch,			0,			POS_DEAD,	GM_PLAYER		},
+#endif
+
 	{ "\n", nullptr,			0,			POS_DEAD,	GM_IMPLEMENTOR	}
 };
 

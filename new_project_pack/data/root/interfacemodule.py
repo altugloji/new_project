@@ -138,6 +138,16 @@ except Exception:
 	uiorbevent = None
 	import dbg
 	dbg.TraceError("uiorbevent import basarisiz")
+# Karakter Gecisi butonu (bkz. uicharswitch.py; exe app.ENABLE_CHAR_SWITCH_LINGER). Toleransli import:
+# dosya pack'te eksik/hataliysa oyuna giris kilitlenmesin, butonsuz calissin
+uicharswitch = None
+if getattr(app, "ENABLE_CHAR_SWITCH_LINGER", 0):
+	try:
+		import uicharswitch
+	except Exception:
+		uicharswitch = None
+		import dbg
+		dbg.TraceError("uicharswitch import basarisiz")
 IsQBHide = 0
 
 
@@ -207,6 +217,7 @@ class Interface(object):
 		self.equipmentDialogDict = {}
 		if app.ENABLE_MOVE_CHANNEL:
 			self.wndMoveChannel = None
+		self.wndCharSwitch = None	# Karakter Gecisi butonu (ENABLE_CHAR_SWITCH_LINGER; uicharswitch.py)
 		if app.ENABLE_WON_EXCHANGE_WINDOW:
 			self.wndWonExchange = None
 		if app.__BL_OFFICIAL_LOOT_FILTER__:
@@ -384,6 +395,15 @@ class Interface(object):
 			self.wndGeneralRanking = uigeneralranking.GeneralRankingWindow()
 			# Minimap uzerindeki siralama butonu interface'e bu referansla ulasir
 			self.wndMiniMap.interfaceClass = self
+
+		# Karakter Gecisi butonu (ENABLE_CHAR_SWITCH_LINGER); kurulamazsa oyun butonsuz devam eder
+		if uicharswitch:
+			try:
+				self.wndCharSwitch = uicharswitch.CharSwitchWindow()
+			except Exception:
+				self.wndCharSwitch = None
+				import dbg
+				dbg.TraceError("uicharswitch.CharSwitchWindow kurulamadi")
 
 	def __MakeDialogs(self):
 		self.dlgExchange = uiExchange.ExchangeDialog()
@@ -876,6 +896,11 @@ class Interface(object):
 		if app.ENABLE_MOVE_CHANNEL and self.wndMoveChannel:
 			self.wndMoveChannel.Destroy()
 			self.wndMoveChannel = None
+
+		# Karakter Gecisi butonu (ENABLE_CHAR_SWITCH_LINGER)
+		if self.wndCharSwitch:
+			self.wndCharSwitch.Destroy()
+			self.wndCharSwitch = None
 
 		if app.ENABLE_OFFLINE_SHOP and getattr(self, "shopWarpCountdownDlg", None):
 			self.shopWarpCountdownDlg.Destroy()
@@ -1464,6 +1489,9 @@ class Interface(object):
 		self.wndMiniMap.ShowMiniMap()
 		if self.wndEnergyBar:
 			self.wndEnergyBar.Show()
+		# Karakter Gecisi butonu (ENABLE_CHAR_SWITCH_LINGER)
+		if self.wndCharSwitch:
+			self.wndCharSwitch.Open()
 
 	def ShowAllWindows(self):
 		self.wndTaskBar.Show()
@@ -1517,6 +1545,10 @@ class Interface(object):
 
 		if app.ENABLE_MOVE_CHANNEL and self.wndMoveChannel:
 			self.wndMoveChannel.Hide()
+
+		# Karakter Gecisi butonu (ENABLE_CHAR_SWITCH_LINGER)
+		if self.wndCharSwitch:
+			self.wndCharSwitch.Hide()
 
 		if app.ENABLE_WON_EXCHANGE_WINDOW:
 			self.wndWonExchange.Hide()
@@ -2161,6 +2193,10 @@ class Interface(object):
 
 		if app.ENABLE_MOVE_CHANNEL and self.wndMoveChannel:
 			hideWindows += self.wndMoveChannel,
+
+		# Karakter Gecisi butonu (ENABLE_CHAR_SWITCH_LINGER)
+		if self.wndCharSwitch:
+			hideWindows += self.wndCharSwitch,
 
 		if getattr(self, "wndGeneralRanking", None):
 			hideWindows += self.wndGeneralRanking,

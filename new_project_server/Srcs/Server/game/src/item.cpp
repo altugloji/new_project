@@ -582,6 +582,12 @@ int CItem::FindEquipCell(LPCHARACTER ch, int iCandidateCell)
 		return WEAR_GLOVE;
 #endif
 
+#ifdef ENABLE_COSTUME_RING_SLOT
+	// Kostum yuzugu: proto tipi/wearflag ne olursa olsun kostum penceresindeki yuzuk hucresine takilir
+	if (GetVnum() == COSTUME_RING_VNUM)
+		return WEAR_COSTUME_RING;
+#endif
+
 	if ((0 == GetWearFlag() || ITEM_TOTEM == GetType()) && ITEM_COSTUME != GetType() && ITEM_DS != GetType() && ITEM_SPECIAL_DS != GetType() && ITEM_RING != GetType() && ITEM_BELT != GetType()
 		#ifdef ENABLE_PENDANT_SYSTEM
 		&& !(GetType() == ITEM_ARMOR && GetSubType() == ARMOR_PENDANT) // bypass missing wearflag check

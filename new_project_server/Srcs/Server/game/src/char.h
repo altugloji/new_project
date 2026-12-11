@@ -2538,6 +2538,18 @@ protected:
 		bool	CanRequestLDReward() { return get_dword_time() > m_dwLastLDRequestRewardTime; }
 		bool	CanJoinLD() { return get_dword_time() > m_dwLastLDJoinTime; }
 #endif
+
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// Karakter gecisi (char_switch.cpp): oyuncusu diger karakterini oynarken oyunda bekleyen (client'siz) karakter
+	protected:
+		bool	m_bCharSwitchGhost{false};
+
+	public:
+		bool	IsCharSwitchGhost() const { return m_bCharSwitchGhost; }
+		void	SetCharSwitchGhost(bool b) { m_bCharSwitchGhost = b; }
+		// kendi gorunumunu ve gorus alanindaki her seyi client'a yeniden gonderir
+		void	CharSwitchResyncView();
+#endif
 };
 
 ESex GET_SEX(LPCHARACTER ch);

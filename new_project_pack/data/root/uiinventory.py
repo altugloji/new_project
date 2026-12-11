@@ -119,6 +119,8 @@ class CostumeWindow(ui.ScriptWindow):
 			
 		# Eldiven slotu (WEAR_GLOVE=25, hucre 205) - Nazar Tilsimi kostum penceresinde
 		self.wndEquip.SetItemSlot(180+25, getItemVNum(180+25), 0)
+		# Kostum yuzugu slotu (WEAR_COSTUME_RING=26, hucre 206) - en alt slot
+		self.wndEquip.SetItemSlot(180+26, getItemVNum(180+26), 0)
 
 		self.wndEquip.RefreshSlot()
 
@@ -1415,6 +1417,24 @@ class InventoryWindow(ui.ScriptWindow):
 
 		return False
 
+	# Server ENABLE_EXTENSION_SEAL_COSTUME kurali ile ayni: 71202 veya govde/sac/silah kostumu (binek haric)
+	def __CanUseExtensionSeal(self, dstSlotPos):
+		dstItemVNum = player.GetItemIndex(dstSlotPos)
+		if dstItemVNum == 71202:
+			return True
+		if dstItemVNum == 0:
+			return False
+
+		item.SelectItem(dstItemVNum)
+		if item.GetItemType() != item.ITEM_TYPE_COSTUME:
+			return False
+
+		allowedSubTypes = [item.COSTUME_TYPE_BODY, item.COSTUME_TYPE_HAIR]
+		if app.ENABLE_WEAPON_COSTUME_SYSTEM:
+			allowedSubTypes.append(item.COSTUME_TYPE_WEAPON)
+
+		return item.GetItemSubType() in allowedSubTypes
+
 	def __CanUseSrcItemToDstItem(self, srcItemVNum, srcSlotPos, dstSlotPos):
 		if srcSlotPos == dstSlotPos:
 			return False
@@ -1437,8 +1457,8 @@ class InventoryWindow(ui.ScriptWindow):
 			if self.__GetSoulbindScrollAction(srcItemVNum, dstSlotPos):
 				return True
 
-		elif srcItemVNum == 38103: # Appaloosa Cerezi -> sadece Nazar Tilsimi
-			if player.GetItemIndex(dstSlotPos) == 71202:
+		elif srcItemVNum == 38103: # Uzatma Muhru -> Nazar Tilsimi + kostum (govde/sac/silah)
+			if self.__CanUseExtensionSeal(dstSlotPos):
 				return True
 
 		elif (player.GetItemFlags(srcSlotPos) & ITEM_FLAG_APPLICABLE) == ITEM_FLAG_APPLICABLE:

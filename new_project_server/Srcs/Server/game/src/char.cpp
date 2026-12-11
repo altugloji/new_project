@@ -343,6 +343,9 @@ void CHARACTER::Initialize()
 
 	m_posWarp.x = m_posWarp.y = m_posWarp.z = 0;
 	m_lWarpMapIndex = 0;
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	m_bCharSwitchGhost = false;
+#endif
 
 	m_posExit.x = m_posExit.y = m_posExit.z = 0;
 	m_lExitMapIndex = 0;
@@ -7243,6 +7246,13 @@ bool CHARACTER::WarpSet(long x, long y, long lPrivateMapIndex
 
 	GetDesc()->Packet(p);
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// CHARSWITCH_WARP: bekleyen karakterin client'i yok, isinlanma paketine cevap veremez;
+	// oturum kapatilir, karakter hedef konuma kaydedilip oyundan cikar
+	if (GetDesc()->IsCSLinger() || GetDesc()->IsCSHold())
+		GetDesc()->SetPhase(PHASE_CLOSE);
+#endif
+
 	char buf[256];
 	snprintf(buf, sizeof(buf), "%s MapIdx %ld DestMapIdx%ld DestX%ld DestY%ld Empire%d", GetName(), GetMapIndex(), lPrivateMapIndex, x, y, GetEmpire());
 	LogManager::instance().CharLog(this, 0, "WARP", buf);
@@ -10614,6 +10624,11 @@ EVENTFUNC(botControlEvent) {
 		if (ch->IsWarping()) { // isinlanma sirasinda kontrol paketi client'a loading fazinda gider, panel acilmaz -> yanlis DC olmasin
 			return PASSES_PER_SEC(10);
 		}
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+		if (ch->IsCharSwitchGhost() || ch->GetDesc()->IsCSHold()) { // CHARSWITCH_BOTCONTROL: bekleyen karakterin client'i yok, panel acilamaz -> yanlis DC olmasin
+			return PASSES_PER_SEC(10);
+		}
+#endif
 		if (ch->IsDead()) {
 			if (ch->IsGM())
 				ch->ChatPacket(1, "<DEV|BOTKONTROL> Dead veya Afk pass. %u sn sonra tekrar.", info->scanTime * 15);

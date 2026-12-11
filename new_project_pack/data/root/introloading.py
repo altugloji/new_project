@@ -54,6 +54,9 @@ class LoadingWindow(ui.ScriptWindow):
 		self.quietLoadBar = None
 		self.quietLoadText = None
 		# --- FAST_LOGIN_CHARACTER_SAVE:PORT:END introloading_quiet_attrs ---
+		# --- ENABLE_CHAR_SWITCH_LINGER: karakter gecisi yukleme modu (networkmodule.SetCharSwitchLoadingPhase) ---
+		self.charSwitchMode = 0
+		self.charSwitchCommitTime = 0.0
 
 	def __del__(self):
 		print("---------------------------------------------------------------------------- DELETE LOADING WINDOW")
@@ -127,6 +130,30 @@ class LoadingWindow(ui.ScriptWindow):
 		if quiet_ld:
 			self.__ApplyQuietLoadingOverlay()
 		# --- FAST_LOGIN_CHARACTER_SAVE:PORT:END introloading_open_quiet_branch ---
+
+		# --- ENABLE_CHAR_SWITCH_LINGER:BEGIN karakter gecisi (bkz. uicharswitch.py) ---
+		if self.charSwitchMode and getattr(app, "ENABLE_CHAR_SWITCH_LINGER", 0):
+			# sade (karanlik) yukleme ekrani
+			if self.loadingImage:
+				self.loadingImage.Hide()
+			if self.loadingGage:
+				self.loadingGage.Hide()
+			self.__ApplyQuietLoadingOverlay()
+			try:
+				import uicharswitch
+				if self.quietLoadText:
+					self.quietLoadText.SetText(uicharswitch.TEXT_LOADING)
+			except Exception:
+				pass
+
+			# karakter secme paketi YOK: sunucu ayni baglantida diger karakteri yukletir
+			# (PHASE_LOADING + MAIN_CHARACTER -> LoadData). Bu, eski karakter adina giden son pakettir.
+			net.SendChatPacket("/charswitch commit")
+			self.charSwitchCommitTime = app.GetTime()
+
+			app.SetFrameSkip(0)
+			return
+		# --- ENABLE_CHAR_SWITCH_LINGER:END ---
 
 		chrSlot=self.stream.GetCharacterSlot()
 		net.SendSelectCharacterPacket(chrSlot)
@@ -227,6 +254,7 @@ class LoadingWindow(ui.ScriptWindow):
 	def LoadData(self, playerX, playerY):
 		self.playerX=playerX
 		self.playerY=playerY
+		self.charSwitchCommitTime = 0.0	# ENABLE_CHAR_SWITCH_LINGER: sunucu karakteri gonderdi
 
 		self.__RegisterDungeonMapName()
 		self.__RegisterSkill()
@@ -260,6 +288,22 @@ class LoadingWindow(ui.ScriptWindow):
 		#self.__SetNext(self.__LoadMap)
 
 	def OnUpdate(self):
+		# --- ENABLE_CHAR_SWITCH_LINGER: "commit" sonrasi sunucudan karakter gelmediyse giris ekranina don ---
+		if self.charSwitchCommitTime:
+			try:
+				import uicharswitch
+				loadTimeout = uicharswitch.LOAD_TIMEOUT
+			except Exception:
+				loadTimeout = 12.0
+			if app.GetTime() - self.charSwitchCommitTime > loadTimeout:
+				self.charSwitchCommitTime = 0.0
+				# DIKKAT: bu fonksiyonun asagisinda "import dbg" var; python bu yuzden dbg'yi fonksiyon
+				# icinde YEREL sayar. Buradaki import olmadan dbg.TraceError UnboundLocalError verir.
+				import dbg
+				dbg.TraceError("LoadingWindow: karakter gecisi zaman asimi, giris ekranina donuluyor")
+				self.stream.SetLoginPhase()
+				return
+
 		if len(self.loadStepList)>0:
 			(progress, runFunc)=self.loadStepList[0]
 

@@ -71,6 +71,12 @@ class DESC_MANAGER : public singleton<DESC_MANAGER>
 		void			SendClientPackageCryptKey( LPDESC desc ) const;
 		void			SendClientPackageSDBToLoadMap( LPDESC desc, const char* pMapName ) const;
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+		// Karakter gecisi: oturumu (DESC) silmeden yalniz soketini birakir / handshake kaydini yeni sahibine baglar
+		void			CharSwitchReleaseTransport(LPDESC d);
+		void			CharSwitchRebindHandshake(DWORD dwHandshake, LPDESC d);
+#endif
+
 	private:
 		bool				m_bDisconnectInvalidCRC;
 

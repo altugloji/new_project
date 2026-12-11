@@ -138,6 +138,12 @@ class CPythonNetworkStream : public CNetworkStream, public CSingleton<CPythonNet
 		void SetLoginInfo(const char* c_szID, const char* c_szPassword);
 		void SetLoginKey(DWORD dwLoginKey);
 		void ClearLoginInfo( void );
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+		// Karakter gecisi: baglanti koparilmadan baska hesaptaki karaktere gecilince oturum bilgisi guncellenir
+		// (isinlanmada yeniden giris bu bilgilerle yapilir: hesap adi + giris anahtari + karakter slotu)
+		DWORD GetLoginKey() const { return m_dwLoginKey; }
+		void SetCharSwitchSession(const char* c_szID, DWORD dwLoginKey, UINT uChrSlot, DWORD dwEmpireID);
+#endif
 
 		void SetHandler(PyObject* poHandler);
 		void SetPhaseWindow(UINT ePhaseWnd, PyObject* poPhaseWnd);

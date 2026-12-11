@@ -208,6 +208,11 @@ class LoginWindow(ui.ScriptWindow):
 		self.__authTryIndex = 0			# su an denenen adayin indexi
 		self.__authWatchdogDeadline = 0.0	# time.clock() son tarihi; 0 = kapali
 
+		# --- ENABLE_CHAR_SWITCH_LINGER: oyundan "karakter gecisi" ile gelinen otomatik giris (bkz. uicharswitch.py) ---
+		self.__csPending = None			# {"id","pwd","slot","name","channelKey","tries"}
+		self.__csRetryAt = 0.0			# time.clock(); "zaten bagli" cevabindan sonra yeniden deneme zamani
+		self.__csDropConnection = False	# yeniden denemeden once eski baglantiyi kapat
+
 		self.xServerBoard = 0
 		self.yServerBoard = 0
 
@@ -357,6 +362,91 @@ class LoginWindow(ui.ScriptWindow):
 			self.LoadMap()
 
 		app.ShowCursor()
+
+		# --- ENABLE_CHAR_SWITCH_LINGER: oyundan "karakter gecisi" ile gelindiyse diger hesaba otomatik giris ---
+		if getattr(app, "ENABLE_CHAR_SWITCH_LINGER", 0):
+			self.__CharSwitch_Begin()
+
+	# --- ENABLE_CHAR_SWITCH_LINGER:BEGIN karakter gecisi: diger hesaba otomatik giris (bkz. uicharswitch.py) ---
+	def __CharSwitch_Begin(self):
+		self.__csPending = None
+		self.__csRetryAt = 0.0
+		self.__csDropConnection = False
+		try:
+			import uicharswitch
+			pending = uicharswitch.GetState().TakePendingLogin()
+		except Exception:
+			pending = None
+		if not pending or app.loggined:
+			return
+		self.__csPending = pending
+		self.__CharSwitch_Login()
+
+	def __CharSwitch_Login(self):
+		# hizli giris (quick favorite) ile ayni yol: sessiz baglanti + otomatik karakter secimi
+		pending = self.__csPending
+		if not pending:
+			return
+		id = pending["id"]
+		pwd = pending["pwd"]
+		if self.idEditLine:
+			self.idEditLine.SetText(id)
+		if self.pwdEditLine:
+			self.pwdEditLine.SetText(pwd)
+
+		# oyundayken bulunulan kanal; bilinmiyorsa giris ekraninin kayitli kanali kullanilir.
+		# (Iki karakterin baglanti kopmadan gecis yapabilmesi icin ayni kanalda olmalari gerekir.)
+		channelKey = pending.get("channelKey", -1)
+		if channelKey >= 0 and self.__SelectChannelListByServerKey(channelKey):
+			if not self.__CommitServerChannelConnection(channelKey):
+				# kanal secilemedi (or. dolu): otomatik giris iptal. Yeniden denemede onceki denemenin
+				# sessiz giris durumu (karanlik ortu + otomatik secim) acik kalmis olabilir, kapat.
+				self.__csPending = None
+				self.stream.isAutoSelect = 0
+				self.stream.hideSelectUiForAutoLogin = 0
+				self.stream.quietLoadingUiForQuickLogin = 0
+				self.__DestroyQuietQuickConnectOverlay(True)
+				return
+
+		self.stream.SetCharacterSlot(int(pending["slot"]))
+		self.stream.isAutoSelect = 1
+		self.stream.hideSelectUiForAutoLogin = 1
+		self.stream.quietLoadingUiForQuickLogin = 1
+		self.Connect(id, pwd)
+
+	def __CharSwitch_OnLoginFailure(self, error):
+		# Donus: True = hata gosterilmez, kisa sure sonra yeniden denenecek.
+		# "ALREADY": gecilen hesap baska bir core'da bekliyor; sunucu onu oyundan cikarir,
+		# bir sonraki deneme basarili olur.
+		pending = self.__csPending
+		if not pending:
+			return False
+		try:
+			import uicharswitch
+			maxTries = uicharswitch.LOGIN_MAX_TRIES
+			retrySec = uicharswitch.LOGIN_RETRY_SEC
+		except Exception:
+			maxTries = 5
+			retrySec = 2.0
+		if error != "ALREADY" or pending.get("tries", 0) >= maxTries:
+			self.__csPending = None
+			self.__csRetryAt = 0.0
+			self.__csDropConnection = False
+			return False
+		pending["tries"] = pending.get("tries", 0) + 1
+		self.__csRetryAt = time.clock() + retrySec
+		self.__csDropConnection = True
+		return True
+
+	def __CharSwitch_Update(self):
+		# OnUpdate: paket isleme dongusunun disinda calisir
+		if self.__csDropConnection:
+			self.__csDropConnection = False
+			net.Disconnect()
+		if self.__csRetryAt and time.clock() > self.__csRetryAt:
+			self.__csRetryAt = 0.0
+			self.__CharSwitch_Login()
+	# --- ENABLE_CHAR_SWITCH_LINGER:END ---
 
 	if ENABLE_MAP_INTERACTIVE_LOGIN:
 		def LoadMap(self):
@@ -602,6 +692,11 @@ class LoginWindow(ui.ScriptWindow):
 		if self.__TryNextAuth("baglanti-hatasi"):
 			return
 
+		# --- ENABLE_CHAR_SWITCH_LINGER: baglanti kurulamadi, otomatik gecis girisi iptal ---
+		self.__csPending = None
+		self.__csRetryAt = 0.0
+		self.__csDropConnection = False
+
 		# --- FAST_LOGIN_CHARACTER_SAVE:PORT:BEGIN intrologin_on_connect_failure_quick_stream ---
 		self.stream.isAutoSelect = 0
 		self.stream.hideSelectUiForAutoLogin = 0
@@ -651,6 +746,9 @@ class LoginWindow(ui.ScriptWindow):
 		# icin failover YAPMA; sadece watchdog'u kapat ve normal hatayi goster.
 		self.__AuthLog("GIRIS REDDEDILDI (failover YOK, her auth'ta ayni): %s" % (error,))
 		self.__ResetAuthFailover()
+		# --- ENABLE_CHAR_SWITCH_LINGER: karakter gecisi girisinde "zaten bagli" cevabi sessizce yeniden denenir ---
+		if getattr(app, "ENABLE_CHAR_SWITCH_LINGER", 0) and self.__CharSwitch_OnLoginFailure(error):
+			return
 		# --- FAST_LOGIN_CHARACTER_SAVE:PORT:BEGIN intrologin_on_login_failure_quick_stream ---
 		self.stream.isAutoSelect = 0
 		self.stream.hideSelectUiForAutoLogin = 0
@@ -2236,6 +2334,10 @@ class LoginWindow(ui.ScriptWindow):
 		if self.__authWatchdogDeadline and time.clock() > self.__authWatchdogDeadline:
 			self.__authWatchdogDeadline = 0.0
 			self.__OnAuthSlowTimeout()
+
+		# --- ENABLE_CHAR_SWITCH_LINGER: karakter gecisi girisinin yeniden denemesi ---
+		if self.__csDropConnection or self.__csRetryAt:
+			self.__CharSwitch_Update()
 
 	def EmptyFunc(self):
 		pass

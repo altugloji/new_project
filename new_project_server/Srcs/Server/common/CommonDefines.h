@@ -34,6 +34,10 @@
 	#define GLOVE_RANDOM_ATTR_VNUM		71202
 	#define GLOVE_RANDOM_ATTR_COUNT	5
 #endif
+#define ENABLE_COSTUME_RING_SLOT // Kostum penceresi en alt yuzuk slotu: WEAR_COSTUME_RING (26, client hucre 180+26=206). COSTUME_RING_VNUM proto tipinden bagimsiz her zaman bu hucreye takilir; bonuslari item_proto apply kolonlarindan gelir. 71136 takilinca eski seker efekti (buff_item2.mse) korunur, ama special_item_group 10050'den cikarildigi icin ek SIG bonuslari gelmez. (game rebuild + root repack; db core / client exe GEREKMEZ)
+#ifdef ENABLE_COSTUME_RING_SLOT
+	#define COSTUME_RING_VNUM			71136
+#endif
 #define ENABLE_COSTUME_PERMA_AND_REFRESHING // Kostum/tilsim sure uzatma + perma sistemi (itemler 71400-71407; hak sayaci socket2, perma=socket2>=4; GLOVE_RANDOM_ATTR ile 71202 de kapsanir; CreateItem REAL_TIME socket0 guard'i bu define ile geri geldi)
 #define ENABLE_EXTENSION_SEAL_COSTUME // Uzatma Muhru (38103) kostumlerde de calisir: BODY/HAIR/WEAPON, hak siniri yok; COSTUME_MOUNT haric; 71202 tek kullanim kalir. Kapatilirsa muhur sadece 71202'de calisir (COSTUME_PERMA_AND_REFRESHING + GLOVE_RANDOM_ATTR gerekir)
 #define ENABLE_MOVE_CHANNEL
@@ -316,3 +320,12 @@ enum eCommonDefines {
 // (xmas_santa event flag'i 0 ise hic dogurmaz). Bu define acikken bu gezme kapali: /m ya da regen ile konan Noel Baba yerinde kalir.
 // /xmas_santa 0 ile silme ve /xmas_santa 1 ile 61'de dogurma aynen calisir. (yalnizca game rebuild)
 #define ENABLE_SANTA_STATIC											// Noel Baba (20031) haritalar arasi gezmez / kendiliginden kaybolmaz (char_state.cpp)
+
+// ---- Karakter Gecisi (tek client, iki hesap) ----
+// Oyuncu, oyundaki butonla baska hesabindaki ikinci karakterine gecer; ilk karakter oyunda bekler (client'siz oturum).
+// Iki karakter ayni core'daysa gecis baglanti koparilmadan yapilir (client soketi iki oturum arasinda yer degistirir).
+// Bekleyen karakter: basinda oyuncu olmadigi icin saldirmaz / hareket etmez, ama AFK duran bir karakter gibi mob ve oyuncu
+// hasari alir (olebilir; dokunulmazlik YOK - gecis yaparak moblardan kacilamaz). Sure dolunca ya da oyuncu cikinca oyundan cikar.
+// Event flag: charswitch_ttl (bekleme suresi sn, varsayilan 900), charswitch_off (1 = sistem kapali).
+// (game rebuild + client binary + root gerekir; db core / SQL GEREKMEZ)
+#define ENABLE_CHAR_SWITCH_LINGER									// Karakter gecisi: /charswitch komutu + bekleyen oturum (char_switch.cpp)

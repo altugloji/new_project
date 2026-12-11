@@ -303,6 +303,56 @@ class DESC
 		void			SetPacketAntiFloodCount(DWORD dwCount)	{ m_dwPacketAntiFloodCount=dwCount; }
 #endif
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// Karakter gecisi (char_switch.cpp): bekleyen (soketsiz) oturum + ayni baglanti uzerinde gecis
+	public:
+		enum ECharSwitchLinger
+		{
+			CS_LINGER_NONE,
+			CS_LINGER_PENDING,	// soket koptu; DESC_MANAGER::DestroyClosed beklemeye cevirecek
+			CS_LINGER_ON,		// soket yok, karakter oyunda bekliyor
+		};
+
+		struct SCharSwitch
+		{
+			BYTE			bLinger;
+			bool			bHold;				// client yukleme ekraninda, ENTERGAME bekleniyor
+			bool			bHoldBypass;		// hold sirasinda yukleme paketlerine izin ver
+			bool			bCommitQueued;
+			bool			bResultSwapped;
+			BYTE			bLinkFails;			// yanlis anahtarla esleme denemesi sayisi
+			DWORD			dwPartnerHandle;	// esli oturumun handle'i
+			DWORD			adwToken[2];		// client'in yeniden eslemek icin tasidigi anahtar
+			DWORD			dwExpire;			// bekleme bitis zamani (get_global_time)
+			DWORD			dwArmTime;			// soket kopunca beklemeye gec (get_dword_time)
+			DWORD			dwCommitUntil;
+			DWORD			dwHoldTime;
+			DWORD			dwLastSwitchTime;
+			const char *	c_pszHoldMsg;
+
+			SCharSwitch()
+				: bLinger(CS_LINGER_NONE), bHold(false), bHoldBypass(false), bCommitQueued(false), bResultSwapped(false),
+				bLinkFails(0), dwPartnerHandle(0), dwExpire(0), dwArmTime(0), dwCommitUntil(0), dwHoldTime(0), dwLastSwitchTime(0),
+				c_pszHoldMsg(nullptr)
+			{
+				adwToken[0] = adwToken[1] = 0;
+			}
+		};
+
+		SCharSwitch &	CS()				{ return m_CharSwitch; }
+		bool			IsCSLinger() const	{ return m_CharSwitch.bLinger != CS_LINGER_NONE; }
+		bool			IsCSHold() const	{ return m_CharSwitch.bHold; }
+		// true: bu oturuma su an paket yazilmaz (soket yok ya da client yukleme ekraninda)
+		bool			IsCSMuted() const	{ return m_CharSwitch.bLinger != CS_LINGER_NONE || (m_CharSwitch.bHold && !m_CharSwitch.bHoldBypass); }
+		bool			IsCSTransportReleased() const { return m_CharSwitch.bLinger == CS_LINGER_ON; }
+
+		void			CharSwitchCloseTransport();
+		bool			CharSwitchGiveTransportTo(LPDESC pkTo);
+
+	protected:
+		SCharSwitch		m_CharSwitch;
+#endif
+
 };
 
 #endif

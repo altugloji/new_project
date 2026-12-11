@@ -6603,7 +6603,6 @@
 71133	Czarny Koñ	Pieczêæ dla szlachetnego czarnego konia. Zwiêksza szybkoœæ ruchu o 60.
 71134	Czarny Koñ	Pieczêæ dla szlachetnego czarnego konia. Zwiêksza szybkoœæ ruchu o 60.
 71135	Pierœcieñ Pó³ksiê¿yca	Dodaje ci | +50% punktów doœwiadczenia | +20% szybkoœæ ataku | +20% szybkoœæ zaklêcia | +30% fizycznych obra¿eñ | +10% maks. P¯ | +10% maks. PE | +5% do wszystkich bonusów kostiumu
-71136	Lizak Potêgi	Lizak o tajemniczych sk³adnikach doda ci | +50% punktów doœwiadczenia | +30% do fizycznych obra¿eñ | +20 szybkoœci ataku | +20 szybkoœci zaklêcia | +10% maks. P¯ | +10% maks. PE
 71137	Tygrys Bengalski (nieb.)	Czar tej pieczêci przywo³uje twojego wierzchowca, majestatycznego Tygrysa Bengalskiego (niebieski). Zwiêksza otrzymywane punkty doœwiadczenia o 30%.
 71138	Tygrys Bengalski (czer.)	Czar tej pieczêci przywo³uje twojego wierzchowca, majestatycznego Tygrysa Bengalskiego (czerwony). Zwiêksza otrzymywane punkty doœwiadczenia o 30%.
 71139	Tygrys Bengalski (z³oty)	Czar tej pieczêci przywo³uje twojego wierzchowca, majestatycznego Tygrysa Bengalskiego (z³oty). Zwiêksza otrzymywane punkty doœwiadczenia o 30%.

@@ -6603,7 +6603,6 @@
 71133	Zwart Paard	Zegel voor een Nobel Zwart Paard. Het verhoogt je bewegingssnelheid met 60.
 71134	Zwart Paard	Zegel voor een Nobel Zwart Paard. Het verhoogt je bewegingssnelheid met 60.
 71135	Halve Maan Ring	Het geeft je: | +50% ervaringspunten | +20% aanvalssnelheid | +20% spreuksnelheid | +30% fysieke schade | +10% maximum LP | +10% maximum TP | +5% bij alle outfitbonussen
-71136	Machtige Lolly	De lolly gemaakt van geheime ingrediënten geeft je | +50% ervaringspunten | +30% fysieke schade | +20 aanvalssnelheid | +20 spreuksnelheid | +10% maximum LP | +10% maximum TP
 71137	Koninkl. Tijger (blauw)	De magie van het zegel roept je rijdier, de majestueuze Koninklijke Tijger (blauw) op. Het verhoogt ervaringsopname met 30%.
 71138	Koninkl. Tijger (rood)	De magie van het zegel roept je rijdier, de majestueuze Koninklijke Tijger (rood) op. Het verhoogt ervaringsopname met 30%.
 71139	Koninkl. Tijger (goud)	De magie van het zegel roept je rijdier, de majestueuze Koninklijke Tijger (goud) op. Het verhoogt ervaringsopname met 30%.

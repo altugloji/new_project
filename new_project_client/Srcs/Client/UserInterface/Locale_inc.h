@@ -154,6 +154,7 @@
 #define ENABLE_MULTISHOP
 #define WJ_NEW_DROP_DIALOG
 #define FAST_LOGIN_CHARACTER_SAVE
+// #define ENABLE_CHAR_SWITCH_LINGER	// Karakter gecisi: tek client ile iki hesaptaki karakter arasinda butonla gecis (sunucu: ENABLE_CHAR_SWITCH_LINGER)
 #define ENABLE_NIGHT_MODE_OPTION
 #define AUTO_CHAT_ENABLE
 #define BOSS_EFFECT

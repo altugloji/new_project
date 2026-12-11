@@ -6603,7 +6603,6 @@
 71133	Èernı kùò	Peèe Vznešeného èerného konì. Zvıší rychlost tvého pohybu o 60.
 71134	Èernı kùò	Peèe Vznešeného èerného konì. Zvıší rychlost tvého pohybu o 60.
 71135	Prsten pùlmìsíce	Pøidá ti: | +50 % bodù zkušeností | +20 % rychlost útoku | +20 % Rychlost kouzel | +30 % Fyzického poškození | +10 % maximální ZB | +10 % maximální MB | +5 % ke všem bonusùm vıbavy
-71136	Mocné lízátko	Lízátko, vyrobené z tajnıch pøísad, ti pøidá | +50 % zkušenostních bodù | +30 % magického poškození | +20 rychlost útoku | +20 rychlost kouzel | +10 % maximální ZB | +10 % maximální MB
 71137	Královskı tygr (modrı)	Kouzlo peèetì vyvolá jezdecké zvíøe, majestátního Královského tygra (modrého). Zvyšuje zisk zkušeností o 30 %.
 71138	Královskı tygr (èervenı)	Kouzlo peèetì vyvolá jezdecké zvíøe, majestátního Královského tygra (èerveného). Zvyšuje zisk zkušeností o 30 %.
 71139	Královskı tygr (zlatı)	Kouzlo peèetì vyvolá jezdecké zvíøe, majestátního Královského tygra (zlatého). Zvyšuje zisk zkušeností o 30 %.

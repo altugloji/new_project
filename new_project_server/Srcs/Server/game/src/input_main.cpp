@@ -26,6 +26,9 @@
 #include "battle.h"
 #include "exchange.h"
 #include "questmanager.h"
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+#include "char_switch.h"
+#endif
 #include "profiler.h"
 #include "messenger_manager.h"
 #include "party.h"
@@ -465,6 +468,36 @@ int CInputMain::Whisper(LPCHARACTER ch, const char * data, size_t uiBytes) const
 		else
 			sys_log(0, "Whisper to %s(%s) from %s", pkChr->GetName(), pinfo->szNameTo, ch->GetName());
 	}
+
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// CHARSWITCH_WHISPER: hedef, oyuncusu diger karakterinde olan bekleyen karakter; mesaj okunamaz, gonderene bildir
+	if (pkChr && pkChr->IsCharSwitchGhost())
+	{
+		if (ch->GetDesc())
+		{
+			char szMsg[128];
+			int iLen = snprintf(szMsg, sizeof(szMsg), "Bu oyuncu su an diger karakterinde, mesajin iletilemedi.");
+
+			if (iLen < 0 || iLen >= (int) sizeof(szMsg))
+				iLen = sizeof(szMsg) - 1;
+
+			++iLen;
+
+			TPacketGCWhisper pack;
+			pack.bHeader = HEADER_GC_WHISPER;
+			pack.bType = WHISPER_TYPE_SYSTEM;
+			pack.wSize = sizeof(TPacketGCWhisper) + iLen;
+			strlcpy(pack.szNameFrom, pinfo->szNameTo, sizeof(pack.szNameFrom));
+#ifdef __BL_CLIENT_LOCALE_STRING__
+			pack.bCanFormat = false;
+#endif
+
+			ch->GetDesc()->BufferedPacket(&pack, sizeof(pack));
+			ch->GetDesc()->Packet(szMsg, iLen);
+		}
+		return iExtraLen;
+	}
+#endif
 
 	const bool bTargetIsGM = (pkChr && pkChr->IsGM()) || (gm_get_level(pinfo->szNameTo) > GM_PLAYER);
 
@@ -3864,6 +3897,47 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 	}
 
 	int iExtraLen = 0;
+
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// CHARSWITCH_HOLD: karakter gecisinde client yukleme ekraninda, oyuna giris (ENTERGAME) bekleniyor.
+	// Bu arada baglanti paketleri burada islenir; onceki karakter icin yola cikmis olabilecek hareket/saldiri
+	// paketleri (asagidaki sabit boyutlu liste) yok sayilir. LISTE DISINDAKI paketler normal isleme duser
+	// (cevaplari IsCSMuted ile zaten gonderilmez). Listeye yalniz SABIT boyutlu paket eklenebilir;
+	// "default: return 0" KONMAZ: degisken boyutlu paketlerde (sohbet, fisilti, sync) akis kayar.
+	if (d->IsCSHold())
+	{
+		switch (bHeader)
+		{
+			case HEADER_CG_PONG:
+				Pong(d);
+				return 0;
+
+			case HEADER_CG_TIME_SYNC:
+				Handshake(d, c_pData);
+				return 0;
+
+			case HEADER_CG_CLIENT_VERSION2:
+				Version(ch, c_pData);
+				return 0;
+
+			case HEADER_CG_ENTERGAME:
+				charswitch::OnEnterGame(d);
+				return 0;
+
+			// sabit boyutlu paketler: uzunluk paket tablosundan gelir, icerik islenmez
+			case HEADER_CG_MOVE:
+			case HEADER_CG_ATTACK:
+			case HEADER_CG_SHOOT:
+			case HEADER_CG_TARGET:
+			case HEADER_CG_USE_SKILL:
+			case HEADER_CG_FLY_TARGETING:
+			case HEADER_CG_ADD_FLY_TARGETING:
+			case HEADER_CG_CHARACTER_POSITION:
+			case HEADER_CG_ITEM_USE:
+				return 0;
+		}
+	}
+#endif
 
 	if (test_server && bHeader != HEADER_CG_MOVE)
 		sys_log(0, "CInputMain::Analyze() ==> Header [%d] ", bHeader);

@@ -15,6 +15,9 @@
 #include "guild_manager.h"
 #include "locale_service.h"
 #include "log.h"
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+#include "char_switch.h"
+#endif
 
 
 extern int max_bytes_written;
@@ -112,6 +115,11 @@ void DESC::Destroy()
 		return;
 	}
 	m_bDestroyed = true;
+
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// esli oturumu ayir; canli oturum kapaniyorsa bekleyen karakter de oyundan cikar
+	charswitch::OnDescDestroy(this);
+#endif
 
 	if (m_pkLoginKey)
 		m_pkLoginKey->Expire();
@@ -217,6 +225,142 @@ void DESC::SetPong(bool b)
 {
 	m_bPong = b;
 }
+
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+// Soketi kapatir; oturum (hesap + karakter) acik kalir, karakter oyunda bekler.
+// Yalniz DESC_MANAGER::CharSwitchReleaseTransport cagirir (baglanti sayaclari orada duser).
+void DESC::CharSwitchCloseTransport()
+{
+	if (m_sock != INVALID_SOCKET)
+	{
+		sys_log(0, "CHARSWITCH: closing socket, session stays. DESC #%d", m_sock);
+		fdwatch_del_fd(m_lpFdw, m_sock);
+		socket_close(m_sock);
+		m_sock = INVALID_SOCKET;
+	}
+
+	event_cancel(&m_pkPingEvent);
+
+	if (m_lpOutputBuffer)
+		buffer_reset(m_lpOutputBuffer);
+
+	if (m_lpInputBuffer)
+		buffer_reset(m_lpInputBuffer);
+
+	SAFE_BUFFER_DELETE(m_lpBufferedOutputBuffer);
+
+	m_stRelayName.clear();
+	m_dwHandshake = 0;
+	m_bHandshaking = false;
+	m_dwItemPickupSequence = 0;
+	m_bPong = true;
+
+	m_CharSwitch.bLinger = CS_LINGER_ON;
+}
+
+// Client baglantisini (soket, tamponlar, handshake/zaman durumu) bu oturumdan pkTo'ya tasir.
+// Bu oturum bekleyen (soketsiz) olur, pkTo canli olur; hesap, karakter ve faz yerinde kalir.
+// Paket isleme dongusunun (ProcessInput) icinden CAGRILMAZ.
+bool DESC::CharSwitchGiveTransportTo(LPDESC pkTo)
+{
+	if (!pkTo || pkTo == this)
+		return false;
+
+	if (m_sock == INVALID_SOCKET || IsCSLinger() || !m_lpFdw || !m_lpInputBuffer || !m_lpOutputBuffer)
+		return false;
+
+	if (pkTo->m_sock != INVALID_SOCKET || !pkTo->IsCSTransportReleased() || !pkTo->m_lpInputBuffer || !pkTo->m_lpOutputBuffer)
+		return false;
+
+	SAFE_BUFFER_DELETE(m_lpBufferedOutputBuffer);
+	SAFE_BUFFER_DELETE(pkTo->m_lpBufferedOutputBuffer);
+
+	// soket
+	pkTo->m_lpFdw = m_lpFdw;
+	pkTo->m_sock = m_sock;
+	m_sock = INVALID_SOCKET;
+
+	pkTo->m_stHost = m_stHost;
+	pkTo->m_wPort = m_wPort;
+	pkTo->m_SockAddr = m_SockAddr;
+
+	// tamponlar: gonderilmemis cikis ve yarim kalmis giris verisi soketle birlikte tasinir
+	{
+		const LPBUFFER lpTempIn = m_lpInputBuffer;
+		m_lpInputBuffer = pkTo->m_lpInputBuffer;
+		pkTo->m_lpInputBuffer = lpTempIn;
+
+		const LPBUFFER lpTempOut = m_lpOutputBuffer;
+		m_lpOutputBuffer = pkTo->m_lpOutputBuffer;
+		pkTo->m_lpOutputBuffer = lpTempOut;
+
+		const int iTempLen = m_iMinInputBufferLen;
+		m_iMinInputBufferLen = pkTo->m_iMinInputBufferLen;
+		pkTo->m_iMinInputBufferLen = iTempLen;
+
+		buffer_reset(m_lpInputBuffer);
+		buffer_reset(m_lpOutputBuffer);
+	}
+
+	// client'a bagli durum
+	pkTo->m_dwHandshake = m_dwHandshake;
+	pkTo->m_dwHandshakeSentTime = m_dwHandshakeSentTime;
+	pkTo->m_iHandshakeRetry = m_iHandshakeRetry;
+	pkTo->m_dwClientTime = m_dwClientTime;
+	pkTo->m_bHandshaking = m_bHandshaking;
+	pkTo->m_dwItemPickupSequence = m_dwItemPickupSequence;
+	pkTo->m_dwPanamaKey = m_dwPanamaKey;
+	pkTo->m_stClientVersion = m_stClientVersion;
+	pkTo->m_bChannelStatusRequested = m_bChannelStatusRequested;
+	pkTo->m_bCRCMagicCubeIdx = m_bCRCMagicCubeIdx;
+	pkTo->m_dwProcCRC = m_dwProcCRC;
+	pkTo->m_dwFileCRC = m_dwFileCRC;
+	pkTo->m_bHackCRCQuery = m_bHackCRCQuery;
+#ifdef ENABLE_BUFFER_SECURITY
+	pkTo->m_dwConnectTime = m_dwConnectTime;
+	pkTo->m_dwPacketTick = m_dwPacketTick;
+	pkTo->m_iPacketCounter = m_iPacketCounter;
+#endif
+#ifdef HANDSHAKE_PACKET_ANTI_FLOOD
+	pkTo->m_dwPacketAntiFloodPulse = m_dwPacketAntiFloodPulse;
+	pkTo->m_dwPacketAntiFloodCount = m_dwPacketAntiFloodCount;
+#endif
+#ifdef ENABLE_CLIENTLESS_HANDSHAKE_TRAP
+	pkTo->m_bClientlessTrap = m_bClientlessTrap;
+#endif
+#if defined(__BL_MULTI_LANGUAGE_PREMIUM__)
+	pkTo->m_CountryName = m_CountryName;
+#endif
+
+	m_dwHandshake = 0;
+	m_bHandshaking = false;
+	m_dwItemPickupSequence = 0;
+	m_stRelayName.clear();
+	pkTo->m_stRelayName.clear();
+
+	// ping: yalniz soketi olan oturumda calisir
+	event_cancel(&m_pkPingEvent);
+	event_cancel(&pkTo->m_pkPingEvent);
+	m_bPong = true;
+	pkTo->m_bPong = true;
+
+	desc_event_info * info = AllocEventInfo<desc_event_info>();
+	info->desc = pkTo;
+	pkTo->m_pkPingEvent = event_create(ping_event, info, ping_event_second_cycle);
+
+	// fd -> oturum eslemesi. Soket fdwatch'tan cikarilip yeniden EKLENMEZ: bekleyen olaylar kaybolmasin.
+#ifndef __USE_SELECT__
+	pkTo->m_lpFdw->fd_data[pkTo->m_sock] = pkTo;
+#else
+	fdwatch_add_fd(pkTo->m_lpFdw, pkTo->m_sock, pkTo, FDW_READ, false);
+#endif
+
+	m_CharSwitch.bLinger = CS_LINGER_ON;
+	pkTo->m_CharSwitch.bLinger = CS_LINGER_NONE;
+
+	return true;
+}
+#endif
 
 bool DESC::Setup(LPFDWATCH _fdw, socket_t _fd, const struct sockaddr_in & c_rSockAddr, DWORD _handle, DWORD _handshake)
 {
@@ -383,6 +527,12 @@ void DESC::BufferedPacket(const void * c_pvData, int iSize)
 	if (m_iPhase == PHASE_CLOSE)
 		return;
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// CHARSWITCH_MUTE_BUFFERED: bekleyen oturumun soketi yok / client yukleme ekraninda
+	if (IsCSMuted())
+		return;
+#endif
+
 	if (!m_lpBufferedOutputBuffer)
 		m_lpBufferedOutputBuffer = buffer_new(MAX(1024, iSize));
 
@@ -395,6 +545,12 @@ void DESC::Packet(const void * c_pvData, int iSize)
 
 	if (m_iPhase == PHASE_CLOSE)
 		return;
+
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// CHARSWITCH_MUTE_PACKET: bekleyen oturumun soketi yok / client yukleme ekraninda
+	if (IsCSMuted())
+		return;
+#endif
 
 #ifdef ENABLE_SYSLOG_PACKET_SENT
 	std::string stName = GetCharacter()? GetCharacter()->GetName() : GetHostName();
@@ -745,6 +901,15 @@ bool DESC::DelayedDisconnect(int iSec)
 
 void DESC::DisconnectOfSameLogin()
 {
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+	// CHARSWITCH_SAME_LOGIN: bekleyen oturumun client'i yok; 5 sn bekletmeden kapat ki hesap sahibi hemen girebilsin
+	if (IsCSLinger())
+	{
+		SetPhase(PHASE_CLOSE);
+		return;
+	}
+#endif
+
 	if (GetCharacter())
 	{
 		if (m_pkDisconnectEvent)

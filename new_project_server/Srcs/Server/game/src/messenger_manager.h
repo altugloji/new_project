@@ -47,6 +47,17 @@ class MessengerManager : public singleton<MessengerManager>
 
 		void	Initialize() const;
 
+#ifdef ENABLE_CHAR_SWITCH_LINGER
+		// Karakter gecisi: oyuna yeniden esitlenen client'a arkadas (ve engel) listesini tekrar gonderir
+		void	CharSwitchResendList(keyA account)
+		{
+			SendList(account);
+#ifdef ENABLE_MESSENGER_BLOCK
+			SendBlockList(account);
+#endif
+		}
+#endif
+
 	private:
 		void	SendList(keyA account);
 		void	SendLogin(keyA account, keyA companion) const;
